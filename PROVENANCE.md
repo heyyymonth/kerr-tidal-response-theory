@@ -23,24 +23,34 @@ context from the separate recoil project was consulted at
 No sibling or synced parent `sources/` files were changed, and none of that
 project's calculations serves as evidence for the Kerr conjecture.
 
+On 28 November 2026, the eight Python tools moved into
+[verification](verification/README.md). Each of the six calculation scripts
+changed only its output-path expression, so that `--write` still targets the
+repository's `results/` directory. Only `script_sha256` changed in those six
+saved records; all mathematical outputs were preserved. The runner and
+transcription check use the new locations, and the execution receipt records
+the relocated inputs. The original import manifest remains unchanged and
+continues to describe the initial revision.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
 |---|---|---|
-| [Baseline](verify_baseline.py) | [baseline.json](results/baseline.json) | 32 Ernst, Legendre, variation and angular checks. |
-| [Horizon curvature](verify_mixed_horizon.py) | [mixed-horizon.json](results/mixed-horizon.json) | 18 curvature checks and 16 Ricci components after imposing local vacuum relations. |
-| [Response basis](verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
-| [Linear drivers](verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 82 recursion, metric identity, boundary and representative kernel checks. |
-| [Mixed solution](verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 36 map, forced-equation, angular, boundary and regularity-identity checks. |
-| [Radial response](verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 45 radial, primitive, horizon, Frobenius and subtraction checks. |
+| [Baseline](verification/verify_baseline.py) | [baseline.json](results/baseline.json) | 32 Ernst, Legendre, variation and angular checks. |
+| [Horizon curvature](verification/verify_mixed_horizon.py) | [mixed-horizon.json](results/mixed-horizon.json) | 18 curvature checks and 16 Ricci components after imposing local vacuum relations. |
+| [Response basis](verification/verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
+| [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 82 recursion, metric identity, boundary and representative kernel checks. |
+| [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 36 map, forced-equation, angular, boundary and regularity-identity checks. |
+| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 45 radial, primitive, horizon, Frobenius and subtraction checks. |
 
 The total of 262 includes different kinds of evidence: exact differential
 identities, controls, bookkeeping identities and consistency checks. It is not
 262 independent proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
 
-The records are immutable checkpoints unless a scientific correction requires
-a reviewed replacement. Their `not_established` statements describe the scope
+Mathematical outputs in the records are preserved unless a scientific correction
+requires a reviewed replacement. Script hashes also change after documented
+implementation or path edits. Their `not_established` statements describe the scope
 of that individual calculation when written. For example, the baseline record
 predates the mixed solution. Current status is in [CLAIMS.md](CLAIMS.md).
 
@@ -49,8 +59,8 @@ predates the mixed solution. Current status is in [CLAIMS.md](CLAIMS.md).
 With Python 3.11 and [pinned dependencies](requirements.txt), run:
 
 ```sh
-.venv/bin/python verify_reproduction.py
-.venv/bin/python verify_formal_transcription.py
+.venv/bin/python verification/verify_reproduction.py
+.venv/bin/python verification/verify_formal_transcription.py
 ```
 
 The wrapper compares complete fresh outputs, serialized bytes, script hashes

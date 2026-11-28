@@ -11,7 +11,7 @@ import re
 import sympy as sp
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DECLARATIONS = {
     "solution2": "radial_solution",
     "source2": "radial_source",

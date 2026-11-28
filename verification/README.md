@@ -1,0 +1,47 @@
+# Verification tools
+
+Run these scripts from the repository root with the pinned Python environment:
+
+```sh
+.venv/bin/python verification/verify_reproduction.py
+.venv/bin/python verification/verify_formal_transcription.py
+```
+
+The reproduction runner imports the six calculation scripts, reruns their exact
+symbolic checks, and compares the complete output with the saved JSON records in
+`results/`. It also checks dependency pins and
+local Markdown links. The formal-transcription script compares three explicit
+Lean rational functions with the saved radial calculation; Lean's separate
+build checks the proofs. See the [verification guide](../docs/verification.md)
+and [formal package](../formal/README.md) for the boundaries of each check.
+
+| Script | Calculation |
+|---|---|
+| `verify_baseline.py` | Ernst normalization and static seed identities |
+| `verify_mixed_horizon.py` | Restricted curvature obstruction and vacuum Ricci components |
+| `verify_response_basis.py` | Tensor contractions, response normalization, and harmonic-coordinate calibration |
+| `verify_linear_drivers.py` | Linear quadrupole and hexadecapole fields |
+| `verify_mixed_solution.py` | Mixed nonlinear source and a rational solution |
+| `verify_radial_response.py` | Radial projection, source primitive, and connection convention |
+
+The calculation scripts remain directly executable. Their sibling imports are
+resolved from this directory, and their `--write` option writes to the
+repository's `results/` directory. Ordinary reproduction does not rewrite the
+six expected records. To save a separate execution receipt, use:
+
+```sh
+.venv/bin/python verification/verify_reproduction.py --report results/reproduction.json
+```
+
+The report option rejects calculation inputs, expected records, source and
+provenance directories, and aliases of protected files. A receipt records the
+current paths and hashes of all eight Python scripts, the Lean sources and
+pinned package files, dependencies, and six scientific records. Recording Lean
+source hashes does not mean the Python runner checked Lean proofs.
+
+Moving these scripts changed only the six calculation scripts' output-path
+expressions, from their own directory to its parent. Their saved records retain
+the calculations and update `script_sha256` to bind the relocated scripts.
+Earlier receipts and [`provenance/import.json`](../provenance/import.json) are
+historical snapshots: their paths and hashes describe their original revisions,
+not the current tree. Git history preserves those revisions.

@@ -71,14 +71,18 @@ published results, preprints and the scope of each source inspection.
 
 ## Reproduction
 
+Python calculations and reproduction tools are in
+[verification](verification/README.md); Lean proofs are in
+[formal](formal/README.md), and saved calculation records are in `results/`.
+
 Use Python 3.11 and the pinned dependencies:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python verify_reproduction.py
-.venv/bin/python verify_formal_transcription.py
+.venv/bin/python verification/verify_reproduction.py
+.venv/bin/python verification/verify_formal_transcription.py
 ```
 
 This reruns six calculations, compares their complete outputs and hashes with

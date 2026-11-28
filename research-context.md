@@ -47,6 +47,12 @@ modes have not been converted to the original pure-electric convention. These
 constructions therefore solve a specified mathematical problem without settling
 the independently matched conjecture.
 
+This is progress in construction and definition, not evidence that the proposed
+zero is more or less likely. The subtraction ambiguity identifies an additional
+premise needed to state the claim. To test the original sector, the mathematical
+drivers must also be related to its intended external data. That connection is
+the criterion for whether further calculations advance the original question.
+
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give
 

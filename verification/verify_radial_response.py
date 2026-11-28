@@ -194,6 +194,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = run()
     if args.write:
-        destination = Path(__file__).resolve().parent / "results/radial-response.json"
+        destination = Path(__file__).resolve().parent.parent / "results/radial-response.json"
         destination.write_text(json.dumps(result, indent=2)+"\n")
     print(f"Verified {result['checks_passed']} radial-response checks; the connection coefficient depends on the declared subtraction.")

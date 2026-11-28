@@ -16,8 +16,8 @@ Before committing changes, use Python 3.11 and the pinned dependencies:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python verify_reproduction.py
-.venv/bin/python verify_formal_transcription.py
+.venv/bin/python verification/verify_reproduction.py
+.venv/bin/python verification/verify_formal_transcription.py
 git diff --check
 ```
 
@@ -29,9 +29,34 @@ and only then regenerate the relevant JSON with the original script's `--write`.
 Update the claim and provenance records as appropriate. Do not change expected
 values simply to make a failed check pass.
 
+For a relocation or other edit that leaves a calculation unchanged, verify the
+code diff and retain every mathematical output. Update only the script hash
+when needed, explain the reason in provenance, and rerun the complete comparison.
+
 When changing formal statements or their dependencies, run the
 [Lean build and axiom audit](formal/README.md). Review the theorem statement
 against the mathematical note as well as checking that the proof compiles.
+
+For each new or changed mathematical claim, include its verification in the
+same change:
+
+1. Label it as a definition, cited input, derived identity, conditional theorem
+   or conjecture. State its domain, expansion order and assumptions, including
+   denominator restrictions and boundary or limit conditions.
+2. Link derived identities within the formal radial scope to named Lean
+   theorems. For other algebra, supply an independently specified symbolic
+   residual. Analytic or geometric claims need a written argument with its
+   premises and clearly marked unformalized steps.
+3. Check that the note, calculation and formal statement express the same
+   equation. Keep sources independent of proposed solutions, and extend the
+   transcription check when adding rational functions shared with Lean.
+4. Review every inference beyond the algebra, especially regularity, limiting
+   procedures, uniqueness and response normalization. Record remaining gaps in
+   [CLAIMS.md](CLAIMS.md) and the verification map before calling a result proved.
+
+CI checks the formal files and registered calculations. It does not interpret
+arbitrary equations newly written in Markdown; linking those equations to the
+right statements and reviewing their assumptions is part of the change review.
 
 Use the published Gounis--Kehagias--Riotto paper for its equation numbers. Record
 primary sources and actual version status; no DOI, priority, or peer-review claim

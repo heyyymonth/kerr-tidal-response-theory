@@ -286,7 +286,7 @@ every decaying term a response does not supply one.
 
 ## 7. Verification and radial reduction
 
-[verify_mixed_solution.py](../verify_mixed_solution.py) supplies 36 exact checks:
+[verify_mixed_solution.py](../verification/verify_mixed_solution.py) supplies 36 exact checks:
 the rational map expansion and amplitude derivatives, all three forced
 equations, parity, boundary splits, angular reconstructions, horizon values,
 the additional metric-potential identities and the declared spin residue.

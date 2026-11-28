@@ -10,7 +10,7 @@ problem and the interpretation of the result.
 
 | Claim | Verification | What remains outside it |
 |---|---|---|
-| The first and mixed Ernst variations have the stated sources. | Exact arbitrary-function and explicit-field substitutions in the [baseline](../verify_baseline.py) and [mixed](../verify_mixed_solution.py) scripts. | Derivation of the stationary vacuum reduction from the full Einstein equations is taken from the cited theory. |
+| The first and mixed Ernst variations have the stated sources. | Exact arbitrary-function and explicit-field substitutions in the [baseline](../verification/verify_baseline.py) and [mixed](../verification/verify_mixed_solution.py) scripts. | Derivation of the stationary vacuum reduction from the full Einstein equations is taken from the cited theory. |
 | The constructed linear and mixed fields satisfy their equations through spin squared. | Full rational PDE residuals vanish, not just sampled values. | Higher spin orders, arbitrary applied data and a pure-electric physical source map. |
 | Metric expressions have the required algebraic cancellations. | Exact block, horizon and axis identities. | Joint smoothness in horizon–axis corner charts and the complete analytic extension argument. |
 | Solutions are unique for the complete prescribed data in the finite angular class. | Handwritten homogeneous-kernel and difference argument, with representative symbolic checks. | A formal all-mode kernel proof; convergence and uniqueness for infinite expansions. |
@@ -35,11 +35,17 @@ written independently of the proposed solution: defining it to be the result of
 applying the differential operator would make a purported solution check
 circular.
 
-[verify_formal_transcription.py](../verify_formal_transcription.py) compares the
+[verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
 three explicit Lean rational functions with the saved radial source, solution
 and primitive by exact symbolic equality. CI first reproduces that record and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
+
+The coverage is explicit, not automatic for every equation in the notes. A new
+Markdown formula does not become verified because the existing build passes.
+New derivations must follow the [per-claim review procedure](../CONTRIBUTING.md):
+state their assumptions, connect the formula to the appropriate proof or check,
+and identify every remaining analytic or interpretive step.
 
 Lean constructs a proof term and checks it with its kernel. Its
 [proof-validation documentation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
@@ -67,6 +73,13 @@ Alternatively, an additional mathematical normalization could select a
 reference, with its consequences stated explicitly. Physical matching is a
 possible later selection principle, not a prerequisite for this mathematical
 classification.
+
+To return to the original pure-electric conjecture, a separate bridge is
+required: specify the intended external data, then establish whether the
+constructed seed-family drivers satisfy them or need corrections. Their
+spin-linked odd growing sectors and uncalibrated amplitudes cannot be ignored.
+More coefficients computed under the same reference convention would not by
+themselves supply this bridge or test the original vanishing claim.
 
 For the construction itself, the next proof obligations are the full
 homogeneous-kernel classification under the stated horizon assumptions and an

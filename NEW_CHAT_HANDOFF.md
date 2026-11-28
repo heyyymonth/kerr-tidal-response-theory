@@ -84,7 +84,7 @@ step-by-step explanation of the logical distinctions. Read
 and [source register](provenance/sources.json) before making attribution or
 novelty claims.
 
-The six verification scripts and their saved records cover the baseline,
+The six calculation scripts in [verification](verification/README.md) and their saved records cover the baseline,
 curvature, response basis, linear fields, mixed field and radial calculation.
 [Verification](docs/verification.md) records their reproduction procedure and
 limits. Dependencies are pinned in `requirements.txt`. Check actual execution

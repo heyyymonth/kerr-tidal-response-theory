@@ -1,5 +1,5 @@
 {
-  "script_sha256": "696b121959c8c16a7d2da184ad8aeb467ad03678025fea6c1c6d0489930b7432",
+  "script_sha256": "97a6e42a3f51f19e6d0a1eb186fff34f74e5246964f0cac670c2cafa916afef0",
   "sympy_version": "1.11.1",
   "evidence_level": "Exact local STF algebra and harmonic-coordinate calibration; no matched Kerr coefficient",
   "checks_passed": 33,

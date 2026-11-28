@@ -173,7 +173,7 @@ This product alone does not determine the source in the full gravitational
 equation or establish a response. The explicit construction supplies the source
 for its declared mathematical drivers.
 
-The identities are checked in [verify_baseline.py](../verify_baseline.py), with
+The identities are checked in [verify_baseline.py](../verification/verify_baseline.py), with
 the expected expressions retained in [baseline.json](../results/baseline.json).
 See [verification](verification.md) for the distinction between symbolic checks,
 formal proofs and the analytic assumptions in the construction.

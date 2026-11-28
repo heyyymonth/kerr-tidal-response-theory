@@ -19,8 +19,8 @@ The rational functions `solution2`, `source2`, and `primitive2` are the recorded
 $R_2,F_2,J_2$ from [`results/radial-response.json`](../results/radial-response.json),
 written with polynomial numerators and denominators. Their scientific derivation
 is in [`docs/radial-response.md`](../docs/radial-response.md) and
-[`verify_radial_response.py`](../verify_radial_response.py). The separate
-[`verify_formal_transcription.py`](../verify_formal_transcription.py) checks the
+[`verify_radial_response.py`](../verification/verify_radial_response.py). The separate
+[`verify_formal_transcription.py`](../verification/verify_formal_transcription.py) checks the
 transcription against that saved record using exact symbolic equality. This
 bridge is a computational check; Lean proves the statements about the formulas
 written in this package.

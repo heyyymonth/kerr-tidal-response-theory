@@ -176,5 +176,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = run()
     if args.write:
-        (Path(__file__).parent / "results" / "linear-drivers.json").write_text(json.dumps(result, indent=2)+"\n")
+        (Path(__file__).parent.parent / "results" / "linear-drivers.json").write_text(json.dumps(result, indent=2)+"\n")
     print(f"Verified {result['checks_passed']} linear-driver checks; no mixed response computed.")

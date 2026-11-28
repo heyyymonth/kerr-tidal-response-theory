@@ -1,7 +1,7 @@
 {
   "evidence_level": "exact stationary frame identities and static mixed-field limits; conditional rotating asymptotic argument is in the accompanying note",
   "sympy_version": "1.11.1",
-  "script_sha256": "53da25cd7cb34e392036dfa47a15df8116d14061d577d51029a5136eef0e6f09",
+  "script_sha256": "5249b757101e6b7d2f8ab9a0a6049bca458765d532702a5e681bcb45bebd078f",
   "checks_passed": 18,
   "vacuum_ricci_components_checked": 16,
   "checks": [

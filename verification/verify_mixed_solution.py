@@ -158,6 +158,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = run()
     if args.write:
-        destination = Path(__file__).resolve().parent / "results/mixed-solution.json"
+        destination = Path(__file__).resolve().parent.parent / "results/mixed-solution.json"
         destination.write_text(json.dumps(result, indent=2)+"\n")
     print(f"Verified {result['checks_passed']} mixed-solution checks; no independent response coefficient computed.")

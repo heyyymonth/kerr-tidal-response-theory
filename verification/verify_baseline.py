@@ -142,7 +142,7 @@ if __name__ == "__main__":
     arguments = parser.parse_args()
     result = run()
     if arguments.write:
-        target = Path(__file__).parent / "results" / "baseline.json"
+        target = Path(__file__).parent.parent / "results" / "baseline.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(result, indent=2) + "\n")
     print(f"Verified {result['checks_passed']} exact algebra checks (SymPy {sp.__version__}).")

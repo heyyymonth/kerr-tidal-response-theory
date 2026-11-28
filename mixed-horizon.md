@@ -230,6 +230,6 @@ The [mixed Ernst equation](docs/ernst-equation.md#mixed-perturbations) poses a s
 
 ## Reproduction and sources
 
-Run `python3 verify_mixed_horizon.py` with the versions in `requirements.txt`; `--write` regenerates [the verification record](results/mixed-horizon.json). The record includes the exact stationary curvature polynomial, checked identities, script hash, and explicit limits of the calculation. The rotating limit rests on the asymptotic argument above; the symbolic checks verify its algebraic inputs.
+Run `python3 verification/verify_mixed_horizon.py` with the versions in `requirements.txt`; `--write` regenerates [the verification record](results/mixed-horizon.json). The record includes the exact stationary curvature polynomial, checked identities, script hash, and explicit limits of the calculation. The rotating limit rests on the asymptotic argument above; the symbolic checks verify its algebraic inputs.
 
 1. L.-R. Gounis, A. Kehagias and A. Riotto, *The vanishing of the non-linear static Love number of Kerr black holes and the role of symmetries*, JCAP 03 (2025) 002. [DOI](https://doi.org/10.1088/1475-7516/2025/03/002); [published version](https://access.archive-ouverte.unige.ch/access/metadata/6f750ab1-3a83-4f83-b11c-4d26903dce33/download). Source-version provenance is recorded in [the literature audit](docs/literature-audit.md#published-kerr-version-and-formula-audit).

@@ -236,7 +236,7 @@ alone assigns no value to the matched coefficient.
 
 ## 6. Evidence and primary sources
 
-[verify_response_basis.py](../verify_response_basis.py) performs 33 exact checks:
+[verify_response_basis.py](../verification/verify_response_basis.py) performs 33 exact checks:
 STF traces/norms, Taylor normalization, the three aligned contractions,
 independence witness, representation count, rank/null directions, rotation
 covariance, all five STF variations of the response, and harmonic-coordinate

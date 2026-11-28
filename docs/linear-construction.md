@@ -321,7 +321,7 @@ require separate convergence control, and no convergent all-spin theorem is asse
 
 ## 6. Verification and related constructions
 
-[verify_linear_drivers.py](../verify_linear_drivers.py) gives 82 exact checks of
+[verify_linear_drivers.py](../verification/verify_linear_drivers.py) gives 82 exact checks of
 the map derivative, six differential equations, parity, horizon values, metric
 identities and representative kernel branches. The general kernel and analytic
 extension arguments above are proofs with stated assumptions, not consequences

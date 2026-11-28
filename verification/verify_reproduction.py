@@ -24,7 +24,7 @@ import verify_mixed_solution
 import verify_radial_response
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 CALCULATIONS = (
     (verify_baseline, "results/baseline.json", 32, 0),
     (verify_mixed_horizon, "results/mixed-horizon.json", 18, 16),
@@ -59,6 +59,33 @@ def local_links(pending_report=None):
     return checked
 
 
+PROTECTED_SOURCE_DIRECTORIES = tuple(
+    ROOT / name for name in ("verification", "formal", "docs", "provenance", ".github")
+)
+
+
+def report_path_error(target):
+    """Reject reports that would replace source, provenance, or expected records."""
+    target = target.resolve()
+    protected = {path.resolve() for path in ROOT.iterdir() if path.is_file()}
+    protected.update((ROOT / name).resolve() for _, name, _, _ in CALCULATIONS)
+    for directory in PROTECTED_SOURCE_DIRECTORIES:
+        if target.is_relative_to(directory):
+            return "--report cannot overwrite repository source or provenance"
+        for parent, directories, filenames in os.walk(directory):
+            directories[:] = [name for name in directories
+                              if not name.startswith(".") and name != "__pycache__"]
+            protected.update((Path(parent) / name).resolve() for name in filenames)
+    if target in protected:
+        return "--report cannot overwrite a calculation input or expected scientific record"
+    if target.exists():
+        if not target.is_file():
+            return "--report must name a file"
+        if any(target.samefile(path) for path in protected):
+            return "--report cannot overwrite an alias of a protected repository file"
+    return None
+
+
 def run(report_path=None):
     packages = {}
     for requirement in (ROOT / "requirements.txt").read_text().splitlines():
@@ -73,7 +100,11 @@ def run(report_path=None):
             raise ValueError(f"{package}: installed {installed}, expected {expected}")
         packages[package] = installed
 
-    inputs = ["requirements.txt", "verify_reproduction.py"]
+    inputs = ["requirements.txt"]
+    inputs.extend(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "verification").glob("*.py")))
+    inputs.extend(path.relative_to(ROOT).as_posix() for pattern in ("*.lean", "KerrRadial/*.lean")
+                  for path in sorted((ROOT / "formal").glob(pattern)))
+    inputs.extend(f"formal/{name}" for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"))
     comparisons = []
     for module, filename, expected_count, expected_ricci in CALCULATIONS:
         script = Path(module.__file__).resolve()
@@ -102,7 +133,7 @@ def run(report_path=None):
             "serialized_output_matches_saved_bytes": True,
             "elapsed_seconds": round(time.monotonic() - started, 3),
         })
-        inputs.extend([script.relative_to(ROOT).as_posix(), filename])
+        inputs.append(filename)
         print(f"{filename}: {expected_count} checks, {expected_ricci} Ricci components; exact saved-record match.", flush=True)
 
     link_count = local_links(report_path)
@@ -130,10 +161,10 @@ if __name__ == "__main__":
     parser.add_argument("--report", type=Path, help="Write a separate execution receipt; never the expected scientific records.")
     args = parser.parse_args()
     target = args.report.resolve() if args.report else None
-    protected = {ROOT / name for _, name, _, _ in CALCULATIONS}
-    protected.update(ROOT / name for name in ("verify_baseline.py", "verify_mixed_horizon.py", "verify_response_basis.py", "verify_linear_drivers.py", "verify_mixed_solution.py", "verify_radial_response.py", "verify_reproduction.py", "requirements.txt"))
-    if target in protected:
-        parser.error("--report cannot overwrite a calculation input or expected scientific record")
+    if target:
+        error = report_path_error(target)
+        if error:
+            parser.error(error)
     result = run(target)
     if target:
         target.parent.mkdir(parents=True, exist_ok=True)

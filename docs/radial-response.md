@@ -265,7 +265,7 @@ physically matched observable.
 
 ## 5. Evidence and the remaining question
 
-[verify_radial_response.py](../verify_radial_response.py) supplies 45 exact
+[verify_radial_response.py](../verification/verify_radial_response.py) supplies 45 exact
 checks of the radial reduction, branch normalization, source-only primitives,
 both coefficient extractions, horizon balance, Frobenius resonances and
 reference coefficients, and subtraction/coordinate diagnostics. The formal

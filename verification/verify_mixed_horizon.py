@@ -217,7 +217,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = run()
     if args.write:
-        target = Path(__file__).parent / "results" / "mixed-horizon.json"
+        target = Path(__file__).parent.parent / "results" / "mixed-horizon.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(result, indent=2) + "\n")
     print(f"Verified {result['checks_passed']} checks and 16 vacuum Ricci components.")
