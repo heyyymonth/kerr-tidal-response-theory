@@ -27,7 +27,7 @@ The coefficient pair $(a,b)$ labels a linear space of radial source functions.
 It is not a new pair of physical tidal amplitudes. In particular, the existing
 spin expansion has not been replaced by a two-parameter family of full vacuum
 metrics. The source map is injective on $I$, so this coordinate space identifies
-with $V=\mathrm{span}_{\mathbb R}\{F_0,F_2\}$.
+with $V=\mathrm{span}_{\mathbb R}\lbrace F_0,F_2\rbrace$.
 
 One exact independence certificate uses two exterior points:
 
