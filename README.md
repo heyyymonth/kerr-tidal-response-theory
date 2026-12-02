@@ -42,9 +42,11 @@ $b=b_0+\chi^2 b_2+\cdots$ gives:
 
 The change is in the definition of the coefficient; the regular metric stays
 the same. Homogeneous-solution calibration and a static zero therefore do not
-fix an absolute sourced response. The next mathematical problem is to classify
-the remaining freedom and identify quantities independent of it, or supply a
-further criterion that selects a reference.
+fix an absolute sourced response. The [prescription classification](docs/prescription-freedom.md)
+proves that linear reference rules on the two-dimensional source space differ
+by a source-dependent constant. Static calibration leaves exactly one scalar;
+same-source differences cancel it. Selecting that scalar requires an additional
+independent condition. This classification is checked in Lean.
 
 An earlier [horizon-curvature calculation](mixed-horizon.md) reconstructs a
 local obstruction to a singular decaying seed in a restricted vacuum family.
@@ -55,10 +57,12 @@ fields. A vanishing response would also allow tidal deformation of the horizon.
 
 | Note | Content |
 |---|---|
+| [Target problem and project map](docs/target-problem.md) | Dependencies, admissible-field specification and unresolved target data. |
 | [Ernst equation](docs/ernst-equation.md) | Conventions, static seeds and mixed source equation. |
 | [Linear construction](docs/linear-construction.md) | Driver fields, boundary data, regularity and restricted uniqueness. |
 | [Mixed construction](docs/mixed-construction.md) | Driven interaction through spin squared. |
 | [Radial response](docs/radial-response.md) | Source subtraction, connection coefficient and its ambiguity. |
+| [Prescription freedom](docs/prescription-freedom.md) | Classification of linear references and the remaining calibrated scalar. |
 | [Response definition](docs/response-definition.md) | Tensor structures and the combination accessible in alignment. |
 | [Regularity and matching](docs/regularity-and-matching.md) | Physical interpretation and remaining matching obligations. |
 | [Claims and evidence](CLAIMS.md) | Results, assumptions and limits. |

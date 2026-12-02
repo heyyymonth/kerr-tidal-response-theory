@@ -66,10 +66,23 @@ counterexample.
   conditional mathematical value, not a preferred invariant response or a
   physical Love coefficient.
 
-The next mathematical issue is the normalization of an absolute response:
-identify additional structure that selects it, or formulate the result in terms
-of subtraction-invariant differences between solutions of the same source
-problem. Regularity and homogeneous calibration alone do not fix that origin.
+- [The prescription theorem](docs/prescription-freedom.md) classifies real-linear
+  primitive rules on the exterior. Any two differ by a constant-valued linear
+  source functional. On the span of the recorded static and spin-squared sources,
+  agreement on the static source leaves exactly one scalar. Lean checks global
+  interval constancy, the classification and its converse, an explicit base
+  prescription and source independence at two exterior points. No horizon-limit
+  formalization or physical matching is used in this theorem.
+- [The target-problem map](docs/target-problem.md) separates the fixed mathematical
+  scope from the exterior data and equivalences still needed for the original
+  target. It defines a parameterized family of problems, not a completed
+  pure-electric physical prescription.
+
+The next mathematical issue is selecting the remaining scalar by an independent
+normalization, or limiting the result to differences between solutions of the
+same source problem. The classification is complete only in the stated linear,
+two-source setting. Regularity and homogeneous calibration alone do not fix
+that origin. The driver compatibility audit is a separate outstanding task.
 Physical matching could supply an additional criterion, but would also require
 calibrated external fields, fixed parameter and gauge conventions, a reference
 prediction and a common matching region.

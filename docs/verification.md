@@ -16,6 +16,7 @@ problem and the interpretation of the result.
 | Solutions are unique for the complete prescribed data in the finite angular class. | Handwritten homogeneous-kernel and difference argument, with representative symbolic checks. | A formal all-mode kernel proof; convergence and uniqueness for infinite expansions. |
 | The radial primitive is determined from the source without using the unknown spin-squared field. | The source uses the linear fields and lower mixed orders; its partial fractions construct the primitive directly. | A general existence theorem for source classes beyond the one studied. |
 | The declared radial connection has the stated rational value. | Direct evaluation agrees with the source-and-horizon derivation; selected identities are also checked in [Lean](../formal/README.md). | A preferred subtraction, or an independently matched physical Love coefficient. |
+| Linear primitive prescriptions have precisely the stated constant-functional freedom; static calibration leaves one scalar on the two-source space. | Global interval constancy, linearity, calibrated classification, converse shifts, an explicit prescription and source independence are checked in [Lean](../formal/README.md); see [the theorem](prescription-freedom.md). | Nonlinear prescription classes, coordinate invariance, the additional normalization and the physical source map. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 Ricci-component checks impose local vacuum relations before contraction.
@@ -36,8 +37,8 @@ applying the differential operator would make a purported solution check
 circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
-three explicit Lean rational functions with the saved radial source, solution
-and primitive by exact symbolic equality. CI first reproduces that record and
+five explicit Lean rational functions with the saved static source and primitive
+and the spin-squared source, solution and primitive by exact symbolic equality. CI first reproduces that record and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
 
@@ -66,13 +67,13 @@ The current mathematical result is that a source subtraction is needed and that
 the stated calibration conditions leave freedom in it. Further decimal accuracy
 in the resulting coefficient would not resolve that freedom.
 
-A useful next theorem would specify a space of sources and admissible reference
-maps, then classify the additive source functionals that preserve the chosen
-calibrations. It should identify any quantities unchanged by that freedom.
-Alternatively, an additional mathematical normalization could select a
-reference, with its consequences stated explicitly. Physical matching is a
-possible later selection principle, not a prerequisite for this mathematical
-classification.
+The [prescription theorem](prescription-freedom.md) now supplies that
+classification for real-linear rules on the span of the two recorded sources.
+The next step is to justify an additional normalization or work only with the
+quantities independent of the remaining shift. Physical matching is a possible
+later selection principle. The [target specification](target-problem.md) also
+records the boundary-data comparison required before applying the calculation
+to the original conjecture.
 
 To return to the original pure-electric conjecture, a separate bridge is
 required: specify the intended external data, then establish whether the

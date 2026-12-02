@@ -26,6 +26,25 @@ theorem hasDerivAt (r : Fraction) (x : ℝ) (h : r.denominator.eval x ≠ 0) :
 
 end Fraction
 
+/-- The independently recorded static mixed quadrupolar source. -/
+def source0 : Fraction := ⟨864 * X^6 - 832 * X^4 + 96 * X^2, 6615⟩
+
+/-- The recorded static primitive, with zero polynomial constant. -/
+def primitive0 : Fraction := ⟨144 * X^9 - 240 * X^7 + 112 * X^5 - 16 * X^3, 6615⟩
+
+theorem primitive0_derivative_identity (x : ℝ) :
+    primitive0.diff.eval x = legendreP x * source0.eval x := by
+  simp [Fraction.eval, Fraction.diff, primitive0, source0, legendreP,
+    derivative_pow, derivative_mul, derivative_sub, derivative_add]
+  ring
+
+/-- The static primitive relation holds on all of the real line. -/
+theorem primitive0_hasDerivAt (x : ℝ) :
+    HasDerivAt primitive0.eval (legendreP x * source0.eval x) x := by
+  rw [← primitive0_derivative_identity x]
+  apply primitive0.hasDerivAt
+  norm_num [primitive0]
+
 /-- The rational solution recorded for the spin-squared quadrupolar channel. -/
 def solution2 : Fraction := ⟨
   -2376 * X^9 - 3168 * X^8 - 3960 * X^7 + 4536 * X^6 + 8744 * X^5 +

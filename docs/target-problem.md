@@ -1,0 +1,151 @@
+# Target problem and project map
+
+The immediate mathematical question is how to define an absolute response for a
+sourced perturbation equation. The original physical question concerns the
+aligned mass-quadrupole response at order $\eta_2\eta_4\chi^2$. These questions
+meet only after the applied fields, parameter conventions and response
+prescription have been identified. The constructed seed amplitudes
+$\epsilon_2,\epsilon_4$ are not yet identified with the physical
+$\eta_2,\eta_4$.
+
+## Dependencies and current position
+
+```mermaid
+flowchart TD
+    E["Available: governing equations and mixed source"]
+    A["Open: complete target exterior data and allowed equivalences"]
+    B["Established in the reduced problem: reference freedom"]
+    P["Available: explicit seed-family fields through spin squared"]
+    N["Open: select and justify an additional normalization"]
+    T["Audit the existing fields against the target data; correct if needed"]
+    R["Prove a response theorem under the declared assumptions"]
+    M["Identify external amplitudes and match to the original response"]
+    E --> A
+    E --> P
+    E --> B
+    A --> T
+    P --> T
+    B --> N
+    T --> R
+    N --> R
+    R --> M
+    M -. may supply normalization .-> N
+    M -. may supply target data .-> A
+```
+
+This is a dependency map, not a fraction-complete estimate. The existing
+construction solves a specified problem beside the still-open target-data
+problem. The [prescription theorem](prescription-freedom.md) classifies reference
+freedom in its reduced radial equation; it does not select the target data or
+the additional normalization. Lean verifies selected statements along this map,
+not the entire chain.
+
+## Admissible fields: a parameterized specification
+
+The following specification separates fixed scope from data that must still be
+supplied. It defines a family of boundary-value problems indexed by complete
+exterior data $d$. It does not assert existence for arbitrary $d$ or claim that
+the original pure-electric problem has already been selected.
+
+1. **Geometry and domain.** Use four-dimensional stationary, axisymmetric,
+   reflection-symmetric vacuum perturbations of a reference Kerr geometry with
+   $M>0$ and $|\chi|<1$. In the fixed prolate chart the exterior is $x>1$,
+   $-1<y<1$. Horizon, axes and their corners are handled by metric extension.
+   Small-amplitude metric statements are local on compact exterior regions;
+   growing tides are not required to remain small at arbitrary radius.
+2. **Formal order and function class.** Retain the coefficients of
+   $\epsilon_2$, $\epsilon_4$ and $\epsilon_2\epsilon_4$ through $\chi^2$,
+   with the real-even and imaginary-odd parity of the construction. Each
+   coefficient has a finite Legendre expansion with rational radial coefficients
+   and no poles in $x>1$. This initial rational class makes the polynomial
+   exterior part and exceptional partial-fraction residue well defined; it is
+   a restriction of the mathematical comparison, not a requirement of physics.
+   Require sufficient differentiability for the field equation and metric
+   reconstruction. No convergence of a full
+   spin series, infinite angular expansion or unrestricted all-tide expansion
+   is assumed. Pure amplitude-square sectors are outside the extracted mixed
+   coefficient calculation, rather than asserted to vanish in the full metric.
+3. **Equations.** Use the independently varied normalized Ernst equation and
+   its [linear](linear-construction.md) and [mixed](mixed-construction.md)
+   recursions. The mixed source is determined from the selected linear fields;
+   it must be recomputed if those fields change. A purported source is never
+   defined by applying the operator to a proposed solution.
+4. **Inner conditions.** Require the reconstructed metric to extend smoothly
+   in a common horizon-penetrating chart with a Killing horizon of constant
+   angular velocity. Require a regular axis with elementary flatness and
+   compatible horizon-axis corner charts. Boundedness of the Ernst potential
+   is not a substitute. Nor is boundedness of
+   $R_j=\Pi_2(w_j)/f$, since $f=(x-1)/(x+1)$ vanishes at the horizon.
+5. **Fixed representative.** Retain the declared rod/coordinate convention,
+   time and azimuth normalization, twist origin, and exceptional-mode extraction
+   rule of the construction for the initial mathematical comparison. Fix the raw
+   reference parameters $M,\chi$; the prescribed numerical values of the
+   perturbative exceptional-mode coefficients belong to $d$.
+   Equality of response values is asserted within this fixed representative.
+   A transformation to another gauge must transport the fields, operator,
+   exterior data, basis and response rule together; coordinate independence is
+   a further theorem, not part of the present radial classification.
+6. **Exterior data $d$.** Supply the full nondecaying parts at every retained
+   angular and spin order, together with the prescribed exceptional spin
+   residue. Supply mixed data as well as the two linear
+   drivers. For the present rational family these data are the recorded
+   polynomial parts, with the spin-residue rule specified in the construction
+   notes. A broader class allowing nonrational radial functions or logarithmic
+   asymptotics would require a new boundary-data definition and new analysis.
+
+The known construction supplies one explicit choice $d_{\rm seed}$. Its local
+regularity and finite-mode uniqueness arguments are in the construction notes.
+The intended physical choice $d_{\rm target}$ is still to be calibrated. This
+distinction prevents a definition chosen around an available solution from
+being mistaken for a solution of the original problem.
+
+## Compatibility calculation still required
+
+| Data | Existing construction | Required comparison |
+|---|---|---|
+| Linear electric patterns | Pole-normalized harmonic seeds with explicit leading coefficients | Relate seed amplitudes to the external moments in the [response definition](response-definition.md). |
+| Odd spin-dependent sectors | Explicit growing terms linked to rotation | Separate independent applied magnetic data, forced twist and frame effects. |
+| Even spin-squared sectors | Explicit solutions of the seed-family recursion | Propagate any lower-order change through the recursion. |
+| Mixed exterior data | Those induced with no independently added mixed seed | State target mixed data independently and compare every retained sector. |
+| Background and exceptional modes | Fixed rod, spin-residue and normalization conventions | Establish how these conventions represent fixed physical mass, spin and external frame. |
+
+Setting independent applied magnetic moments to zero does not remove every
+spin-generated odd term. Erasing such terms without recomputing the affected
+recursion is not an admissible change. The audit must either prove equality of
+the complete data, or specify corrections and re-establish the equations and
+regularity for the corrected fields.
+
+## Response requirements
+
+The reduced problem uses the fixed radial operator, field variable and
+Legendre basis in [radial response](radial-response.md). The
+[prescription theorem](prescription-freedom.md) states exactly which reference
+maps are being compared: real-linear maps of the two-dimensional source space,
+whose derivative is $P_2F$ on $x>1$.
+
+Within that class, agreement on the static source leaves one free scalar.
+An additional independent normalization on the second source fixes the remaining
+freedom on this space. This is a statement about sufficiency of data for that
+mathematical class; it does not justify any particular normalization or extend
+the conclusion to a larger source space. In particular, choosing the reference
+after extracting a number so as to make it zero is not evidence for vanishing.
+
+Same-source response differences cancel additive reference shifts in the fixed
+coordinate and basis. They need not supply a nontrivial observable: complete
+data and uniqueness may leave only one admissible solution to compare.
+
+## Completion criteria
+
+| Milestone | Evidence needed |
+|---|---|
+| Reduced reference classification | Explicit source space, derivative assumptions, global constancy, all allowed shifts and calibrated freedom; see the prescription theorem. |
+| Target boundary-value problem | A complete $d_{\rm target}$, parameter conventions and admissible transformations that can be checked without knowing the response. |
+| Target solution | Agreement with $d_{\rm seed}$ or a corrected construction, with equation and metric-regularity evidence. |
+| Mathematical response theorem | An independently specified prescription and a proof of its value or remaining ambiguity. |
+| Original conjecture | Calibration and matching that identify that mathematical quantity with the stated aligned response. |
+
+A vanishing theorem and a consistently defined nonzero result are both valid
+outcomes within a declared mathematical problem. Calling either a resolution of
+the original independently matched conjecture requires the last bridge. The
+present classification uses standard calculus and linear algebra; no novelty
+claim or general Kerr Love theorem is made.

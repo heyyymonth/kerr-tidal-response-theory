@@ -32,6 +32,16 @@ transcription check use the new locations, and the execution receipt records
 the relocated inputs. The original import manifest remains unchanged and
 continues to describe the initial revision.
 
+On 1 December 2026, the formal layer was extended to classify linear primitive
+prescriptions on the exterior interval and the statically calibrated freedom
+on the recorded two-source space. The static source and primitive were added
+to Lean from the existing radial record, and the transcription comparison was
+extended from three to five definitions. The six scientific scripts and their
+expected records were unchanged. The target-problem map and theorem note state
+the source-space restriction and the remaining boundary-data and normalization
+questions. This is a formalization of standard calculus and linear algebra,
+not a new physical Love-number result.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -80,7 +90,7 @@ The [Lean project](formal/README.md) has a separate pinned toolchain and depende
 manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
-check compares the three explicit formal rational functions with the reproduced
+check compares the five explicit formal rational functions with the reproduced
 radial record. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.

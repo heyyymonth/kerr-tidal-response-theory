@@ -10,7 +10,7 @@ Run these scripts from the repository root with the pinned Python environment:
 The reproduction runner imports the six calculation scripts, reruns their exact
 symbolic checks, and compares the complete output with the saved JSON records in
 `results/`. It also checks dependency pins and
-local Markdown links. The formal-transcription script compares three explicit
+local Markdown links. The formal-transcription script compares five explicit
 Lean rational functions with the saved radial calculation; Lean's separate
 build checks the proofs. See the [verification guide](../docs/verification.md)
 and [formal package](../formal/README.md) for the boundaries of each check.

@@ -280,3 +280,11 @@ An absolute response requires a normalization criterion beyond regularity and
 homogeneous-branch calibration. Without one, the natural invariant quantities
 are differences between solutions of the same source problem. Physical matching
 could supply such a criterion, but is not assumed in this calculation.
+
+[Prescription freedom](prescription-freedom.md) classifies real-linear primitive
+rules on the span of the two recorded sources. It proves that the static
+calibration leaves exactly one scalar, with constancy on the exterior interval
+and the classification checked in Lean. This result fixes the scope of the
+ambiguity; it does not select its remaining normalization. The
+[target-problem map](target-problem.md) records the separate field-admissibility
+and physical-calibration obligations.

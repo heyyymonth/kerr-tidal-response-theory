@@ -40,6 +40,7 @@ expansion does not by itself identify an independent response.
 | [Linear fields](docs/linear-construction.md) | Six rational Ernst functions through spin squared satisfy the linear equations. Metric reconstruction gives local horizon/axis smoothness; uniqueness holds in a fixed-gauge finite-mode class with complete growing data and exceptional modes fixed. |
 | [Mixed field](docs/mixed-construction.md) | The two drivers generate an explicit regular interaction through spin squared. The forced equations, mixed boundary data and restricted uniqueness argument are recorded. Its quadrupolar projection is nonzero. |
 | [Radial connection coefficient](docs/radial-response.md) | A source-only finite-part subtraction gives $b^{(0)}=0$ and $b^{(2)}=-16172/218295$. A source-and-horizon derivation agrees with direct extraction. Alternative subtractions change the value while preserving homogeneous normalization and the static zero. |
+| [Prescription classification](docs/prescription-freedom.md) | Linear primitive rules differ by a constant-valued linear source functional. On the recorded two-source space, agreement on the static source leaves one free scalar. The classification and an explicit base prescription are checked in Lean. |
 
 The linear and mixed constructions differentiate a known distorted-Kerr family.
 Their seed amplitudes are mathematical data, and their spin-linked odd growing
@@ -52,6 +53,14 @@ zero is more or less likely. The subtraction ambiguity identifies an additional
 premise needed to state the claim. To test the original sector, the mathematical
 drivers must also be related to its intended external data. That connection is
 the criterion for whether further calculations advance the original question.
+
+The [target-problem map](docs/target-problem.md) now records the dependencies,
+fixed scope and outstanding exterior data. It specifies a family of admissible
+boundary problems parameterized by complete data; it does not silently identify
+the available seed-family data with the original pure-electric prescription.
+The next decision is an independent additional response normalization, alongside
+the driver compatibility audit. The classification restricts that decision but
+does not make it.
 
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give
