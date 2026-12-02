@@ -69,8 +69,8 @@ fields. A vanishing response would also allow tidal deformation of the horizon.
 | [Verification](docs/verification.md) | Symbolic checks, Lean proofs and unformalized steps. |
 
 [Research history](research-context.md) explains the choice of problem and
-approaches set aside. [Research state](NEW_CHAT_HANDOFF.md) records the current
-checkpoint. The [literature audit](docs/literature-audit.md) distinguishes
+approaches set aside. The [project map](docs/target-problem.md) records the current
+scope and remaining work. The [literature audit](docs/literature-audit.md) distinguishes
 published results, preprints and the scope of each source inspection.
 
 ## Reproduction
