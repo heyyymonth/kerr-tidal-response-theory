@@ -42,6 +42,15 @@ the source-space restriction and the remaining boundary-data and normalization
 questions. This is a formalization of standard calculus and linear algebra,
 not a new physical Love-number result.
 
+On 7 December 2026, 28 checks and a separate `boundary_data_audit` result were
+added to the linear-driver script. They verify an odd homogeneous boundary
+variation, its spin-squared completion and the resulting mixed-source change.
+The original six driver expressions, 82 checks and all other existing
+mathematical fields in the linear record were preserved. The other five
+scientific records were unchanged. The updated script hash and reproduction
+receipt bind the extended calculation. No new mixed solution or physical
+response is claimed.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -49,13 +58,13 @@ not a new physical Love-number result.
 | [Baseline](verification/verify_baseline.py) | [baseline.json](results/baseline.json) | 32 Ernst, Legendre, variation and angular checks. |
 | [Horizon curvature](verification/verify_mixed_horizon.py) | [mixed-horizon.json](results/mixed-horizon.json) | 18 curvature checks and 16 Ricci components after imposing local vacuum relations. |
 | [Response basis](verification/verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
-| [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 82 recursion, metric identity, boundary and representative kernel checks. |
+| [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 110 checks: the original 82 plus 28 boundary-variation and mixed-source checks. |
 | [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 36 map, forced-equation, angular, boundary and regularity-identity checks. |
 | [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 45 radial, primitive, horizon, Frobenius and subtraction checks. |
 
-The total of 262 includes different kinds of evidence: exact differential
+The total of 290 includes different kinds of evidence: exact differential
 identities, controls, bookkeeping identities and consistency checks. It is not
-262 independent proofs. [Verification coverage](docs/verification.md) explains
+290 independent proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
 
 Mathematical outputs in the records are preserved unless a scientific correction

@@ -42,6 +42,14 @@ expansion does not by itself identify an independent response.
 | [Radial connection coefficient](docs/radial-response.md) | A source-only finite-part subtraction gives $b^{(0)}=0$ and $b^{(2)}=-16172/218295$. A source-and-horizon derivation agrees with direct extraction. Alternative subtractions change the value while preserving homogeneous normalization and the static zero. |
 | [Prescription classification](docs/prescription-freedom.md) | Linear primitive rules differ by a constant-valued linear source functional. On the recorded two-source space, agreement on the static source leaves one free scalar. The classification and an explicit base prescription are checked in Lean. |
 
+The [boundary-data variation](docs/linear-construction.md#7-an-explicit-boundary-data-variation)
+constructs an odd homogeneous change to the hexadecapolar driver with its
+required spin-squared companion. The original seed-family solution is retained.
+The modified fields satisfy the formal linear equations, but their metric
+extension and physical calibration are open. Their mixed source differs from
+the original one, so the earlier radial coefficient is not an answer for the
+modified boundary problem.
+
 The linear and mixed constructions differentiate a known distorted-Kerr family.
 Their seed amplitudes are mathematical data, and their spin-linked odd growing
 modes have not been converted to the original pure-electric convention. These
@@ -58,9 +66,11 @@ The [target-problem map](docs/target-problem.md) now records the dependencies,
 fixed scope and outstanding exterior data. It specifies a family of admissible
 boundary problems parameterized by complete data; it does not silently identify
 the available seed-family data with the original pure-electric prescription.
-The next decision is an independent additional response normalization, alongside
-the driver compatibility audit. The classification restricts that decision but
-does not make it.
+The next priority is the driver compatibility audit: reconstruct the modified
+metric and its leading magnetic Weyl data before deciding which correction
+belongs to the target. A response normalization must then be justified for the
+same source problem. The earlier one-scalar classification does not mean that
+the original Kerr conjecture is one scalar away from completion.
 
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give

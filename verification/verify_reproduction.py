@@ -29,7 +29,7 @@ CALCULATIONS = (
     (verify_baseline, "results/baseline.json", 32, 0),
     (verify_mixed_horizon, "results/mixed-horizon.json", 18, 16),
     (verify_response_basis, "results/response-basis.json", 33, 0),
-    (verify_linear_drivers, "results/linear-drivers.json", 82, 0),
+    (verify_linear_drivers, "results/linear-drivers.json", 110, 0),
     (verify_mixed_solution, "results/mixed-solution.json", 36, 0),
     (verify_radial_response, "results/radial-response.json", 45, 0),
 )
@@ -152,7 +152,7 @@ def run(report_path=None):
     if os.environ.get("GITHUB_SHA"):
         report["github_commit"] = os.environ["GITHUB_SHA"]
         report["github_run_id"] = os.environ.get("GITHUB_RUN_ID")
-    print(f"Reproduced 32 baseline + 18 curvature checks, 16 Ricci components, 33 response-basis, 82 linear-driver, 36 mixed-solution and 45 radial-response checks; {link_count} local file links valid.")
+    print(f"Reproduced 32 baseline + 18 curvature checks, 16 Ricci components, 33 response-basis, 110 linear-driver, 36 mixed-solution and 45 radial-response checks; {link_count} local file links valid.")
     return report
 
 

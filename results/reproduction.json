@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at_utc": "2026-12-02T05:37:55.603079+00:00",
+  "completed_at_utc": "2026-12-08T05:38:55.543418+00:00",
   "evidence_level": "reproduction of declared symbolic identities and saved evidence; no matched Love coefficient",
   "python_version": "3.11.1",
   "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -12,11 +12,11 @@
     "requirements.txt": "62a66612eba47ab2843e8c22844ee6ab9e64b1a2af5c31975d56443c14d6b1ac",
     "verification/verify_baseline.py": "680f79ef9519604f76d1fb402bfb53962c55e035e71335950bfb660aecba0237",
     "verification/verify_formal_transcription.py": "ff28858c96193983718b1258e052a6e1cad82f73c8fa2b8924c5171e230f2665",
-    "verification/verify_linear_drivers.py": "27b4c41fe9c75638fc8d0c26578faf6df66a73eb8df002eda069cd238bf793ad",
+    "verification/verify_linear_drivers.py": "7e477cd895ca6d843c1c547850a8f6a5879dd29bb6808952003c16c521e7a89f",
     "verification/verify_mixed_horizon.py": "5249b757101e6b7d2f8ab9a0a6049bca458765d532702a5e681bcb45bebd078f",
     "verification/verify_mixed_solution.py": "f02cc5b6c49ea3aed898a8de965a3b2d1275200c223935674b95889749b1e867",
     "verification/verify_radial_response.py": "a1ec936e79c123c54f4cbeb7f0e1afe784d43801240100ec5e6da7c117ba03f2",
-    "verification/verify_reproduction.py": "9793455eebbb29e9bc9d1cafa86885c474b214f83bb908c38b36993eb847158d",
+    "verification/verify_reproduction.py": "a43f217e2fa22537a9f7308631b91e3a412a9b66b6b2319d95b098c555cc0899",
     "verification/verify_response_basis.py": "97a6e42a3f51f19e6d0a1eb186fff34f74e5246964f0cac670c2cafa916afef0",
     "formal/CheckAxioms.lean": "9789fef5303f9de3598e374027590ecd1adea8190a2b78316803be0a8a4cf948",
     "formal/KerrRadial.lean": "420c11a4eaeb58b520aa9765f5c07510159675d005e498b8a78e51a7f98c1d7a",
@@ -29,7 +29,7 @@
     "results/baseline.json": "1c82ffc6244d42037cf28e83746d7b064ff10690c4a1fa678aceae9fc6bf890f",
     "results/mixed-horizon.json": "26d3a744a34d2ae7c358172b53013e03f9f585aaf93464b01f576edbaa57df77",
     "results/response-basis.json": "787ec6e26008c5acd7afd395f8fa72f31ce656fabbb4df2924f0dc03eb1783f6",
-    "results/linear-drivers.json": "27c597df67bf446d353e9efb834b8555c38a552972e1c4a8dd54f7a845f60858",
+    "results/linear-drivers.json": "59903c293e0a0ba0164028012a5c6b5bd4a2846128da72a403bd7deac3f8d85b",
     "results/mixed-solution.json": "ae88c7857a1252b2eee98cc434d0394f640fa403afd291849d7a7f4db0432d97",
     "results/radial-response.json": "094bc2eb66e97ded97ddcdf26c474656153848c674b9e877ca379b4b3c8fa9fb"
   },
@@ -40,7 +40,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.76
+      "elapsed_seconds": 2.778
     },
     {
       "record": "results/mixed-horizon.json",
@@ -48,7 +48,7 @@
       "vacuum_ricci_components_checked": 16,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.528
+      "elapsed_seconds": 2.482
     },
     {
       "record": "results/response-basis.json",
@@ -56,15 +56,15 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 0.116
+      "elapsed_seconds": 0.114
     },
     {
       "record": "results/linear-drivers.json",
-      "checks_passed": 82,
+      "checks_passed": 110,
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 24.053
+      "elapsed_seconds": 25.356
     },
     {
       "record": "results/mixed-solution.json",
@@ -72,7 +72,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 8.682
+      "elapsed_seconds": 7.887
     },
     {
       "record": "results/radial-response.json",
@@ -80,9 +80,9 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 5.237
+      "elapsed_seconds": 4.797
     }
   ],
-  "local_markdown_file_links_checked": 216,
+  "local_markdown_file_links_checked": 205,
   "expected_scientific_records_rewritten": false
 }

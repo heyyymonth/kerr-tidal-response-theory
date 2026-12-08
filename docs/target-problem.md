@@ -115,6 +115,13 @@ recursion is not an admissible change. The audit must either prove equality of
 the complete data, or specify corrections and re-establish the equations and
 regularity for the corrected fields.
 
+The [explicit boundary variation](linear-construction.md#7-an-explicit-boundary-data-variation)
+now supplies a first compatibility calculation: a homogeneous odd $j=3$
+addition and its required real spin-squared completion remove the hexadecapolar
+driver's leading odd growing term. The dipole data stay fixed, lower odd terms
+remain, and the mixed source changes. This is an exact formal Ernst calculation;
+metric admissibility and physical source identification remain open.
+
 ## Response requirements
 
 The reduced problem uses the fixed radial operator, field variable and
@@ -133,6 +140,35 @@ after extracting a number so as to make it zero is not evidence for vanishing.
 Same-source response differences cancel additive reference shifts in the fixed
 coordinate and basis. They need not supply a nontrivial observable: complete
 data and uniqueness may leave only one admissible solution to compare.
+
+## Assessment and next priority
+
+The original vanishing conjecture has not been established. The most substantial
+Kerr-specific work is the explicit linear and mixed construction for known
+seed-family data. The Lean prescription theorem verifies a narrower calculus
+and linear-algebra statement about references for fixed radial sources. It
+does not supply the missing field calibration or favor zero over nonzero.
+
+In particular, "one scalar remains" does not mean that the original Kerr problem
+is one scalar away from completion. It applies to linear references on the two
+recorded sources. Changing the drivers changes the mixed source, as the boundary
+variation now demonstrates, and requires a fresh reduction before applying or
+extending that classification.
+
+The next priority is geometric interpretation of the boundary variation:
+reconstruct its metric and leading magnetic Weyl data, check horizon/axis
+extension, and determine which coefficient represents an independently applied
+moment in the fixed frame. This decides whether the intended target actually
+requires the correction. If it does, solve the changed mixed problem with
+independently stated mixed exterior data. A justified source-reference
+normalization and response extraction must then use that same problem.
+
+A mathematical theorem with explicit conventions can precede physical matching.
+Identification with the original independently matched coefficient requires
+the latter bridge. The present ambiguity theorem shows that the chosen reduced
+conditions are insufficient, not that a well-defined Love coefficient is
+impossible. The [matching discussion](regularity-and-matching.md) explains how
+an independently constructed reference can supply additional structure.
 
 ## Completion criteria
 

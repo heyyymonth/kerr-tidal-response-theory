@@ -17,6 +17,7 @@ problem and the interpretation of the result.
 | The radial primitive is determined from the source without using the unknown spin-squared field. | The source uses the linear fields and lower mixed orders; its partial fractions construct the primitive directly. | A general existence theorem for source classes beyond the one studied. |
 | The declared radial connection has the stated rational value. | Direct evaluation agrees with the source-and-horizon derivation; selected identities are also checked in [Lean](../formal/README.md). | A preferred subtraction, or an independently matched physical Love coefficient. |
 | Linear primitive prescriptions have precisely the stated constant-functional freedom; static calibration leaves one scalar on the two-source space. | Global interval constancy, linearity, calibrated classification, converse shifts, an explicit prescription and source independence are checked in [Lean](../formal/README.md); see [the theorem](prescription-freedom.md). | Nonlinear prescription classes, coordinate invariance, the additional normalization and the physical source map. |
+| The odd boundary variation and its spin-squared companion satisfy the linear equations and change the mixed source. | 28 additional exact checks in the existing [linear script](../verification/verify_linear_drivers.py), with independent field/source expressions and nonzero defect witnesses; [derivation](linear-construction.md#7-an-explicit-boundary-data-variation). | Tensor regularity and source calibration for the modified field, a changed mixed solution, and Lean formalization of this audit. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 Ricci-component checks impose local vacuum relations before contraction.
@@ -69,8 +70,9 @@ in the resulting coefficient would not resolve that freedom.
 
 The [prescription theorem](prescription-freedom.md) now supplies that
 classification for real-linear rules on the span of the two recorded sources.
-The next step is to justify an additional normalization or work only with the
-quantities independent of the remaining shift. Physical matching is a possible
+The next step is to identify the intended driver data, then justify an
+additional normalization for that source problem or work only with quantities
+independent of the remaining shift. Physical matching is a possible
 later selection principle. The [target specification](target-problem.md) also
 records the boundary-data comparison required before applying the calculation
 to the original conjecture.

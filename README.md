@@ -53,6 +53,13 @@ local obstruction to a singular decaying seed in a restricted vacuum family.
 That obstruction does not determine the regular solution driven by interacting
 fields. A vanishing response would also allow tidal deformation of the horizon.
 
+An [explicit boundary variation](docs/linear-construction.md#7-an-explicit-boundary-data-variation)
+now changes the hexadecapolar driver’s leading odd growing datum and supplies
+the real spin-squared correction required by the equations. It also changes
+the mixed source. Metric admissibility and physical source calibration of this
+modified driver remain open; the original response value cannot simply be
+transferred to it.
+
 ## Reading guide
 
 | Note | Content |

@@ -1,7 +1,7 @@
 # Literature scope and source-version audit
 
-This audit records source checks made on 13–24 November 2026
-(America/Los_Angeles). It covers the foundation and nearby literature, rather
+This audit records source checks begun on 13–24 November 2026, with dated
+follow-ups below (America/Los_Angeles). It covers the foundation and nearby literature, rather
 than an exhaustive priority search. The independently matched aligned
 quadrupole–hexadecapole response at spin-squared order remains unresolved, and
 its novelty is not established. The dated sections distinguish the scope of
@@ -119,3 +119,15 @@ branches and their normalization are checked directly in
 section 3, distinguishes coordinate and reference-solution choices. It is
 context for our explicit subtraction comparison, not a source for the new
 conditional coefficient or an assertion about the present status of matching.
+
+## 7 December 2026 direction review
+
+[Combaluzier-Szteinsznaider et al., arXiv:2410.10952v2](https://arxiv.org/html/2410.10952v2#S4.SS2),
+sections 4.1–4.2, were rechecked as a methodological template: specify the
+reference through the bulk and worldline theory, then match the black-hole
+solution. This separates source-generated terms from additional tidal
+couplings without choosing a reference to force the desired answer. The
+calculation is static Schwarzschild and does not supply the missing rotating
+224 spin-squared calibration. The project’s reduced prescription ambiguity
+therefore diagnoses incomplete conditions; it is not an impossibility theorem
+for defining a matched response. No new priority claim follows from this review.

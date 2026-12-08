@@ -321,7 +321,7 @@ require separate convergence control, and no convergent all-spin theorem is asse
 
 ## 6. Verification and related constructions
 
-[verify_linear_drivers.py](../verification/verify_linear_drivers.py) gives 82 exact checks of
+[verify_linear_drivers.py](../verification/verify_linear_drivers.py) retains 82 exact checks of
 the map derivative, six differential equations, parity, horizon values, metric
 identities and representative kernel branches. The general kernel and analytic
 extension arguments above are proofs with stated assumptions, not consequences
@@ -336,3 +336,120 @@ growing data, a different rotating frame or physical matching would require a
 further transformation. In particular, the present $\epsilon_\ell$ family has
 not been identified with the external variables in the
 [response definition](response-definition.md).
+
+## 7. An explicit boundary-data variation
+
+This calculation, added on 7 December 2026, separates a change of the applied
+data from a change of response convention. It constructs another formal linear
+Ernst field through spin squared. Its reconstructed metric extension and its
+identification with physical electric and magnetic moments are not yet proved.
+
+For an angular projection $v_\ell^{(1)}=\sum_j v_{\ell j}(x)P_j(y)$, the full
+odd content of the recorded drivers is $j=1,3$ for $\ell=2$ and $j=1,3,5$ for
+$\ell=4$. The exact projections and angular reconstructions are saved in the
+`boundary_data_audit` section of [linear-drivers.json](../results/linear-drivers.json).
+Their polynomial radial parts are:
+
+| Driver | Angular mode | Polynomial part of $v_{\ell j}$ |
+|---|---|---|
+| $\ell=2$ | $j=1$ | $-4x/3+16/5$ |
+| $\ell=2$ | $j=3$ | $4/5$ |
+| $\ell=4$ | $j=1$ | $-136x/3675+64/735$ |
+| $\ell=4$ | $j=3$ | $-4x^3/105+88x^2/945-52x/525+104/945$ |
+| $\ell=4$ | $j=5$ | $4x^2/189-8x/147+92/1323$ |
+
+The $j=1$ growing homogeneous branch is the rotating-frame mode of section 5.
+The $j=3$ sector admits the following explicitly completed homogeneous
+perturbation, with no zero-spin change:
+
+```math
+\delta h=i\chi V_3+\chi^2W_3,\qquad
+V_3=15x(x-1)^2P_3(y),
+```
+```math
+W_3=fU_3,\qquad
+U_3=\frac{(60-90x)P_2(y)+(24-120x)P_4(y)}7.
+```
+
+**Exact differential identities.** With $f,t,D,B$ as above, direct
+substitution gives
+
+```math
+fDV_3-2B(f,V_3)=0,\qquad
+fDW_3+W_3Df-2B(f,W_3)+2B(t,V_3)=0.
+```
+
+To obtain the second identity, use the real-sector factorization
+$L_0(fU)=f^2DU$. The required polynomial source is
+
+```math
+-\frac{2B(t,V_3)}{f^2}
+=\frac{360x-360}{7}P_2(y)+\frac{2160x-480}{7}P_4(y).
+```
+
+The displayed $U_3$ solves that separated equation. This derivation fixes a
+particular completion; additional real homogeneous solutions would correspond
+to further second-spin-order boundary choices. The displayed functions have
+the required reflection parities, and $V_3$, its first radial derivative and
+$W_3$ vanish at $x=1$. These are statements about the potentials, not a proof of
+the full metric's horizon-axis extension.
+
+Set
+
+```math
+\lambda=\frac4{1575},\qquad
+\widetilde h_4=h_4+\lambda\delta h.
+```
+
+This cancels the leading $x^3P_3(y)$ term while preserving the zero-spin driver,
+the entire odd dipole and its declared spin residue $-32/735$. The $j=5$
+projection also stays unchanged. The remaining $j=3$ polynomial is
+
+```math
+\frac{16x^2}{945}-\frac{32x}{525}+\frac{104}{945}.
+```
+
+Thus cancelling the leading homogeneous datum does not set the full odd field
+to zero. Once that leading datum is fixed, the lower terms cannot be adjusted
+independently by another multiple of the same $V_3$. Both corrected spin
+recursions hold exactly. Keeping the changed $v_4^{(1)}$ but omitting
+$\lambda W_3$ instead produces a spin-squared residual of $44/945$ at
+$(x,y)=(2,1/2)$, proving that the companion correction is necessary.
+
+### The old mixed source changes
+
+Keep $h_2$ unchanged and denote its coefficients by $u_{20},v_{21},u_{22}$.
+Per unit coefficient of $\delta h$, the variation of the mixed source is
+$i\chi\Delta S_1+\chi^2\Delta S_2+O(\chi^3)$, where
+
+```math
+\Delta S_1=2B(u_{20},V_3)-u_{20}DV_3,
+```
+```math
+\Delta S_2=2B(u_{20},W_3)-2B(v_{21},V_3)
+-u_{20}DW_3-W_3Du_{20}.
+```
+
+The independent expansion of the mixed bilinear source verifies these
+identities. At the same exterior point,
+
+```math
+\lambda\Delta S_1=\frac{34}{315},\qquad
+\lambda\Delta S_2=-\frac{901}{3780}.
+```
+
+These exact nonzero witnesses establish that the old mixed field cannot solve
+the changed source problem unchanged. They are not point samples offered as
+proof of a differential identity. No new mixed solution or response coefficient
+is assigned here. In particular, the earlier $b_2$ and its two-source
+prescription classification cannot automatically be transferred to this
+modified problem.
+
+The 28 additional symbolic checks cover the projections, completed linear
+equations, parity and potential horizon values, changed boundary data,
+unchanged dipole normalization, and mixed-source variation. They extend the
+existing script to 110 checks without changing the original six driver
+functions or their 82 checks. This calculation is not yet formalized in Lean.
+The next geometric calculation is to reconstruct the modified metric and its
+leading magnetic Weyl data in the declared frame; removing an Ernst coefficient
+alone does not identify a pure-electric physical driver.
