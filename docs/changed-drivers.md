@@ -201,11 +201,18 @@ L_2=2xyXY/3,\qquad L_4=xyXY(7x^2y^2-3x^2-3y^2+3)/105.
 ```
 
 The twist equations at the mixed order give
-$(L_\ell)_x=2N_\ell Y(\Psi_\ell)_y$ and
-$(L_\ell)_y=-2N_\ell X(\Psi_\ell)_x$.
-The odd integration constant is fixed by reflection.
-The real potential transforms as
-$F'=F-2\Omega g_{t\phi}-\Omega^2 g_{\phi\phi}$.
+
+```math
+(L_\ell)_x=2N_\ell Y(\Psi_\ell)_y,\qquad
+(L_\ell)_y=-2N_\ell X(\Psi_\ell)_x.
+```
+
+Reflection fixes the odd integration constant. The real potential transforms as
+
+```math
+F'=F-2\Omega g_{t\phi}-\Omega^2 g_{\phi\phi}.
+```
+
 Consequently the complete alternative mixed field is
 
 ```math
@@ -220,7 +227,7 @@ w_2^*&=w_2+mfZ+\beta_2 A_4^{\rm met}+\beta_4 A_2^{\rm met}
 The final product comes from the quadratic rotation term even though the
 calculation is linear in each applied amplitude. The script builds the source
 from the changed linear pair independently and verifies the full forced
-equations for $w_1^*,w_2^*$. The mixed dipole residue stays $1024/33075$.
+equations for $w_1^{\ast}$ and $w_2^{\ast}$. The mixed dipole residue stays $1024/33075$.
 The four changed linear inputs are compared against the separate linear record.
 
 ## 5. Two radial conventions in two frames

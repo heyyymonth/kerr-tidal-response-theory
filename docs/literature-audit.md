@@ -136,8 +136,14 @@ for defining a matched response. No new priority claim follows from this review.
 
 [Costa and Herdeiro, arXiv:gr-qc/0612140v2](https://arxiv.org/html/gr-qc/0612140v2#S2.SS2),
 section 2.2, Eqs. (17), (20), (23), was inspected for the stationary weak-field
-magnetic tidal tensor. Their metric uses $g_{0i}=-2A_i$; after this conversion
-the declared orientation gives $\mathcal B_{ij}=-\partial_j(\nabla\times g_0)_i/2$.
+magnetic tidal tensor. With their potential labeled by a superscript and
+the orientation used in the linear calculation, the conversion gives
+
+```math
+g_{0i}=-2A_i^{\rm CH},\qquad
+\mathcal B_{ij}=-\tfrac12\partial_j(\nabla\times g_0)_i.
+```
+
 The arXiv metadata identifies the publication as PRD 78 (2008) 024021,
 [DOI](https://doi.org/10.1103/PhysRevD.78.024021); the equations were read in
 the author version, not independently compared with the publisher PDF.

@@ -629,12 +629,24 @@ The reconstructed leading Cartesian one-form $A_i=g_{0i}$ is
 \nabla\times\boldsymbol A=-\nabla\delta\varpi_{\rm lead}.
 ```
 
-Choose $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\cdots$,
-$\epsilon_{X_cY_cZ_c}=1$, stationary rest observers at leading order, and
-$\mathcal B_{ij}=\epsilon_i{}^{kl}C_{klj0}/2$. The stationary weak-field
-curvature formula is then $\mathcal B_{ij}=-\partial_j(\nabla\times A)_i/2$.
-This convention agrees with [Costa and Herdeiro, section 2.2, Eqs. (17), (23)](https://arxiv.org/html/gr-qc/0612140v2#S2.SS2)
-after converting their potential $A_i$ to our $g_{0i}=-2A_i$.
+Use stationary rest observers at leading order and the conventions
+
+```math
+R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\cdots,
+\qquad \epsilon_{X_cY_cZ_c}=1,\qquad
+\mathcal B_{ij}=\tfrac12\epsilon_i{}^{kl}C_{klj0}.
+```
+
+The stationary weak-field formula in
+[Costa and Herdeiro, section 2.2, Eqs. (17), (23)](https://arxiv.org/html/gr-qc/0612140v2#S2.SS2)
+uses a potential denoted here by $A_i^{\rm CH}$. In our convention
+
+```math
+A_i=g_{0i}=-2A_i^{\rm CH},\qquad
+\mathcal B_{ij}=-\tfrac12\partial_j(\nabla\times\boldsymbol A)_i.
+```
+
+Substitution gives
 
 ```math
 \mathcal B^{\rm lead}=\frac{45a\chi}{2M^3}
@@ -655,7 +667,7 @@ $-2x^3Y(5y^2-1)/105$. Conversion to Cartesian components removes one radial
 power, and two derivatives remove two more. Products of the background spin
 field $O(R^{-2})$ and the static electric perturbation $O(R^4)$ contribute at
 most $O(1)$ in curvature, including the leading stationary frame conversion.
-They cannot change the linear-in-$R$ coefficient. Lower magnetic terms remain.
+They cannot change the coefficient linear in $R$. Lower magnetic terms remain.
 Full calibration of a purely electric tide requires further data.
 
 The odd dipole is different. Its homogeneous twist $(x-2)y$ reconstructs to
@@ -815,7 +827,7 @@ Within the span of these corrections the conditions fix the coefficients
 without using the response. The script substitutes both fields back into the
 linear equations. The original fields remain available separately. The
 additional 45 checks for this section include the 20 Ricci coefficients,
-the omitted-$G$ control and the time and frame comparisons. The saved
+the control with $G$ omitted and the time and frame comparisons. The saved
 `boundary_choices` entry gives the full linear fields and polynomial data.
 Lean checks the constant-choice algebra in `shifted_horizon_area_variation`,
 `fixed_chart_horizon_zero_iff` and `fixed_chart_radial_factorization`.
