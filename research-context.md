@@ -76,12 +76,20 @@ that family. Transporting the azimuth then removes a declared constant angular
 shift for each driver. The [changed mixed solution](docs/changed-drivers.md)
 uses zero free diagonal coefficients for the polynomial correction except for
 a constant fixed at the poles. It includes products from both rotations.
-On the same corrected geometry the two raw prescriptions have disjoint zeros
-along a continuous family of frames. This limits the conclusions available
-from either zero. The next comparison should transport the reference with
-the solution. Physical electric and mixed data, parameter calibration and
-independent absolute normalization remain open. The earlier one-scalar
-classification concerns only the original two radial sources.
+The two raw prescriptions have disjoint zeros on the original rotation
+line and exactly two common zeros when the rotation rates vary independently.
+
+The [reference transport calculation](docs/reference-transport.md) establishes
+invariance of the radial difference for a solution and reference transported
+together. The static source, corrected spin source and three rotation terms
+span five dimensions. After fixing the static primitive and requiring the
+rotation law, linear rules on this space differ by one free scalar. Two
+explicit choices give zero and −64/539 on the same corrected geometry.
+One treats all rational pole terms as part of the reference. The other
+subtracts only the horizon pole from the inverse-cubic coefficient. Both are
+mathematical choices. An independent condition must distinguish the corrected
+spin direction to select an absolute value. The physical source and charge
+calibration remain open.
 
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give

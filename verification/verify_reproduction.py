@@ -31,7 +31,7 @@ CALCULATIONS = (
     (verify_response_basis, "results/response-basis.json", 33, 0),
     (verify_linear_drivers, "results/linear-drivers.json", 195, 0),
     (verify_mixed_solution, "results/mixed-solution.json", 82, 0),
-    (verify_radial_response, "results/radial-response.json", 107, 0),
+    (verify_radial_response, "results/radial-response.json", 162, 0),
 )
 
 
@@ -46,7 +46,10 @@ def local_links(pending_report=None):
         parts = document.relative_to(ROOT).parts
         if any(part.startswith(".") or part in {"tmp", "__pycache__"} for part in parts):
             continue
-        for target in re.findall(r"\]\(([^\s)]+)\)", document.read_text()):
+        # In a display such as C[R](x), x is an argument, not a file target.
+        prose = re.sub(r"^```math[ \t]*\n.*?^```[ \t]*$", "", document.read_text(),
+                       flags=re.MULTILINE | re.DOTALL)
+        for target in re.findall(r"\]\(([^\s)]+)\)", prose):
             url = urlsplit(target)
             if url.scheme or url.netloc or not url.path:
                 continue
@@ -164,7 +167,7 @@ def run(report_path=None):
         report["github_run_id"] = os.environ.get("GITHUB_RUN_ID")
     print(f"Reproduced 32 baseline + 18 curvature checks, 16 local-frame Ricci components, "
           f"33 response-basis, 195 linear-driver (including 20 direct Ricci), "
-          f"82 mixed-solution (including 20 direct Ricci) and 107 radial-response checks. "
+          f"82 mixed-solution (including 20 direct Ricci) and 162 radial-response checks. "
           f"Four changed inputs agree. {link_count} local file links valid.")
     return report
 

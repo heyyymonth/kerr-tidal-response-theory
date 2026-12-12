@@ -11,7 +11,7 @@ from pathlib import Path
 
 import sympy as sp
 
-from verify_linear_drivers import B, D, x, y
+from verify_linear_drivers import B, D, driver, x, y
 from verify_mixed_solution import changed_mixed, mixed_fields, mixed_source, polynomial_part, project
 
 
@@ -90,6 +90,185 @@ def frobenius_particular(source):
         else:
             ac[n] = rhs/((n-2)*(n+3))
     return ac, compatibility
+
+
+def rational_reference(source):
+    """Invert the source on polynomials of degree <=6 plus three pole terms.
+
+    The polynomial's x^2 coefficient is fixed to zero. Reject incompatible
+    sources instead of interpreting a failed inversion as a zero response.
+    """
+    source = sp.cancel(source)
+    plus = sp.cancel((x-1)**2*source)
+    minus = sp.cancel((x+1)**3*source)
+    h = plus.subs(x, 1)/2
+    a = -sp.diff(minus, x, 2).subs(x, -1)/12
+    b = -minus.subs(x, -1)/8
+    if any(term.has(sp.zoo, sp.nan, sp.oo, -sp.oo) for term in (h, a, b)):
+        raise ValueError("Source pole order exceeds the reference class")
+    poles = h/(x-1)+a/(x+1)+b/(x+1)**2
+    regular = sp.cancel(source-radial_operator(poles))
+    if not regular.is_polynomial(x) or sp.degree(regular, x) > 6:
+        raise ValueError("Source outside the polynomial and pole class")
+
+    coefficients = {}
+    for n in range(6, -1, -1):
+        rhs = regular.coeff(x, n)+(n+2)*(n+1)*coefficients.get(n+2, 0)
+        if n == 2:
+            if sp.cancel(rhs) != 0:
+                raise ValueError("Resonant polynomial forcing")
+            coefficients[n] = sp.S.Zero
+        else:
+            coefficients[n] = rhs/((n-2)*(n+3))
+    return poles+sum(c*x**n for n, c in coefficients.items()), (h, a, b)
+
+
+def independent_rotations(check, changed):
+    """Return radial changes and their independently varied sources for p, q, pq."""
+    d, Y = x+1, 1-y*y
+    t, V, W = 2*y/d**2, (x-2)*y, 2*Y/d
+    m = sp.Rational(4, 1575)
+    changes, forcing = [], []
+    # p changes driver 2 and so contracts with driver 4. q contracts with 2.
+    for label, ell, n in (("p", 4, sp.Rational(1, 105)), ("q", 2, sp.Rational(1, 3))):
+        (u, v, _), (psi, left, right) = driver(ell)
+        A = n*(X*(left+right+y*(left-right))+d*Y*(left+right)-4*psi*X)/d**2
+        if ell == 4:
+            A += m*(x-1)*changed["Q"]
+            v += m*changed["V"]
+        twist = changed[f"L{ell}"]
+        # V and W are the first- and second-spin linear rotation terms.
+        odd = 2*B(V, u)-u*D(V)
+        even = 2*B(W, u)-2*B(V, v)-W*D(u)-u*D(W)-2*B(t, twist)
+        check(f"Independent rotation {label} odd equation", f*D(twist)-2*B(f, twist), odd)
+        changes.append(sp.cancel(A))
+        forcing.append(sp.cancel(even))
+    changes.append(-d**2*Y/2)
+    forcing.append(-2*B(V, V))
+
+    shifts, sources = [], []
+    for label, field, source in zip(("p", "q", "pq"), changes, forcing):
+        check(f"Independent rotation {label} real equation before projection",
+              f*D(field)+field*D(f)-2*B(f, field), source)
+        shift = sp.cancel(project(field, 2)/f)
+        projected = sp.cancel(project(source, 2)/f**2)
+        check(f"Independent rotation {label} radial equation", radial_operator(shift), projected)
+        shifts.append(shift)
+        sources.append(projected)
+
+    # Compose a second rotation using the first rotation's metric cross terms.
+    p, q, r, s = sp.symbols("p q r s")
+    A4, A2, cross = changes
+    sequential = p*A4+q*A2+p*q*cross+r*(A4+q*cross)+s*(A2+p*cross)+r*s*cross
+    check("Compose rotations in the transformed frame", sequential,
+          (p+r)*A4+(q+s)*A2+(p+r)*(q+s)*cross)
+    check("Recover the prescribed-frame metric change",
+          (p*A4+q*A2+p*q*cross).subs({p: sp.Rational(4, 3), q: sp.Rational(136, 3675)}),
+          changed["frame2"])
+    return shifts, sources
+
+
+def reference_comparison(check, changed, static, corrected, solution, polynomials):
+    """Audit source-only references and the independent two-parameter rotation."""
+    shifts, sources = independent_rotations(check, changed)
+    basis = [static, corrected, *sources]
+    powers = (6, 5, 3, 1, 0)
+    matrix = sp.Matrix([[sp.expand(polynomial_part(src)).coeff(x, n) for src in basis]
+                        for n in powers])
+    check("Five independent source coordinates", matrix.det(), -sp.Rational(8388608, 8338372875))
+
+    # This construction uses no actual radial solution. The same source class
+    # also supplies an exact exterior representative of the Laurent reference.
+    records = {}
+    finite, laurent = [], []
+    names = ("static", "corrected", "p", "q", "pq")
+    for name, src, shift in zip(names, basis, [None, None, *shifts]):
+        T, (h, a, b) = rational_reference(src)
+        check(f"{name} source-only rational inverse", radial_operator(T), src)
+        check(f"{name} growing coefficient fixed", sp.expand(polynomial_part(T)).coeff(x, 2))
+        J = source_primitive(src)[0]
+        fp = sp.cancel(J-flux(T))
+        tail = sp.Rational(15, 2)*(h+a-2*b)
+        # Independent series from F, including both free Laurent coefficients.
+        ref = frobenius_particular(src)[0]
+        series = laurent_coefficients(T-tail*Q)
+        check(f"{name} exact exterior lift of Frobenius reference through x^-7",
+              sum((series[n]-ref[n])*x**n for n in ref))
+        check(f"{name} finite part reference flux", flux(T-fp*Q), J)
+        finite.append(fp)
+        laurent.append(tail)
+        records[name] = {
+            "source": str(sp.apart(src, x)), "rational_reference": str(sp.apart(T, x)),
+            "h": str(h), "a": str(a), "b": str(b),
+            "finite_part_of_rational_reference": str(fp),
+            "laurent_of_rational_reference": str(tail),
+        }
+        if shift is not None:
+            records[name]["field_shift"] = str(sp.apart(shift, x))
+            grow = sp.expand(polynomial_part(shift)).coeff(x, 2)*sp.Rational(2, 3)
+            check(f"Rotation {name} rational reference transport up to P", shift-T, grow*P)
+            check(f"Rotation {name} has no negative pole", a/(x+1)+b/(x+1)**2)
+        elif name == "static":
+            check("Both pole references agree with the static primitive", flux(T), J)
+            check("Static horizon subtraction is zero", h)
+        else:
+            base_ref = T
+            base_h, base_a, base_b = h, a, b
+
+    # Compare with the actual projected solution only after fixing the references.
+    p, q = sp.symbols("p q")
+    delta = p*shifts[0]+q*shifts[1]+p*q*shifts[2]
+    growth = sp.expand(polynomial_part(solution)).coeff(x, 2)*sp.Rational(2, 3)
+    check("Corrected solution differs from rational reference by P", solution-base_ref, growth*P)
+    rotated = solution+delta
+    fresh = {
+        "Finite": -finite_part_infinity(flux(rotated)),
+        "Laurent": sp.Rational(15, 2)*laurent_coefficients(rotated)[-3],
+    }
+    pair = {}
+    for label, coefficients, target in (
+        ("Finite", finite, -sp.Rational(18812, 218295)-128*p/2205-44*q/21+6*p*q),
+        ("Laurent", laurent, -sp.Rational(1184, 14553)-32*p/147-160*q/21+20*p*q),
+    ):
+        _, base, cp, cq, cpq = coefficients
+        T = base_ref-base*Q
+        raw = base+p*cp+q*cq+p*q*cpq
+        check(f"Independent rotations {label} polynomial", raw, target)
+        z = sp.Symbol("z", real=True)
+        check(f"{label} original rotation line",
+              raw.subs({p: 4*z/3, q: 136*z/3675}),
+              sp.sympify(polynomials["frame"+label], locals={"z": z}))
+        check(f"{label} transported reference and solution", flux(T+delta)-flux(solution+delta), base)
+        check(f"{label} reference reset defect", fresh[label]-base, p*cp+q*cq+p*q*cpq)
+        pair["pair"+label] = str(sp.expand(raw))
+
+    # Neither invariant convention uses the value of the actual solution as input.
+    # Probe the same rules on the entire homogeneous family, including Q.
+    c, k = sp.symbols("c k")
+    field = solution+delta+c*P+k*Q
+    horizon_only = sp.Rational(15, 2)*(base_a-2*base_b)
+    Th = base_ref-horizon_only*Q
+    check("Horizon pole reference solves the corrected source", radial_operator(Th), corrected)
+    check("Horizon pole reference with both rotations and homogeneous modes",
+          flux(Th+delta)-flux(field), k-sp.Rational(64, 539))
+    check("Both poles reference with both rotations and homogeneous modes",
+          flux(base_ref+delta)-flux(field), k)
+    check("Reference separation from negative pole data", horizon_only, -sp.Rational(64, 539))
+    check("Corrected negative pole coefficients", base_a*x+base_b, -(512*x+64)/24255)
+    both = sp.cancel(flux(base_ref)-flux(solution))
+    check("Laurent to horizon-only change", laurent[1]-horizon_only, sp.Rational(15, 2)*base_h)
+    check("Omitting the product term from the reference changes the comparison at x=2",
+          -flux(shifts[2]).subs(x, 2), 162)
+    return {
+        "scope": "Exterior radial comparison for the corrected drivers, with independent rigid rotations p, q. No new mixed rotation.",
+        "basis_order": list(names), "polynomial_powers": list(powers),
+        "source_coefficients": [[str(value) for value in matrix.row(i)] for i in range(matrix.rows)],
+        "source_determinant": str(matrix.det()), "basis": records,
+        "raw_polynomials": pair,
+        "transported_from_unrotated": {"finite_part": str(finite[1]), "laurent": str(laurent[1])},
+        "pole_prescriptions": {"horizon_only": str(horizon_only), "both_poles": str(both)},
+        "remaining_freedom": "One arbitrary scalar on corrected spin squared for real-linear, static-calibrated, frame-covariant primitives on this source span.",
+    }
 
 
 def run():
@@ -238,6 +417,9 @@ def run():
         check(f"Rotation family {name} from projected quadratic term", value, target)
         frame_polynomials[name] = str(sp.factor(value))
 
+    corrected = sp.cancel(sources[1]+m4*unit_source)
+    solution = sp.cancel(project(w2+m4*unit_field, 2)/f)
+    transport = reference_comparison(check, changed, sources[0], corrected, solution, frame_polynomials)
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
@@ -245,6 +427,7 @@ def run():
         "definition": "b=J[F]-(x^2-1)(P2 R'-P2' R), J'=P2 F, FP_infinity J=0, R=Pi2(w)/f",
         "sectors": sectors,
         "octupole": octupole,
+        "reference_transport": transport,
         "changed_drivers": {
             "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",
             "octupole_weight": str(m4),

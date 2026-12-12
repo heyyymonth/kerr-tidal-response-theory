@@ -1,7 +1,7 @@
 {
-  "script_sha256": "8e6fe0f805f9d883b3f2ad00e2192686959a26e9d7ac8c4c7b3215bbdf676446",
+  "script_sha256": "171315259612b0dccbadb8dea7ab300de139d6bf23718e38cb4cf9135e0faa4c",
   "sympy_version": "1.11.1",
-  "checks_passed": 107,
+  "checks_passed": 162,
   "checks": [
     {
       "name": "Growing Legendre branch equation",
@@ -537,6 +537,281 @@
       "name": "Rotation family frameLaurent from projected quadratic term",
       "expected": "2176*z**2/2205 - 2944*z/5145 - 1184/14553",
       "status": "verified"
+    },
+    {
+      "name": "Independent rotation p odd equation",
+      "expected": "2*y*(x**2 - 1)*((x - 1)*(140*x**3*y**4 - 120*x**3*y**2 + 12*x**3 - 60*x*y**4 + 72*x*y**2 - 12*x)/(420*(x + 1)) - (x - 1)*(35*x**4*y**4 - 30*x**4*y**2 + 3*x**4 - 30*x**2*y**4 + 36*x**2*y**2 - 6*x**2 + 3*y**4 - 6*y**2 - 5)/(420*(x + 1)**2) + (35*x**4*y**4 - 30*x**4*y**2 + 3*x**4 - 30*x**2*y**4 + 36*x**2*y**2 - 6*x**2 + 3*y**4 - 6*y**2 - 5)/(420*(x + 1))) + (1 - y**2)*(x - 2)*(x - 1)*(140*x**4*y**3 - 60*x**4*y - 120*x**2*y**3 + 72*x**2*y + 12*y**3 - 12*y)/(210*(x + 1)) - (x - 1)*(2*x*y - 2*y*(x - 2))*(35*x**4*y**4 - 30*x**4*y**2 + 3*x**4 - 30*x**2*y**4 + 36*x**2*y**2 - 6*x**2 + 3*y**4 - 6*y**2 - 5)/(420*(x + 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation q odd equation",
+      "expected": "2*y*(x**2 - 1)*((x - 1)*(6*x*y**2 - 2*x)/(3*(x + 1)) - (x - 1)*(3*x**2*y**2 - x**2 - y**2 - 1)/(3*(x + 1)**2) + (3*x**2*y**2 - x**2 - y**2 - 1)/(3*(x + 1))) + 2*(1 - y**2)*(x - 2)*(x - 1)*(6*x**2*y - 2*y)/(3*(x + 1)) - (x - 1)*(2*x*y - 2*y*(x - 2))*(3*x**2*y**2 - x**2 - y**2 - 1)/(3*(x + 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation p real equation before projection",
+      "expected": "(-80*x**5*y**4 + 48*x**5*y**2 - 360*x**4*y**6 + 516*x**4*y**4 - 144*x**4*y**2 + 4*x**4 + 320*x**3*y**6 - 264*x**3*y**4 + 16*x**3*y**2 - 8*x**3 + 252*x**2*y**6 - 452*x**2*y**4 + 180*x**2*y**2 - 12*x**2 - 192*x*y**6 + 232*x*y**4 - 96*x*y**2 + 24*x - 12*y**6 + 40*y**4 - 12*y**2)/(105*x**2 + 210*x + 105)",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation p radial equation",
+      "expected": "(-288*x**5 + 576*x**4 + 256*x**3 - 384*x**2 - 480*x + 192)/(2205*x**2 - 4410*x + 2205)",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation q real equation before projection",
+      "expected": "(8*x**4 + 16*x**3*y**2 - 16*x**3 - 80*x**2*y**4 + 80*x**2*y**2 - 16*x**2 + 80*x*y**4 - 112*x*y**2 + 32*x + 8*y**4)/(3*x**2 + 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation q radial equation",
+      "expected": "(224*x**3 + 160*x**2 - 608*x + 96)/(63*x**2 - 126*x + 63)",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation pq real equation before projection",
+      "expected": "-2*y**2*(x**2 - 1) - 2*(1 - y**2)*(x - 2)**2",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotation pq radial equation",
+      "expected": "(-16*x**3 - 12*x**2 + 24*x + 20)/(3*x**2 - 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "Compose rotations in the transformed frame",
+      "expected": "-(1 - y**2)*(p + r)*(q + s)*(x + 1)**2/2 + (p + r)*(10*x**4*y**4 - 12*x**4*y**2 + 2*x**4 + 10*x**3*y**6 - 14*x**3*y**4 + 2*x**3*y**2 + 2*x**3 - 12*x**2*y**4 + 12*x**2*y**2 - 6*x*y**6 + 10*x*y**4 - 6*x*y**2 + 2*x + 2*y**4 - 2)/(105*x + 105) + (q + s)*(-2*x**3*y**2 + 2*x**3 - 2*x**2*y**2 + 2*x**2 + 4*x*y**4 - 6*x*y**2 + 2*x + 2*y**2 - 2)/(3*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "Recover the prescribed-frame metric change",
+      "expected": "8*(y - 1)*(y + 1)*(175*x**4*y**2 - 35*x**4 + 175*x**3*y**4 - 70*x**3*y**2 - 35*x**3 - 210*x**2*y**2 + 68*x**2 - 105*x*y**4 + 138*x*y**2 + 33*x + 35*y**2 + 103)/(11025*(x + 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Five independent source coordinates",
+      "expected": "-8388608/8338372875",
+      "status": "verified"
+    },
+    {
+      "name": "static source-only rational inverse",
+      "expected": "32*x**2*(27*x**4 - 26*x**2 + 3)/6615",
+      "status": "verified"
+    },
+    {
+      "name": "static growing coefficient fixed",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static exact exterior lift of Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static finite part reference flux",
+      "expected": "16*x**3*(x - 1)*(x + 1)*(3*x**2 - 1)**2/6615",
+      "status": "verified"
+    },
+    {
+      "name": "Both pole references agree with the static primitive",
+      "expected": "16*x**3*(x - 1)*(x + 1)*(3*x**2 - 1)**2/6615",
+      "status": "verified"
+    },
+    {
+      "name": "Static horizon subtraction is zero",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected source-only rational inverse",
+      "expected": "(-85536*x**11 - 104544*x**10 + 212256*x**9 + 326592*x**8 - 101088*x**7 - 520736*x**6 - 166176*x**5 + 617952*x**4 + 214912*x**3 - 470784*x**2 - 74880*x + 169440)/(218295*x**5 + 218295*x**4 - 436590*x**3 - 436590*x**2 + 218295*x + 218295)",
+      "status": "verified"
+    },
+    {
+      "name": "corrected growing coefficient fixed",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected exact exterior lift of Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected finite part reference flux",
+      "expected": "-4*(3564*x**12 + 4455*x**11 - 7425*x**10 - 13185*x**9 + 675*x**8 + 29190*x**7 + 8630*x**6 - 50562*x**5 + 978*x**4 + 52402*x**3 - 6454*x**2 - 20636*x + 544)/(218295*(x - 1)*(x + 1)**2)",
+      "status": "verified"
+    },
+    {
+      "name": "p source-only rational inverse",
+      "expected": "(-288*x**5 + 576*x**4 + 256*x**3 - 384*x**2 - 480*x + 192)/(2205*x**2 - 4410*x + 2205)",
+      "status": "verified"
+    },
+    {
+      "name": "p growing coefficient fixed",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p exact exterior lift of Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p finite part reference flux",
+      "expected": "-8*(9*x**7 - 9*x**6 - 30*x**5 - 14*x**4 + 25*x**3 + 15*x**2 + 4*x - 16)/(2205*(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation p rational reference transport up to P",
+      "expected": "88/6615 - 88*x**2/2205",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation p has no negative pole",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q source-only rational inverse",
+      "expected": "(224*x**3 + 160*x**2 - 608*x + 96)/(63*x**2 - 126*x + 63)",
+      "status": "verified"
+    },
+    {
+      "name": "q growing coefficient fixed",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q exact exterior lift of Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q finite part reference flux",
+      "expected": "4*(21*x**5 + 55*x**4 - 18*x**3 - 38*x**2 - 20*x + 32)/(63*(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation q rational reference transport up to P",
+      "expected": "4/27 - 4*x**2/9",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation q has no negative pole",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq source-only rational inverse",
+      "expected": "(-16*x**3 - 12*x**2 + 24*x + 20)/(3*x**2 - 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "pq growing coefficient fixed",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq exact exterior lift of Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq finite part reference flux",
+      "expected": "-2*(3*x**5 + 8*x**4 + 5*x**3 - 3*x**2 - 13*x + 8)/(3*(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation pq rational reference transport up to P",
+      "expected": "x**2/3 - 1/9",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation pq has no negative pole",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Corrected solution differs from rational reference by P",
+      "expected": "12008/916839 - 12008*x**2/305613",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotations Finite polynomial",
+      "expected": "6*p*q - 128*p/2205 - 44*q/21 - 18812/218295",
+      "status": "verified"
+    },
+    {
+      "name": "Finite original rotation line",
+      "expected": "1088*z**2/3675 - 35872*z/231525 - 18812/218295",
+      "status": "verified"
+    },
+    {
+      "name": "Finite transported reference and solution",
+      "expected": "-18812/218295",
+      "status": "verified"
+    },
+    {
+      "name": "Finite reference reset defect",
+      "expected": "6*p*q - 128*p/2205 - 44*q/21",
+      "status": "verified"
+    },
+    {
+      "name": "Independent rotations Laurent polynomial",
+      "expected": "20*p*q - 32*p/147 - 160*q/21 - 1184/14553",
+      "status": "verified"
+    },
+    {
+      "name": "Laurent original rotation line",
+      "expected": "2176*z**2/2205 - 2944*z/5145 - 1184/14553",
+      "status": "verified"
+    },
+    {
+      "name": "Laurent transported reference and solution",
+      "expected": "-1184/14553",
+      "status": "verified"
+    },
+    {
+      "name": "Laurent reference reset defect",
+      "expected": "20*p*q - 32*p/147 - 160*q/21",
+      "status": "verified"
+    },
+    {
+      "name": "Horizon pole reference solves the corrected source",
+      "expected": "(-85536*x**11 - 104544*x**10 + 212256*x**9 + 326592*x**8 - 101088*x**7 - 520736*x**6 - 166176*x**5 + 617952*x**4 + 214912*x**3 - 470784*x**2 - 74880*x + 169440)/(218295*x**5 + 218295*x**4 - 436590*x**3 - 436590*x**2 + 218295*x + 218295)",
+      "status": "verified"
+    },
+    {
+      "name": "Horizon pole reference with both rotations and homogeneous modes",
+      "expected": "k - 64/539",
+      "status": "verified"
+    },
+    {
+      "name": "Both poles reference with both rotations and homogeneous modes",
+      "expected": "k",
+      "status": "verified"
+    },
+    {
+      "name": "Reference separation from negative pole data",
+      "expected": "-64/539",
+      "status": "verified"
+    },
+    {
+      "name": "Corrected negative pole coefficients",
+      "expected": "-512*x/24255 - 64/24255",
+      "status": "verified"
+    },
+    {
+      "name": "Laurent to horizon-only change",
+      "expected": "544/14553",
+      "status": "verified"
+    },
+    {
+      "name": "Omitting the product term from the reference changes the comparison at x=2",
+      "expected": "162",
+      "status": "verified"
     }
   ],
   "evidence_level": "Exact quadrupolar reduction and source-only finite-part connection coefficient in fixed coordinates; subtraction dependent",
@@ -641,6 +916,124 @@
       "-1": "0",
       "-3": "0"
     }
+  },
+  "reference_transport": {
+    "scope": "Exterior radial comparison for the corrected drivers, with independent rigid rotations p, q. No new mixed rotation.",
+    "basis_order": [
+      "static",
+      "corrected",
+      "p",
+      "q",
+      "pq"
+    ],
+    "polynomial_powers": [
+      6,
+      5,
+      3,
+      1,
+      0
+    ],
+    "source_coefficients": [
+      [
+        "32/245",
+        "-96/245",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-64/735",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "6368/24255",
+        "-32/245",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-190688/218295",
+        "544/2205",
+        "32/9",
+        "-16/3"
+      ],
+      [
+        "0",
+        "23392/43659",
+        "704/2205",
+        "608/63",
+        "-44/3"
+      ]
+    ],
+    "source_determinant": "-8388608/8338372875",
+    "basis": {
+      "static": {
+        "source": "32*x**6/245 - 832*x**4/6615 + 32*x**2/2205",
+        "rational_reference": "8*x**6/2205 - 8*x**4/6615",
+        "h": "0",
+        "a": "0",
+        "b": "0",
+        "finite_part_of_rational_reference": "0",
+        "laurent_of_rational_reference": "0"
+      },
+      "corrected": {
+        "source": "-96*x**6/245 - 64*x**5/735 + 608*x**4/2205 + 6368*x**3/24255 + 32*x**2/735 - 190688*x/218295 + 23392/43659 + 1024/(8085*(x + 1)) + 256/(4851*(x + 1)**2) + 512/(24255*(x + 1)**3) - 2176/(72765*(x - 1)) + 2176/(218295*(x - 1)**2)",
+        "rational_reference": "-8*x**6/735 - 8*x**5/2205 - 8*x**4/2205 + 256*x**3/8085 + 37304*x/218295 - 11696/130977 - 512/(24255*(x + 1)) - 64/(24255*(x + 1)**2) + 1088/(218295*(x - 1))",
+        "h": "1088/218295",
+        "a": "-512/24255",
+        "b": "-64/24255",
+        "finite_part_of_rational_reference": "-18812/218295",
+        "laurent_of_rational_reference": "-1184/14553"
+      },
+      "p": {
+        "source": "-32*x**3/245 + 544*x/2205 + 704/2205 + 128/(735*(x - 1)) - 128/(2205*(x - 1)**2)",
+        "rational_reference": "-16*x**3/735 - 64*x/2205 - 352/6615 - 64/(2205*(x - 1))",
+        "h": "-64/2205",
+        "a": "0",
+        "b": "0",
+        "finite_part_of_rational_reference": "-128/2205",
+        "laurent_of_rational_reference": "-32/147",
+        "field_shift": "-16*x**3/735 - 88*x**2/2205 - 64*x/2205 - 88/2205 - 64/(2205*(x - 1))"
+      },
+      "q": {
+        "source": "32*x/9 + 608/63 + 128/(21*(x - 1)) - 128/(63*(x - 1)**2)",
+        "rational_reference": "-8*x/9 - 304/189 - 64/(63*(x - 1))",
+        "h": "-64/63",
+        "a": "0",
+        "b": "0",
+        "finite_part_of_rational_reference": "-44/21",
+        "laurent_of_rational_reference": "-160/21",
+        "field_shift": "-4*x**2/9 - 8*x/9 - 92/63 - 64/(63*(x - 1))"
+      },
+      "pq": {
+        "source": "-16*x/3 - 44/3 - 16/(x - 1) + 16/(3*(x - 1)**2)",
+        "rational_reference": "4*x/3 + 22/9 + 8/(3*(x - 1))",
+        "h": "8/3",
+        "a": "0",
+        "b": "0",
+        "finite_part_of_rational_reference": "6",
+        "laurent_of_rational_reference": "20",
+        "field_shift": "x**2/3 + 4*x/3 + 7/3 + 8/(3*(x - 1))"
+      }
+    },
+    "raw_polynomials": {
+      "pairFinite": "6*p*q - 128*p/2205 - 44*q/21 - 18812/218295",
+      "pairLaurent": "20*p*q - 32*p/147 - 160*q/21 - 1184/14553"
+    },
+    "transported_from_unrotated": {
+      "finite_part": "-18812/218295",
+      "laurent": "-1184/14553"
+    },
+    "pole_prescriptions": {
+      "horizon_only": "-64/539",
+      "both_poles": "0"
+    },
+    "remaining_freedom": "One arbitrary scalar on corrected spin squared for real-linear, static-calibrated, frame-covariant primitives on this source span."
   },
   "changed_drivers": {
     "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",

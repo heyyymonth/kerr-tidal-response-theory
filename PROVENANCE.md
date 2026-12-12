@@ -82,6 +82,21 @@ outputs are retained. The zero-source guard in the polynomial inverse was
 also checked against zero and resonant inputs. The updated record hash
 includes this guard. The baseline, curvature and basis records are unchanged.
 
+The 12 December 2026 reference comparison extends the radial calculation
+from 107 to 162 checks. All 107 original checks and preceding mathematical
+outputs are preserved from commit `5394e1f`. The other five calculation
+records are unchanged. The [derivation](docs/reference-transport.md) and
+`reference_transport` record separate the variation of the sources from the
+rotation of the fields. They include source-only rational inversions, two
+independent rotation rates and two invariant reference choices. Three new
+Lean modules cover common transport, pole identities, the raw zero pairs
+and the remaining freedom. The transcription check compares two additional
+polynomials and five coefficient rows. Altering a coefficient in each new
+comparison in memory made the check fail as expected.
+The link checker skips fenced math displays so a flux evaluated at a radius
+does not become a file link. Test documents with missing and out-of-tree
+targets between two displays still failed the check.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -91,9 +106,9 @@ includes this guard. The baseline, curvature and basis records are unchanged.
 | [Response basis](verification/verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
 | [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 195 checks including 82 original, 28 boundary/source, 40 metric/curvature and 45 fixed-chart, Ricci and frame checks. |
 | [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 82 checks of original and changed fields, equations, metric, frame products and boundary data. |
-| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 107 radial, primitive, horizon, Frobenius, frame and subtraction checks. |
+| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 162 checks of the projection, references, horizon, Laurent coefficients, two rotation rates and transport. |
 
-The 483 checks include exact differential identities, controls, bookkeeping
+The 538 checks include exact differential identities, controls, bookkeeping
 identities and consistency checks. Counting them does not count independent
 proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
@@ -130,7 +145,8 @@ The [Lean project](formal/README.md) has a separate pinned toolchain and depende
 manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
-check compares eight radial functions, two frame polynomials and seven metric polynomials with the
+check compares eight radial functions, four frame polynomials, five source
+coefficient rows and seven metric polynomials with the
 reproduced records. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.

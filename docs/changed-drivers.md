@@ -321,5 +321,6 @@ b_F(z)-\frac3{10}b_{\rm L}(z)
 
 This is a counterexample to treating the **zero of either raw extraction**
 as invariant under these changes of time direction. It concerns two explicit
-rules and this rotation family. A response with a physically fixed observer
-or a transported reference requires its own calculation.
+rules and this rotation family. The [reference transport calculation](reference-transport.md)
+allows the two rates to vary independently. It distinguishes resetting a
+reference in each frame from carrying the same reference with the solution.

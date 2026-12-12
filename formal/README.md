@@ -129,6 +129,25 @@ The mixed reconstruction, projection and frame transformation are separate
 derivations. The polynomial extension to zero does not describe the physical
 black-hole interior or fix a general subtraction convention.
 
+## Reference transport
+
+The [comparison](../docs/reference-transport.md) uses three additional
+modules. All real-function statements about the radial equation use the
+exterior interval. No horizon smoothness is required of a reference.
+
+| Module | Statements and hypotheses |
+|---|---|
+| [Transport](KerrRadial/Transport.lean) | `SolvesRadial.add`, `SolvesRadial.flux_primitive`, `radialFlux_add` and `radialConnection_constant` establish the calculus facts used in `common_transport`. Given two solutions of one source and a shift solving its own equation, the comparison is unchanged across frames and radii. |
+| Transport | `transported_primitive` and `reference_transport` identify the transported primitive. `transport_defect` gives the constant introduced by resetting it. |
+| Transport | `positive_simple_pole`, `negative_simple_pole` and `negative_double_pole` verify the three differential equations. `pole_rule_values`, `pole_rule_transport` and `corrected_pole_values` prove the coefficient algebra given the stated Laurent inputs. |
+| [FramePair](KerrRadial/FramePair.lean) | `pairFinite_on_line`, `pairLaurent_on_line`, `pair_comparison_identity`, `pair_no_common_zero_below`, `pair_no_common_zero_on_line`, `pair_common_zero_iff` and `pair_positive_common_zeros` establish the line, exclusions and both simultaneous zeros for the two supplied polynomials. |
+| [FrameFreedom](KerrRadial/FrameFreedom.lean) | `sourceSignature_injective` proves the coefficient map injective. `frame_functional_decomposition` and `frame_prescription_classification` give the remaining freedom for real-linear primitives agreeing on static and rotation data. `frame_prescription_shift` realizes every shift. `frame_spin_calibration_unique` requires one additional datum with nonzero corrected spin coordinate. |
+
+The transcription tool compares both two-variable polynomials and the five
+rows of the source map to the symbolic calculation. The gravitational
+transformation, projection, rational inversion and Laurent data are inputs
+to the formal reasoning.
+
 ## Reproduce
 
 Install Lean through the official [Lean community setup guide](https://leanprover-community.github.io/install/project.html).

@@ -18,8 +18,10 @@ flowchart TD
     P["Available: explicit seed-family fields through spin squared"]
     C["Available: alternative linear pair with fixed horizon time and a declared frame"]
     D["Constructed: mixed solution for one polynomial prescription"]
-    F["Established: frame-dependent zeros of both raw rules"]
-    N["Open: select and justify an additional normalization"]
+    F["Established: raw zeros depend on frame"]
+    G["Proved: common transport preserves the radial difference"]
+    H["Proved: one scalar survives static and rotation tests on five sources"]
+    N["Open: justify a normalization sensitive to the corrected spin source"]
     T["Audit the existing fields against the target data; correct if needed"]
     R["Prove a response theorem under the declared assumptions"]
     M["Identify external amplitudes and match to the original response"]
@@ -32,9 +34,11 @@ flowchart TD
     C --> T
     C --> D
     D --> F
-    F --> N
+    F --> G
+    G --> H
+    B --> H
+    H --> N
     D --> T
-    B --> N
     T --> R
     N --> R
     R --> M
@@ -169,26 +173,24 @@ seed-family data. The Lean prescription theorem verifies a narrower calculus
 and linear-algebra statement about references for fixed radial sources. It
 does not supply the missing field calibration or favor zero over nonzero.
 
-In particular, "one scalar remains" does not mean that the original Kerr problem
-is one scalar away from completion. It applies to linear references on the two
-recorded sources. Changing the drivers changes the mixed source, as the boundary
-variation now demonstrates, and requires a fresh reduction before applying or
-extending that classification.
+The [alternative mixed construction](changed-drivers.md) changes the source.
+The two original radial rules have disjoint zeros along the proportional
+rotation path. Two common zeros appear when the rotations vary independently.
+The [transport theorem](reference-transport.md) proves that carrying the
+reference with the solution preserves their radial comparison. The new
+classification uses five sources, including three rotation increments.
+After static calibration and transport, linear rules still differ by one
+scalar on the corrected spin source. The two pole prescriptions give zero
+and −64/539. The reduction from the metric is a separate symbolic calculation.
 
-The [alternative mixed construction](changed-drivers.md) now solves a
-second specified mathematical problem. It fixes the free polynomial modes
-of the change, includes the products of the rotating frames, checks the mixed
-metric and repeats the projection. The two raw rules vanish in different
-frames of the same geometry. Lean checks the root and separation statements
-for the explicit polynomials. The link from the metric to those polynomials
-is derived separately.
-
-The next mathematical question is which comparisons should represent the
-same data. One test is to transport a reference and solution together under
-the rigid rotation and prove a transformation law for their difference.
-An absolute value still needs an independent reference. Connecting the pair
-to the original tides also requires calibration of the independent electric
-and mixed data, the observer and the mass and spin labels.
+**Next test.** A proposed extra condition must distinguish these two rules
+without using the value extracted from the regular solution. On the stated
+span a calibration source with a nonzero degree-five coefficient in its
+polynomial quotient would suffice, provided its reference value is fixed
+independently. More static or rotation tests cannot select the value.
+Changing the drivers or admitting more sources requires a new classification.
+The original conjecture also requires the external electric and mixed data,
+observer, mass and spin labels to be calibrated.
 
 A mathematical theorem with explicit conventions can precede physical matching.
 Identification with the original independently matched coefficient requires
@@ -202,6 +204,7 @@ an independently constructed reference can supply additional structure.
 | Milestone | Evidence needed |
 |---|---|
 | Reduced reference classification | Explicit source space, derivative assumptions, global constancy, all allowed shifts and calibrated freedom; see the prescription theorem. |
+| Comparison under rigid rotations | [Proved for shared lower fields](reference-transport.md). The remaining normalization needs an independently justified condition. |
 | Target boundary-value problem | A complete $d_{\rm target}$, parameter conventions and admissible transformations that can be checked without knowing the response. |
 | Target solution | Agreement with $d_{\rm seed}$ or a corrected construction, with equation and metric-regularity evidence. |
 | Mathematical response theorem | An independently specified prescription and a proof of its value or remaining ambiguity. |

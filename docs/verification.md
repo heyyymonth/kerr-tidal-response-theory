@@ -22,6 +22,7 @@ problem and the interpretation of the result.
 | The fixed time transition selects $c=18$ from a vacuum family. A separate choice fixes the rotating frame. | [Derivation](linear-construction.md#9-fixed-horizon-time-and-a-choice-of-frame), 45 checks including 20 direct Ricci coefficients and a missing-gamma control, plus three Lean statements on the time transition and area. | Only the constant-shift family and specified weighted frame condition. Einstein tensor calculations and frame transport are outside Lean. |
 | The changed mixed field obeys the new equation and the metric regularity conditions. | [Construction and hypotheses](changed-drivers.md), 46 additional symbolic checks including 20 direct mixed Ricci identities, plus agreement of four linear inputs across records. | Restricted polynomial prescription. The exterior Ricci check applies to the unit change before rotation. |
 | The unit radial connection is $-100/21$ and the re-evaluated rules have no common zero along the specified rotation. | 62 additional radial checks, [Lean](../formal/KerrRadial/Octupole.lean) derivatives, primitive uniqueness on the real extension, connection and polynomial root proofs. | Domain of physical rotations, selection of a reference and the derivation of the two frame polynomials are outside Lean. |
+| Reference transport preserves the difference and leaves one normalization open. | 55 further radial checks including separate rotation sources, five inversions and both references. [Lean](../formal/README.md#reference-transport) verifies common transport, pole algebra, the two common zeros with independent rates and the linear classification. | The metric projection, rational inverse construction and Laurent expansions are separate arguments. The two invariant rules disagree on the same solution. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 original Ricci-component checks impose local vacuum relations before
@@ -44,7 +45,8 @@ applying the differential operator would make a purported solution check
 circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
-eight radial functions, two frame polynomials and seven metric polynomials with the saved calculations
+eight radial functions, four frame polynomials, five source coefficient rows
+and seven metric polynomials with the saved calculations
 by exact symbolic equality. CI first reproduces those records and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
@@ -93,9 +95,11 @@ themselves supply this bridge or test the original vanishing claim.
 The new correction has an explicit smoothness argument at the horizon-axis
 corners. Its algebraic cancellations are formalized; the chart argument and
 full homogeneous-kernel classification are not. Extending Lean to those
-geometric and analytic steps would strengthen coverage. The immediate research
-priority is to distinguish the transport of a common reference from applying
-the same coordinate rule afresh, and to identify independently justified data.
+geometric and analytic steps would strengthen coverage. The
+[transport calculation](reference-transport.md) distinguishes a common
+reference from a fresh application of the same coordinate rule. The next
+normalization test must involve the corrected spin source. Static data and
+rigid rotations alone cannot constrain its remaining scalar.
 
 ## Reproduce and review
 

@@ -10,8 +10,8 @@ Run these scripts from the repository root with the pinned Python environment:
 The reproduction runner imports the six calculation scripts, reruns their exact
 symbolic checks, and compares the complete output with the saved JSON records in
 `results/`. It also checks dependency pins and
-local Markdown links. The formal-transcription script compares eight radial
-functions, two frame polynomials and seven metric polynomials with the saved
+local Markdown links outside fenced math displays. The formal-transcription script compares eight radial
+functions, four frame polynomials, five source coefficient rows and seven metric polynomials with the saved
 calculations. Lean's separate
 build checks the proofs. See the [verification guide](../docs/verification.md)
 and [formal package](../formal/README.md) for the boundaries of each check.
@@ -23,7 +23,7 @@ and [formal package](../formal/README.md) for the boundaries of each check.
 | `verify_response_basis.py` | Tensor contractions, response normalization, and harmonic-coordinate calibration |
 | `verify_linear_drivers.py` | Linear drivers, metric reconstruction, direct Ricci variation and boundary choices |
 | `verify_mixed_solution.py` | Original and changed mixed fields, polynomial inversion, metric and frame transport |
-| `verify_radial_response.py` | Radial projection, source primitives and frame-dependent coefficients |
+| `verify_radial_response.py` | Radial projection, independent frame rotations, source inversions and reference transport |
 
 The calculation scripts remain directly executable. Their sibling imports are
 resolved from this directory, and their `--write` option writes to the
