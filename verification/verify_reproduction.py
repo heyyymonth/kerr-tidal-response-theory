@@ -29,9 +29,9 @@ CALCULATIONS = (
     (verify_baseline, "results/baseline.json", 32, 0),
     (verify_mixed_horizon, "results/mixed-horizon.json", 18, 16),
     (verify_response_basis, "results/response-basis.json", 33, 0),
-    (verify_linear_drivers, "results/linear-drivers.json", 110, 0),
-    (verify_mixed_solution, "results/mixed-solution.json", 36, 0),
-    (verify_radial_response, "results/radial-response.json", 45, 0),
+    (verify_linear_drivers, "results/linear-drivers.json", 195, 0),
+    (verify_mixed_solution, "results/mixed-solution.json", 82, 0),
+    (verify_radial_response, "results/radial-response.json", 107, 0),
 )
 
 
@@ -136,6 +136,15 @@ def run(report_path=None):
         inputs.append(filename)
         print(f"{filename}: {expected_count} checks, {expected_ricci} Ricci components; exact saved-record match.", flush=True)
 
+    # The alternate mixed calculation reconstructs its linear inputs separately.
+    # Check those expressions against the independently audited frame choices.
+    import sympy as sp
+    linear = json.loads((ROOT / "results/linear-drivers.json").read_text())["boundary_choices"]["linear_fields"]
+    mixed = json.loads((ROOT / "results/mixed-solution.json").read_text())["alternative"]["linear_inputs"]
+    for ell in ("2", "4"):
+        for prefix, name in (("v", "v1"), ("z", "u2")):
+            if sp.cancel(sp.sympify(mixed[prefix+ell+"p"])-sp.sympify(linear[ell][name])) != 0:
+                raise ValueError(f"Different ell={ell} {name} input in changed mixed calculation")
     link_count = local_links(report_path)
     report = {
         "schema_version": 1,
@@ -146,13 +155,17 @@ def run(report_path=None):
         "packages": packages,
         "inputs_sha256": {name: sha256(ROOT / name) for name in inputs},
         "comparisons": comparisons,
+        "changed_linear_inputs_compared": 4,
         "local_markdown_file_links_checked": link_count,
         "expected_scientific_records_rewritten": False,
     }
     if os.environ.get("GITHUB_SHA"):
         report["github_commit"] = os.environ["GITHUB_SHA"]
         report["github_run_id"] = os.environ.get("GITHUB_RUN_ID")
-    print(f"Reproduced 32 baseline + 18 curvature checks, 16 Ricci components, 33 response-basis, 110 linear-driver, 36 mixed-solution and 45 radial-response checks; {link_count} local file links valid.")
+    print(f"Reproduced 32 baseline + 18 curvature checks, 16 local-frame Ricci components, "
+          f"33 response-basis, 195 linear-driver (including 20 direct Ricci), "
+          f"82 mixed-solution (including 20 direct Ricci) and 107 radial-response checks. "
+          f"Four changed inputs agree. {link_count} local file links valid.")
     return report
 
 

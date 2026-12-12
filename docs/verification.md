@@ -1,7 +1,7 @@
 # What the verification establishes
 
 The equations are checked in two ways: symbolic substitution into the stated
-field equations, and Lean proofs of selected radial statements. Neither method
+field equations, and Lean proofs of selected radial and metric algebra statements. Neither method
 can decide whether a mathematical definition is the most useful one for the
 research question. That requires checking the assumptions, the encoding of the
 problem and the interpretation of the result.
@@ -17,12 +17,18 @@ problem and the interpretation of the result.
 | The radial primitive is determined from the source without using the unknown spin-squared field. | The source uses the linear fields and lower mixed orders; its partial fractions construct the primitive directly. | A general existence theorem for source classes beyond the one studied. |
 | The declared radial connection has the stated rational value. | Direct evaluation agrees with the source-and-horizon derivation; selected identities are also checked in [Lean](../formal/README.md). | A preferred subtraction, or an independently matched physical Love coefficient. |
 | Linear primitive prescriptions have precisely the stated constant-functional freedom; static calibration leaves one scalar on the two-source space. | Global interval constancy, linearity, calibrated classification, converse shifts, an explicit prescription and source independence are checked in [Lean](../formal/README.md); see [the theorem](prescription-freedom.md). | Nonlinear prescription classes, coordinate invariance, the additional normalization and the physical source map. |
-| The odd boundary variation and its spin-squared companion satisfy the linear equations and change the mixed source. | 28 additional exact checks in the existing [linear script](../verification/verify_linear_drivers.py), with independent field/source expressions and nonzero defect witnesses; [derivation](linear-construction.md#7-an-explicit-boundary-data-variation). | Tensor regularity and source calibration for the modified field, a changed mixed solution, and Lean formalization of this audit. |
+| The odd boundary variation and its spin-squared companion satisfy the linear equations and change the mixed source. | 28 additional exact checks in the existing [linear script](../verification/verify_linear_drivers.py), with independent field/source expressions and nonzero defect witnesses; [derivation](linear-construction.md#7-an-explicit-boundary-data-variation). | Full source calibration and Lean formalization of the PDE/source audit. |
+| The correction has a formal smooth horizon/axis extension through spin squared and changes a leading magnetic curvature datum. | 40 symbolic reconstruction/curvature checks; nine written Lean theorems for the horizon, axis and radial cancellation algebra; [tensor extension argument](linear-construction.md#8-metric-extension-and-leading-magnetic-curvature). | The tensor-chart and curvature arguments are not formalized. No convergent finite-amplitude/all-spin metric, full pure-electric identification, or new mixed response is established. |
+| The fixed time transition selects $c=18$ from a vacuum family. A separate choice fixes the rotating frame. | [Derivation](linear-construction.md#9-fixed-horizon-time-and-a-choice-of-frame), 45 checks including 20 direct Ricci coefficients and a missing-gamma control, plus three Lean statements on the time transition and area. | Only the constant-shift family and specified weighted frame condition. Einstein tensor calculations and frame transport are outside Lean. |
+| The changed mixed field obeys the new equation and the metric regularity conditions. | [Construction and hypotheses](changed-drivers.md), 46 additional symbolic checks including 20 direct mixed Ricci identities, plus agreement of four linear inputs across records. | Restricted polynomial prescription. The exterior Ricci check applies to the unit change before rotation. |
+| The unit radial connection is $-100/21$ and the re-evaluated rules have no common zero along the specified rotation. | 62 additional radial checks, [Lean](../formal/KerrRadial/Octupole.lean) derivatives, primitive uniqueness on the real extension, connection and polynomial root proofs. | Domain of physical rotations, selection of a reference and the derivation of the two frame polynomials are outside Lean. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
-The 16 Ricci-component checks impose local vacuum relations before contraction.
-They check the frame calculation's consistency, not the full distorted metric
-against the vacuum equations from scratch. Two nonzero-spin Kerr curvature
+The 16 original Ricci-component checks impose local vacuum relations before
+contraction. They check the frame calculation's consistency. The 20 linear
+and 20 mixed Ricci checks use the metric and its derivatives directly, without
+imposing any field equations. They cover the added correction at two spin
+orders in the exterior. Two nonzero-spin Kerr curvature
 samples are implementation controls. Boundary decompositions and bookkeeping
 checks also contribute to the recorded total; the total is not a count of
 independent theorems.
@@ -30,7 +36,7 @@ independent theorems.
 ## Lean coverage and trust
 
 [formal/README.md](../formal/README.md) maps the compiled theorem names to the
-radial note, lists the toolchain and dependencies, and gives the build and axiom
+radial and metric notes, lists the toolchain and dependencies, and gives the build and axiom
 audit commands. The formal files state their own definitions, derivative
 hypotheses and domain restrictions. In particular, the rational source must be
 written independently of the proposed solution: defining it to be the result of
@@ -38,8 +44,8 @@ applying the differential operator would make a purported solution check
 circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
-five explicit Lean rational functions with the saved static source and primitive
-and the spin-squared source, solution and primitive by exact symbolic equality. CI first reproduces that record and
+eight radial functions, two frame polynomials and seven metric polynomials with the saved calculations
+by exact symbolic equality. CI first reproduces those records and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
 
@@ -57,7 +63,7 @@ custom axioms and native-evaluation shortcuts from its formal statements; the
 axiom audit makes the remaining foundational dependencies visible.
 
 The formal layer is deliberately limited. It does not yet include the Ernst
-reduction, the distorted-Kerr vacuum family, metric regularity, completeness of
+reduction, the distorted-Kerr vacuum family, the tensor-chart regularity proof, completeness of
 the homogeneous kernel, asymptotic existence or physical matching. The rational
 radial identities can be proved while one of those larger premises remains
 unformalized. Review [CLAIMS.md](../CLAIMS.md) alongside any build result.
@@ -84,11 +90,12 @@ spin-linked odd growing sectors and uncalibrated amplitudes cannot be ignored.
 More coefficients computed under the same reference convention would not by
 themselves supply this bridge or test the original vanishing claim.
 
-For the construction itself, the next proof obligations are the full
-homogeneous-kernel classification under the stated horizon assumptions and an
-explicit smoothness argument at the horizon–axis corners. Formalizing these
-would extend verification beyond rational identities. The current results do
-not decide the original vanishing conjecture.
+The new correction has an explicit smoothness argument at the horizon-axis
+corners. Its algebraic cancellations are formalized; the chart argument and
+full homogeneous-kernel classification are not. Extending Lean to those
+geometric and analytic steps would strengthen coverage. The immediate research
+priority is to distinguish the transport of a common reference from applying
+the same coordinate rule afresh, and to identify independently justified data.
 
 ## Reproduce and review
 

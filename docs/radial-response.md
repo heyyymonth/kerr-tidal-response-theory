@@ -288,3 +288,8 @@ and the classification checked in Lean. This result fixes the scope of the
 ambiguity; it does not select its remaining normalization. The
 [target-problem map](target-problem.md) records the separate field-admissibility
 and physical-calibration obligations.
+
+The [changed-driver calculation](changed-drivers.md#5-two-radial-conventions-in-two-frames)
+repeats both extractions with the corrected sources. Varying the rotation
+continuously produces a different zero for each rule on the same geometry.
+The original two-source classification applies to its stated span.

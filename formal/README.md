@@ -1,8 +1,10 @@
-# Lean verification of the radial equation
+# Lean verification of radial equations and metric algebra
 
 This package checks a small part of the quadrupolar radial calculation in Lean.
 It proves identities for real functions, including their analytic derivatives,
 and classifies linear source-primitive prescriptions on the exterior interval.
+A separate module proves selected polynomial identities used in the modified
+driver's metric reconstruction.
 The source is stated independently of the proposed solution.
 
 The statements use
@@ -82,6 +84,51 @@ classification of nonlinear source prescriptions is claimed. A horizon-limit
 proof is not needed for the exterior independence argument, and the horizon
 limits displayed in the mathematical note remain outside this formalization.
 
+## Boundary metric identities
+
+[`BoundaryGeometry.lean`](KerrRadial/BoundaryGeometry.lean), in namespace
+`KerrBoundaryGeometry`, checks the algebra used by [the metric extension](../docs/linear-construction.md#8-metric-extension-and-leading-magnetic-curvature).
+The seven explicit definitions are transcribed independently from the saved
+`metric_variation_audit` in [linear-drivers.json](../results/linear-drivers.json).
+The transcription tool compares all seven by symbolic equality.
+
+| Theorem | Statement and assumptions |
+|---|---|
+| `gammaVariation_north_axis`, `gammaVariation_south_axis` | The reconstructed gamma correction is zero on both axes. |
+| `angular_mismatch_factorization`, `angular_match_north_axis`, `angular_match_south_axis` | The angular metric mismatch has a factor $1-y^2$, and the two polar coefficients agree at either axis. |
+| `horizon_area_variation_constant` | The declared relative horizon area-determinant variation is the angle-independent polynomial value 36. |
+| `radial_pole_factorization` | After the stated constant chart adjustment, the radial numerator contains a factor $x-1$. |
+| `regular_denominator_ne_zero` | The remaining denominator $(x+1)^3$ is nonzero for $x\ge1$. |
+| `radial_pole_removed` | On $x>1$ the corrected radial expression equals the displayed rational expression without a horizon denominator. |
+| `shifted_horizon_area_variation` | Adding $c$ to $U$ changes the relative determinant coefficient to $36-2c$. |
+| `fixed_chart_horizon_zero_iff` | With the Kerr time transition unchanged, the radial numerator vanishes at the horizon if and only if $c=18$ within the constant family. |
+| `fixed_chart_radial_factorization` | At $c=18$ the full numerator has a factor $x-1$ for every $x,y$. |
+
+These twelve written theorems establish algebraic facts about the encoded
+functions. They do not derive those functions from the Ernst equations or
+formalize the coordinate transformation, tensor extension, or magnetic-curvature
+interpretation. Those steps are stated and checked separately in the note.
+
+## Unit octupolar change and the frame comparison
+
+[Octupole.lean](KerrRadial/Octupole.lean) uses the quadrupolar projection in
+[the changed-driver calculation](../docs/changed-drivers.md). The projection
+precedes multiplication by $4/1575$ and the frame change.
+
+| Theorem | Statement and assumptions |
+|---|---|
+| `octupoleSolution_hasDerivAt`, `octupoleSolution_second_hasDerivAt`, `octupoleSolution_ode` | The polynomial solution has the indicated analytic derivatives and solves the forced radial equation with the separately stated source. |
+| `octupolePrimitive_hasDerivAt`, `octupolePrimitive_zero`, `octupolePrimitive_unique` | The polynomial primitive has derivative $P_2F$ and vanishes at zero. Uniqueness uses a derivative hypothesis on all real arguments and that normalization. |
+| `octupole_connection_identity` | The unit variation of the finite-part connection is $-100/21$. |
+| `frameFinite_has_zero`, `frameLaurent_has_zero` | For the supplied polynomials the first has a root in $(3/4,1)$ and the second in $(0,3/4)$. |
+| `frame_comparison_identity`, `frame_comparison_negative`, `frame_no_common_zero` | A linear combination is strictly negative on $[0,1]$, excluding a common zero. |
+
+The transcription check ties the three unit radial definitions and both
+frame polynomials to the symbolic record. Lean takes those inputs as given.
+The mixed reconstruction, projection and frame transformation are separate
+derivations. The polynomial extension to zero does not describe the physical
+black-hole interior or fix a general subtraction convention.
+
 ## Reproduce
 
 Install Lean through the official [Lean community setup guide](https://leanprover-community.github.io/install/project.html).
@@ -117,7 +164,7 @@ lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
 
 ## Trust and limits
 
-`CheckAxioms.lean` inspects every theorem in the project namespace. It fails if a
+`CheckAxioms.lean` inspects every theorem in both project namespaces. It fails if a
 project axiom is declared or a theorem depends on any axiom beyond `propext`,
 `Classical.choice`, and `Quot.sound`, the standard foundations used here. The
 saved [`axiom-audit.txt`](axiom-audit.txt) records the dependency report. The audit also rejected temporary controls containing a custom axiom or an
@@ -129,7 +176,7 @@ Tactics produce proof terms checked by Lean's kernel; the axiom audit is a
 separate diagnostic program.
 
 This package does not formalize the reduction from the Einstein or Ernst
-equations, the angular projection, tensor reconstruction, horizon admissibility,
+equations, the angular projection, tensor reconstruction, the horizon admissibility argument,
 asymptotic matching, or an invariant response definition. It does not prove the
 vanishing conjecture or establish a physical Love coefficient. In particular,
 the nonzero connection above belongs to an explicitly chosen subtraction

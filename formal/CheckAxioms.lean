@@ -14,7 +14,7 @@ run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let declarations := env.constants.toList.filter fun (name, _) =>
-    (`KerrRadial).isPrefixOf name
+    (`KerrRadial).isPrefixOf name || (`KerrBoundaryGeometry).isPrefixOf name
   let mut checked : Array Name := #[]
   for (name, info) in declarations do
     match info with

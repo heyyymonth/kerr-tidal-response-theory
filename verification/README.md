@@ -10,8 +10,9 @@ Run these scripts from the repository root with the pinned Python environment:
 The reproduction runner imports the six calculation scripts, reruns their exact
 symbolic checks, and compares the complete output with the saved JSON records in
 `results/`. It also checks dependency pins and
-local Markdown links. The formal-transcription script compares five explicit
-Lean rational functions with the saved radial calculation; Lean's separate
+local Markdown links. The formal-transcription script compares eight radial
+functions, two frame polynomials and seven metric polynomials with the saved
+calculations. Lean's separate
 build checks the proofs. See the [verification guide](../docs/verification.md)
 and [formal package](../formal/README.md) for the boundaries of each check.
 
@@ -20,9 +21,9 @@ and [formal package](../formal/README.md) for the boundaries of each check.
 | `verify_baseline.py` | Ernst normalization and static seed identities |
 | `verify_mixed_horizon.py` | Restricted curvature obstruction and vacuum Ricci components |
 | `verify_response_basis.py` | Tensor contractions, response normalization, and harmonic-coordinate calibration |
-| `verify_linear_drivers.py` | Linear quadrupole and hexadecapole fields |
-| `verify_mixed_solution.py` | Mixed nonlinear source and a rational solution |
-| `verify_radial_response.py` | Radial projection, source primitive, and connection convention |
+| `verify_linear_drivers.py` | Linear drivers, metric reconstruction, direct Ricci variation and boundary choices |
+| `verify_mixed_solution.py` | Original and changed mixed fields, polynomial inversion, metric and frame transport |
+| `verify_radial_response.py` | Radial projection, source primitives and frame-dependent coefficients |
 
 The calculation scripts remain directly executable. Their sibling imports are
 resolved from this directory, and their `--write` option writes to the

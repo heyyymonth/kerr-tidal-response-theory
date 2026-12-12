@@ -131,3 +131,17 @@ calculation is static Schwarzschild and does not supply the missing rotating
 224 spin-squared calibration. The project’s reduced prescription ambiguity
 therefore diagnoses incomplete conditions; it is not an impossibility theorem
 for defining a matched response. No new priority claim follows from this review.
+
+## 10 December 2026 magnetic-curvature convention
+
+[Costa and Herdeiro, arXiv:gr-qc/0612140v2](https://arxiv.org/html/gr-qc/0612140v2#S2.SS2),
+section 2.2, Eqs. (17), (20), (23), was inspected for the stationary weak-field
+magnetic tidal tensor. Their metric uses $g_{0i}=-2A_i$; after this conversion
+the declared orientation gives $\mathcal B_{ij}=-\partial_j(\nabla\times g_0)_i/2$.
+The arXiv metadata identifies the publication as PRD 78 (2008) 024021,
+[DOI](https://doi.org/10.1103/PhysRevD.78.024021); the equations were read in
+the author version, not independently compared with the publisher PDF.
+The source fixes a convention and its stationary/rest-observer scope. Our
+polynomial curvature calculation is separate and does not perform full
+physical tidal matching. The exact Kerr metric signs were also rechecked in
+[Abdolrahimi et al., section 2](https://arxiv.org/html/1509.01665v2#S2).

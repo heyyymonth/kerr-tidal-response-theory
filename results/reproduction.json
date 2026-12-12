@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at_utc": "2026-12-08T05:38:55.543418+00:00",
+  "completed_at_utc": "2026-12-12T15:23:50.634248+00:00",
   "evidence_level": "reproduction of declared symbolic identities and saved evidence; no matched Love coefficient",
   "python_version": "3.11.1",
   "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -11,16 +11,18 @@
   "inputs_sha256": {
     "requirements.txt": "62a66612eba47ab2843e8c22844ee6ab9e64b1a2af5c31975d56443c14d6b1ac",
     "verification/verify_baseline.py": "680f79ef9519604f76d1fb402bfb53962c55e035e71335950bfb660aecba0237",
-    "verification/verify_formal_transcription.py": "ff28858c96193983718b1258e052a6e1cad82f73c8fa2b8924c5171e230f2665",
-    "verification/verify_linear_drivers.py": "7e477cd895ca6d843c1c547850a8f6a5879dd29bb6808952003c16c521e7a89f",
+    "verification/verify_formal_transcription.py": "b002adb2438938739c1a8d0fafc8e40c8477cb26ccc34fe34001a1739c4b6f08",
+    "verification/verify_linear_drivers.py": "69a06e591a84e37d9b05c475e5d4d0bfcf847596b3c106258db7f0e065beb813",
     "verification/verify_mixed_horizon.py": "5249b757101e6b7d2f8ab9a0a6049bca458765d532702a5e681bcb45bebd078f",
-    "verification/verify_mixed_solution.py": "f02cc5b6c49ea3aed898a8de965a3b2d1275200c223935674b95889749b1e867",
-    "verification/verify_radial_response.py": "a1ec936e79c123c54f4cbeb7f0e1afe784d43801240100ec5e6da7c117ba03f2",
-    "verification/verify_reproduction.py": "a43f217e2fa22537a9f7308631b91e3a412a9b66b6b2319d95b098c555cc0899",
+    "verification/verify_mixed_solution.py": "c3c21aa2ebcddaf2cfe8372427f73616d4e76af29a9b789a547d1f30774980fb",
+    "verification/verify_radial_response.py": "8e6fe0f805f9d883b3f2ad00e2192686959a26e9d7ac8c4c7b3215bbdf676446",
+    "verification/verify_reproduction.py": "5db6050d476105cfc53e52e43978129e25b5163803db8f624fb542ff33eb9fd3",
     "verification/verify_response_basis.py": "97a6e42a3f51f19e6d0a1eb186fff34f74e5246964f0cac670c2cafa916afef0",
-    "formal/CheckAxioms.lean": "9789fef5303f9de3598e374027590ecd1adea8190a2b78316803be0a8a4cf948",
-    "formal/KerrRadial.lean": "420c11a4eaeb58b520aa9765f5c07510159675d005e498b8a78e51a7f98c1d7a",
+    "formal/CheckAxioms.lean": "c000f1cc0a2e4f20dbd558d88d455bb5db7ff6f839a6b7c61677e1b6f172b7e2",
+    "formal/KerrRadial.lean": "bd9e1a7e0a56679a1f03adb94904601b41f235e77046a63467e5ca87cad4c465",
     "formal/KerrRadial/Basic.lean": "67bbe9fea447b2c854b56ebc2f03921501ef93ffe1e9532ee0dd317e6ecca736",
+    "formal/KerrRadial/BoundaryGeometry.lean": "cab2828a00f4db9ba2252002df12cbf95942e214af4fad6fea6f969e97682749",
+    "formal/KerrRadial/Octupole.lean": "2ca23c2a0ff2f74fa4e26946b127edb9d0a2901491bff895458a453cf666799a",
     "formal/KerrRadial/Prescriptions.lean": "02b779afc48041eb51fd3035d4b0f26cdf4f164ca7bd4d56c8b77e0e479be1eb",
     "formal/KerrRadial/Rational.lean": "66897e7c382bd3f9d07bd5a4b4cffb92b089b5018106a6eb76e22532103bf313",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
@@ -29,9 +31,9 @@
     "results/baseline.json": "1c82ffc6244d42037cf28e83746d7b064ff10690c4a1fa678aceae9fc6bf890f",
     "results/mixed-horizon.json": "26d3a744a34d2ae7c358172b53013e03f9f585aaf93464b01f576edbaa57df77",
     "results/response-basis.json": "787ec6e26008c5acd7afd395f8fa72f31ce656fabbb4df2924f0dc03eb1783f6",
-    "results/linear-drivers.json": "59903c293e0a0ba0164028012a5c6b5bd4a2846128da72a403bd7deac3f8d85b",
-    "results/mixed-solution.json": "ae88c7857a1252b2eee98cc434d0394f640fa403afd291849d7a7f4db0432d97",
-    "results/radial-response.json": "094bc2eb66e97ded97ddcdf26c474656153848c674b9e877ca379b4b3c8fa9fb"
+    "results/linear-drivers.json": "8109e33e3dd5344048b82578b75a1eb7b93468744043a34a4bafe00c88ec33a2",
+    "results/mixed-solution.json": "63b96d16a45661f9b8c6ad52863a9c0c60b8b8167f908091bca36c6a71516bd9",
+    "results/radial-response.json": "fc4857d5f28ff9f98266cd2ffaf2303e1967cd82787cfb0c127423a0993320f3"
   },
   "comparisons": [
     {
@@ -40,7 +42,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.778
+      "elapsed_seconds": 3.083
     },
     {
       "record": "results/mixed-horizon.json",
@@ -48,7 +50,7 @@
       "vacuum_ricci_components_checked": 16,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.482
+      "elapsed_seconds": 3.058
     },
     {
       "record": "results/response-basis.json",
@@ -56,33 +58,34 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 0.114
+      "elapsed_seconds": 0.131
     },
     {
       "record": "results/linear-drivers.json",
-      "checks_passed": 110,
+      "checks_passed": 195,
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 25.356
+      "elapsed_seconds": 36.025
     },
     {
       "record": "results/mixed-solution.json",
-      "checks_passed": 36,
+      "checks_passed": 82,
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 7.887
+      "elapsed_seconds": 22.335
     },
     {
       "record": "results/radial-response.json",
-      "checks_passed": 45,
+      "checks_passed": 107,
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 4.797
+      "elapsed_seconds": 12.764
     }
   ],
-  "local_markdown_file_links_checked": 205,
+  "changed_linear_inputs_compared": 4,
+  "local_markdown_file_links_checked": 248,
   "expected_scientific_records_rewritten": false
 }

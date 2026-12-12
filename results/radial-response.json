@@ -1,7 +1,7 @@
 {
-  "script_sha256": "a1ec936e79c123c54f4cbeb7f0e1afe784d43801240100ec5e6da7c117ba03f2",
+  "script_sha256": "8e6fe0f805f9d883b3f2ad00e2192686959a26e9d7ac8c4c7b3215bbdf676446",
   "sympy_version": "1.11.1",
-  "checks_passed": 45,
+  "checks_passed": 107,
   "checks": [
     {
       "name": "Growing Legendre branch equation",
@@ -227,6 +227,316 @@
       "name": "Shifted-coordinate finite part diagnostic",
       "expected": "2944/43659",
       "status": "verified"
+    },
+    {
+      "name": "Unit octupole independent source projection",
+      "expected": "120*x**4 - 720*x**2/7 - 800*x/21 + 200/7",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport independent source projection",
+      "expected": "-128*x**3/735 + 2176*x/11025 + 13696/231525 - 1024/(3087*x - 3087) + 1024/(9261*(x - 1)**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole projected forced equation",
+      "expected": "40*(63*x**4 - 54*x**2 - 20*x + 15)/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source simple-pole residue -1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source simple-pole residue 1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source-only primitive derivative",
+      "expected": "40*(3*x**2/2 - 1/2)*(63*x**4 - 54*x**2 - 20*x + 15)/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole primitive zero finite part",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole flux source identity",
+      "expected": "40*(3*x**2/2 - 1/2)*(63*x**4 - 54*x**2 - 20*x + 15)/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole connection coefficient",
+      "expected": "-100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole asymptotic extraction",
+      "expected": "-100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole homogeneous additions",
+      "expected": "bb - 100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source fixes horizon pole",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source and horizon derive response",
+      "expected": "-100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole finite projected Ernst horizon value",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole Frobenius compatibility n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole Frobenius compatibility n=-3",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole Laurent-reference coefficient",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole flux coefficient formula",
+      "expected": "-100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole independent Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Unit octupole source-dependent subtraction shift",
+      "expected": "-100/21",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport projected forced equation",
+      "expected": "-128*(315*x**5 - 630*x**4 - 42*x**3 + 607*x**2 + 457*x - 907)/(231525*(x - 1)**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source simple-pole residue -1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source simple-pole residue 1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source-only primitive derivative",
+      "expected": "-128*(3*x**2/2 - 1/2)*(315*x**5 - 630*x**4 - 42*x**3 + 607*x**2 + 457*x - 907)/(231525*(x - 1)**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport primitive zero finite part",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport flux source identity",
+      "expected": "-128*(3*x**2/2 - 1/2)*(315*x**5 - 630*x**4 - 42*x**3 + 607*x**2 + 457*x - 907)/(231525*(x - 1)**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport connection coefficient",
+      "expected": "32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport asymptotic extraction",
+      "expected": "32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport homogeneous additions",
+      "expected": "bb + 32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source fixes horizon pole",
+      "expected": "512/9261",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source and horizon derive response",
+      "expected": "32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport finite projected Ernst horizon value",
+      "expected": "256/9261",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport Frobenius compatibility n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport Frobenius compatibility n=-3",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport Laurent-reference coefficient",
+      "expected": "1280/3087",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport flux coefficient formula",
+      "expected": "32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport independent Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Frame transport source-dependent subtraction shift",
+      "expected": "512*lambda/9261 + 32672/231525",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field projected forced equation",
+      "expected": "-32*(93555*x**11 + 114345*x**10 - 232155*x**9 - 315630*x**8 + 152145*x**7 + 439271*x**6 + 37347*x**5 - 474981*x**4 + 61016*x**3 + 416844*x**2 - 216948*x - 305049)/(7640325*(x - 1)**2*(x + 1)**3)",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source simple-pole residue -1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source simple-pole residue 1",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source-only primitive derivative",
+      "expected": "-32*(3*x**2/2 - 1/2)*(93555*x**11 + 114345*x**10 - 232155*x**9 - 315630*x**8 + 152145*x**7 + 439271*x**6 + 37347*x**5 - 474981*x**4 + 61016*x**3 + 416844*x**2 - 216948*x - 305049)/(7640325*(x - 1)**2*(x + 1)**3)",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field primitive zero finite part",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field flux source identity",
+      "expected": "-32*(3*x**2/2 - 1/2)*(93555*x**11 + 114345*x**10 - 232155*x**9 - 315630*x**8 + 152145*x**7 + 439271*x**6 + 37347*x**5 - 474981*x**4 + 61016*x**3 + 416844*x**2 - 216948*x - 305049)/(7640325*(x - 1)**2*(x + 1)**3)",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field connection coefficient",
+      "expected": "419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field asymptotic extraction",
+      "expected": "419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field homogeneous additions",
+      "expected": "bb + 419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source fixes horizon pole",
+      "expected": "92096/1528065",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source and horizon derive response",
+      "expected": "419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field finite projected Ernst horizon value",
+      "expected": "46048/1528065",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field Frobenius compatibility n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field Frobenius compatibility n=-3",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field Laurent-reference coefficient",
+      "expected": "33952/101871",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field flux coefficient formula",
+      "expected": "419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field independent Frobenius reference through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Changed mixed field source-dependent subtraction shift",
+      "expected": "92096*lambda/1528065 + 419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Magnetic correction before frame transport finite_part_connection_coefficient",
+      "expected": "-18812/218295",
+      "status": "verified"
+    },
+    {
+      "name": "Reconstructed total finite_part_connection_coefficient",
+      "expected": "419756/7640325",
+      "status": "verified"
+    },
+    {
+      "name": "Magnetic correction before frame transport laurent_reference_coefficient",
+      "expected": "-1184/14553",
+      "status": "verified"
+    },
+    {
+      "name": "Reconstructed total laurent_reference_coefficient",
+      "expected": "33952/101871",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation family frameFinite from projected quadratic term",
+      "expected": "1088*z**2/3675 - 35872*z/231525 - 18812/218295",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation family frameLaurent from projected quadratic term",
+      "expected": "2176*z**2/2205 - 2944*z/5145 - 1184/14553",
+      "status": "verified"
     }
   ],
   "evidence_level": "Exact quadrupolar reduction and source-only finite-part connection coefficient in fixed coordinates; subtraction dependent",
@@ -298,6 +608,118 @@
         "-3": "-2368/218295"
       }
     }
+  },
+  "octupole": {
+    "radial_solution": "60*x**4/7 - 360*x**2/49 + 200*x/21 - 340/147",
+    "radial_source": "120*x**4 - 720*x**2/7 - 800*x/21 + 200/7",
+    "source_only_primitive": "180*x**7/7 - 300*x**5/7 - 100*x**4/7 + 220*x**3/7 + 200*x**2/21 - 100*x/7",
+    "flux": "180*x**7/7 - 300*x**5/7 - 100*x**4/7 + 220*x**3/7 + 200*x**2/21 - 100*x/7 + 100/21",
+    "finite_part_connection_coefficient": "-100/21",
+    "horizon_forced_pole": "0",
+    "horizon_primitive_finite_part": "-100/21",
+    "reference_horizon_log_coefficient": "-50/21",
+    "laurent_reference_coefficient": "0",
+    "laurent_reference_coefficients": {
+      "6": "0",
+      "5": "0",
+      "4": "60/7",
+      "3": "0",
+      "2": "0",
+      "1": "200/21",
+      "0": "-100/21",
+      "-1": "0",
+      "-2": "0",
+      "-3": "0",
+      "-4": "0",
+      "-5": "0",
+      "-6": "0",
+      "-7": "0"
+    },
+    "selected_solution_laurent_coefficients": {
+      "2": "-360/49",
+      "1": "200/21",
+      "-1": "0",
+      "-3": "0"
+    }
+  },
+  "changed_drivers": {
+    "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",
+    "octupole_weight": "4/1575",
+    "before_frame": {
+      "finite_part_connection_coefficient": "-18812/218295",
+      "laurent_reference_coefficient": "-1184/14553"
+    },
+    "frame_transport": {
+      "radial_solution": "-64*x**3/2205 - 352*x**2/6615 - 64*x/11025 + 608/77175 + 512/(9261*(x - 1))",
+      "radial_source": "-128*x**3/735 + 2176*x/11025 + 13696/231525 - 1024/(3087*(x - 1)) + 1024/(9261*(x - 1)**2)",
+      "source_only_primitive": "-32*x**6/735 + 352*x**4/3675 + 6848*x**3/231525 - 23008*x**2/77175 - 83648*x/231525 - 1024/(9261*(x - 1))",
+      "flux": "-32*x**6/735 + 352*x**4/3675 + 6848*x**3/231525 - 23008*x**2/77175 - 83648*x/231525 - 32672/231525 - 1024/(9261*(x - 1))",
+      "finite_part_connection_coefficient": "32672/231525",
+      "horizon_forced_pole": "512/9261",
+      "horizon_primitive_finite_part": "-6368/11025",
+      "reference_horizon_log_coefficient": "16336/231525",
+      "laurent_reference_coefficient": "1280/3087",
+      "laurent_reference_coefficients": {
+        "6": "0",
+        "5": "0",
+        "4": "0",
+        "3": "-64/2205",
+        "2": "0",
+        "1": "-64/11025",
+        "0": "-6848/694575",
+        "-1": "512/9261",
+        "-2": "512/9261",
+        "-3": "0",
+        "-4": "512/9261",
+        "-5": "512/64827",
+        "-6": "512/9261",
+        "-7": "1024/64827"
+      },
+      "selected_solution_laurent_coefficients": {
+        "2": "-352/6615",
+        "1": "-64/11025",
+        "-1": "512/9261",
+        "-3": "512/9261"
+      }
+    },
+    "total": {
+      "radial_solution": "-8*x**6/735 - 8*x**5/2205 - 8*x**4/2205 + 64*x**3/24255 - 141352*x**2/1528065 + 180184*x/1091475 - 522008/7640325 - 512/(24255*(x + 1)) - 64/(24255*(x + 1)**2) + 92096/(1528065*(x - 1))",
+      "radial_source": "-96*x**6/245 - 64*x**5/735 + 608*x**4/2205 + 2144*x**3/24255 + 32*x**2/735 - 738016*x/1091475 + 4545568/7640325 + 1024/(8085*(x + 1)) + 256/(4851*(x + 1)**2) + 512/(24255*(x + 1)**3) - 184192/(509355*(x - 1)) + 184192/(1528065*(x - 1)**2)",
+      "source_only_primitive": "-16*x**9/245 - 4*x**8/245 + 64*x**7/735 + 712*x**6/24255 - 32*x**5/2205 - 8752*x**4/33075 + 2217344*x**3/7640325 - 54872*x**2/7640325 - 5882384*x/7640325 + 256/(24255*(x + 1)) - 256/(24255*(x + 1)**2) - 184192/(1528065*(x - 1))",
+      "flux": "-16*x**9/245 - 4*x**8/245 + 64*x**7/735 + 712*x**6/24255 - 32*x**5/2205 - 8752*x**4/33075 + 2217344*x**3/7640325 - 54872*x**2/7640325 - 5882384*x/7640325 - 419756/7640325 + 256/(24255*(x + 1)) - 256/(24255*(x + 1)**2) - 184192/(1528065*(x - 1))",
+      "finite_part_connection_coefficient": "419756/7640325",
+      "horizon_forced_pole": "92096/1528065",
+      "horizon_primitive_finite_part": "-72292/99225",
+      "reference_horizon_log_coefficient": "209878/7640325",
+      "laurent_reference_coefficient": "33952/101871",
+      "laurent_reference_coefficients": {
+        "6": "-8/735",
+        "5": "-8/2205",
+        "4": "-8/2205",
+        "3": "64/24255",
+        "2": "0",
+        "1": "180184/1091475",
+        "0": "-2272784/22920975",
+        "-1": "1088/27783",
+        "-2": "24064/305613",
+        "-3": "0",
+        "-4": "112256/1528065",
+        "-5": "124352/10696455",
+        "-6": "9472/138915",
+        "-7": "248704/10696455"
+      },
+      "selected_solution_laurent_coefficients": {
+        "2": "-141352/1528065",
+        "1": "180184/1091475",
+        "-1": "1088/27783",
+        "-3": "67904/1528065"
+      }
+    },
+    "rotation_polynomials": {
+      "frameFinite": "4*(565488*z**2 - 295944*z - 164605)/7640325",
+      "frameLaurent": "32*(15708*z**2 - 9108*z - 1295)/509355"
+    },
+    "scope": "The coefficients use the same two reference rules in each frame. A sign change under frame transport is not an invariant response."
   },
   "not_established": [
     "Canonical response independent of subtraction or coordinates",

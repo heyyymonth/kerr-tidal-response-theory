@@ -11,7 +11,7 @@ from pathlib import Path
 
 import sympy as sp
 
-from verify_linear_drivers import B, D, driver, harmonics, x, y
+from verify_linear_drivers import B, D, correction_metric, driver, harmonics, ricci_variation, x, y
 
 
 def mixed_fields():
@@ -44,6 +44,184 @@ def polynomial_part(field):
 
 def project(field, ell):
     return sp.factor(sp.Rational(2*ell+1, 2)*sp.integrate(sp.expand(field)*sp.legendre(ell, y), (y, -1, 1)))
+
+
+def separated_inverse(source, odd):
+    """Invert on polynomials, rejecting a resonant source and omitting free modes.
+
+    For the odd equation (x-1)^2 has already been stripped off. Its radial
+    basis is P_m''(x), m>=2. For the real equation the basis is P_m(x).
+    """
+    residual = sp.Poly(sp.cancel(source), x, y).as_expr()
+    if residual == 0:
+        return sp.S.Zero
+    solution = sp.S.Zero
+    for j in range(int(odd), sp.degree(residual, y)+1, 2):
+        angular = sp.legendre(j, y)
+        radial = sp.expand(project(residual, j))
+        if not radial:
+            continue
+        residual = sp.expand(residual-radial*angular)
+        for n in range(sp.degree(radial, x), -1, -1):
+            m = n+2 if odd else n
+            basis = sp.legendre(m, x)
+            basis = sp.expand(sp.diff(basis, x, 2)) if odd else basis
+            value = radial.coeff(x, n)/basis.coeff(x, n)
+            radial = sp.expand(radial-value*basis)
+            if m == j:
+                if value != 0:
+                    raise ValueError(f"Nonzero resonant source at degree {j}")
+            else:
+                solution += value*basis*angular/(m*(m+1)-j*(j+1))
+        if radial != 0:
+            raise ValueError("Incomplete radial decomposition")
+    if residual != 0:
+        raise ValueError("Incomplete angular decomposition")
+    return sp.factor(solution)
+
+
+def changed_mixed():
+    """Construct a second mixed field from the changed drivers, including frame transport."""
+    d, X, Y = x+1, x*x-1, 1-y*y
+    f, t = (x-1)/d, 2*y/d**2
+    u, v, z = driver(2)[0]
+    u4, v4, z4 = driver(4)[0]
+    V = 15*x*(x-1)**2*sp.legendre(3, y)
+    U = -3*(25*x*y**4-15*x*y**2-5*y**4+1)+18
+    W = f*U
+    S1 = 2*B(u, V)-u*D(V)
+    S2 = 2*B(u, W)-2*B(v, V)-u*D(W)-W*D(u)
+    I = (x-1)**2*separated_inverse(S1/(f*(x-1)**2), True)
+    Z0 = separated_inverse((S2-2*B(t, I))/f**2, False)
+    Z = sp.factor(Z0-Z0.subs({x: 1, y: 1}))
+    beta2, beta4, m = sp.Rational(4, 3), sp.Rational(136, 3675), sp.Rational(4, 1575)
+    Q = -sp.Rational(15, 8)*d**2*(3*x-1)*Y*(5*y*y-1)
+    L2 = 2*x*y*X*Y/3
+    L4 = x*y*X*Y*(7*x*x*y*y-3*x*x-3*y*y+3)/105
+
+    def metric_cross(ell, n):
+        psi, a, b = driver(ell)[1]
+        return sp.factor(n*(X*(a+b+y*(a-b))+d*Y*(a+b)-4*psi*X)/d**2)
+
+    A2 = metric_cross(2, sp.Rational(1, 3))
+    A4 = metric_cross(4, sp.Rational(1, 105))+m*(x-1)*Q
+    frame1 = beta2*L4+beta4*L2
+    frame2 = beta2*A4+beta4*A2-beta2*beta4*d**2*Y/2
+    w0, w1, w2 = mixed_fields()
+    # Compute the full source directly from the transformed linear data.
+    V1, W1 = (x-2)*y, 2*Y/d
+    v2p, z2p = v+beta2*V1, z+beta2*W1
+    v4p, z4p = v4+m*V+beta4*V1, z4+m*W+beta4*W1
+    total_S1 = 2*B(u, v4p)+2*B(v2p, u4)-u*D(v4p)-u4*D(v2p)
+    total_S2 = (2*B(u, z4p)+2*B(z2p, u4)-2*B(v2p, v4p)
+                -u*D(z4p)-z2p*D(u4)-u4*D(z2p)-z4p*D(u))
+    return {key: sp.factor(value) for key, value in {
+        "I": I, "Z": Z, "Z0": Z0, "S1": S1, "S2": S2, "V": V, "U": U, "Q": Q,
+        "L2": L2, "L4": L4, "frame1": frame1, "frame2": frame2, "w0": w0,
+        "w1": w1+m*I+frame1, "w2": w2+m*f*Z+frame2,
+        "total_S1": total_S1, "total_S2": total_S2,
+        "v2p": v2p, "z2p": z2p, "v4p": v4p, "z4p": z4p,
+    }.items()}
+
+
+def mixed_geometry(check, fields):
+    """Quadrupole times unit octupole, before the rigid change of frame."""
+    d, X, Y = x+1, x*x-1, 1-y*y
+    f, t = (x-1)/d, 2*y/d**2
+    u, v, _ = driver(2)[0]
+    H = sp.cancel(u/f)
+    U, V, Q, I, Z = (fields[key] for key in ("U", "V", "Q", "I", "Z"))
+    L = sp.expand(Z-H*U)
+    G, ge = sp.Rational(45, 2)*x*(1-y**4), -2*x*Y/3
+    omega0, A = 2*Y/(x-1), d*Q
+    omegae = 2*d*Y*(x*x-3*x*y*y+x+y*y)/(3*(x-1))
+
+    # Integrate in y from the north axis, then check the other derivative
+    # and the south-axis constant independently.
+    def quadrature(label, dx, dy):
+        result = sp.factor(sp.integrate(sp.cancel(dy), (y, 1, y)))
+        check(f"Mixed {label} x derivative", sp.diff(result, x), dx)
+        check(f"Mixed {label} y derivative", sp.diff(result, y), dy)
+        check(f"Mixed {label} south axis", result.subs(y, -1))
+        return result
+
+    J = quadrature("twist", -Y*(sp.diff(I, y)-2*H*sp.diff(V, y))/f**2,
+                   X*(sp.diff(I, x)-2*H*sp.diff(V, x))/f**2)
+
+    def gradient_pair(i, j):
+        def sym(a, b):
+            return sp.diff(a, i)*sp.diff(b, j)+sp.diff(a, j)*sp.diff(b, i)
+        return sp.cancel(sym(sp.log(f), L)+sym(H, U)
+                         +(sym(t, I)+sym(v, V)-2*H*sym(t, V))/f**2)
+
+    aa, bb, cc = gradient_pair(x, x), gradient_pair(y, y), gradient_pair(x, y)
+    Gm = quadrature("gamma", Y*(x*X*aa-x*Y*bb-2*y*X*cc)/(4*(x*x-y*y)),
+                    X*(y*X*aa-y*Y*bb+2*x*Y*cc)/(4*(x*x-y*y)))
+    Qm = sp.cancel((J+H*A)/d)
+    Km = sp.cancel(2*Gm+2*H*U-Z+4*ge*G-2*G*H-2*ge*U)
+    Tm = sp.cancel(d**2*(2*H*U-Z)-2*f*((omegae+H*omega0)*A+omega0*J)/Y)
+    radial = d**4*Km-16*Z-8*d*Qm
+    # Exact multivariate polynomial division excludes hidden corner poles.
+    factors = {}
+    for name, value, divisor in (("radial", radial, x-1), ("axial", Qm, Y),
+                                 ("angular", Tm-d**2*Km, Y)):
+        quotient, remainder = sp.Poly(value, x, y).div(sp.Poly(divisor, x, y))
+        check(f"Mixed metric {name} divisibility", remainder.as_expr())
+        factors[name] = str(sp.factor(quotient.as_expr()))
+    area = Km+Tm/4
+    products = (2*ge-H)*(-U-4*Q/d**2)-H*(2*G-U)
+    check("Mixed area without linear products", area.subs(x, 1), 20*Y**2*(y*y-2))
+    check("Mixed area including linear products", (area+products).subs(x, 1))
+    check("Mixed generator cross term", ((x-1)*Qm).subs(x, 1))
+    check("Mixed generator norm", (-f*Z-(x-1)*Qm/2).subs(x, 1))
+
+    def axial(component):
+        block = sp.zeros(4)
+        block[0, 3] = block[3, 0] = component
+        return block
+
+    metric = correction_metric(U, G, Q)
+    metric.extend([sp.diag(-u, d**2*(2*ge-H)/X, d**2*(2*ge-H)/Y, -d**2*Y*H),
+                   axial(sp.cancel(f*(omegae+H*omega0))), axial((x-1)*Qm),
+                   sp.diag(-f*Z, d**2*Km/X, d**2*Km/Y, Y*Tm)])
+    for (spin, i, j), residual in ricci_variation(metric).items():
+        check(f"Direct mixed correction Ricci spin{spin} component {i}{j}", residual)
+    return {"twist": str(J), "gamma": str(Gm), "Qm": str(sp.factor(Qm)),
+            "Km": str(sp.factor(Km)), "Tm": str(sp.factor(Tm)),
+            "polynomial_quotients": factors,
+            "direct_ricci_scope": "Unit quadrupole-octupole variation before rotation, two spin orders, ten independent components each"}
+
+
+def alternative_solution(check):
+    a = changed_mixed()
+    f, t, g = (x-1)/(x+1), 2*y/(x+1)**2, (-x*(x+1)+2*y*y)/(x+1)**3
+    I, Z, w0, w1, w2 = (a[k] for k in ("I", "Z", "w0", "w1", "w2"))
+    check("Unit octupole mixed odd equation", f*D(I)-2*B(f, I), a["S1"])
+    check("Unit octupole mixed even equation", f**2*D(Z)+2*B(t, I), a["S2"])
+    check("Unit octupole pole constant", Z-a["Z0"], sp.Rational(800, 147))
+    check("Unit octupole opposite pole", Z.subs({x: 1, y: -1}))
+    for ell, n in ((2, sp.Rational(1, 3)), (4, sp.Rational(1, 105))):
+        psi = driver(ell)[1][0]
+        twist = a[f"L{ell}"]
+        check(f"Frame transport ell{ell} x", sp.diff(twist, x), 2*n*(1-y*y)*sp.diff(psi, y))
+        check(f"Frame transport ell{ell} y", sp.diff(twist, y), -2*n*(x*x-1)*sp.diff(psi, x))
+    check("Rotated mixed spin1 equation", f*D(w1)+w0*D(t)-2*B(f, w1)-2*B(t, w0), a["total_S1"])
+    check("Rotated mixed spin2 equation", f*D(w2)+w2*D(f)-2*B(f, w2)+2*B(t, w1)
+          +g*D(w0)+w0*D(g)-2*B(g, w0), a["total_S2"])
+    check("Rotated mixed odd reflection", w1.subs(y, -y), -w1)
+    check("Rotated mixed even reflection", w2.subs(y, -y), w2)
+    check("Rotated mixed spin residue", sp.limit((x+1)**2*project(w1, 1), x, -1), sp.Rational(1024, 33075))
+    return {
+        "scope": "Polynomial correction with diagonal modes excluded except the pole constant, then rigid frame transport",
+        "unit_octupole": {k: str(a[k]) for k in ("I", "Z", "Z0", "S1", "S2")},
+        "unit_metric": mixed_geometry(check, a),
+        "frame_terms": {k: str(a[k]) for k in ("L2", "L4", "frame1", "frame2")},
+        "linear_inputs": {k: str(a[k]) for k in ("v2p", "z2p", "v4p", "z4p")},
+        "total_fields": {k: str(a[k]) for k in ("w0", "w1", "w2")},
+        "total_sources": {k: str(a[k]) for k in ("total_S1", "total_S2")},
+        "polynomial_boundary_data": {k: str(polynomial_part(a[k])) for k in ("w0", "w1", "w2")},
+        "spin_mode_residue": "1024/33075",
+    }
 
 
 def run():
@@ -138,6 +316,7 @@ def run():
         quadrupoles[label] = {"radial_projection": str(radial), "polynomial_part": str(polynomial_part(radial)),
                              "raw_x_minus3_coefficient": str(raw)}
 
+    alternative = alternative_solution(check)
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
@@ -147,6 +326,7 @@ def run():
         "mixed_V_cross_coefficient_in_c2_c4": str(sp.factor(cross_V)),
         "spin_dipole": str(sp.apart(dipole, x)), "spin_mode_residue": str(spin_residue),
         "coordinate_quadrupoles_not_responses": quadrupoles,
+        "alternative": alternative,
         "not_established": ["Pure-electric physical source calibration", "A canonical mathematical response functional",
                             "Independent Love coefficient", "Unrestricted uniqueness or convergence of the spin series", "Novelty of the exact family"],
     }

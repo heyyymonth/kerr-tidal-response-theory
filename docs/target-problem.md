@@ -16,6 +16,9 @@ flowchart TD
     A["Open: complete target exterior data and allowed equivalences"]
     B["Established in the reduced problem: reference freedom"]
     P["Available: explicit seed-family fields through spin squared"]
+    C["Available: alternative linear pair with fixed horizon time and a declared frame"]
+    D["Constructed: mixed solution for one polynomial prescription"]
+    F["Established: frame-dependent zeros of both raw rules"]
     N["Open: select and justify an additional normalization"]
     T["Audit the existing fields against the target data; correct if needed"]
     R["Prove a response theorem under the declared assumptions"]
@@ -25,6 +28,12 @@ flowchart TD
     E --> B
     A --> T
     P --> T
+    P --> C
+    C --> T
+    C --> D
+    D --> F
+    F --> N
+    D --> T
     B --> N
     T --> R
     N --> R
@@ -119,8 +128,19 @@ The [explicit boundary variation](linear-construction.md#7-an-explicit-boundary-
 now supplies a first compatibility calculation: a homogeneous odd $j=3$
 addition and its required real spin-squared completion remove the hexadecapolar
 driver's leading odd growing term. The dipole data stay fixed, lower odd terms
-remain, and the mixed source changes. This is an exact formal Ernst calculation;
-metric admissibility and physical source identification remain open.
+remain, and the mixed source changes. Its [metric extension](linear-construction.md#8-metric-extension-and-leading-magnetic-curvature)
+is now established at the formal amplitude-linear, spin-squared order. The
+removed highest-growing term has nonzero magnetic octupolar curvature in the
+declared frame. Full physical source identification remains open.
+
+The [fixed-time and frame comparison](linear-construction.md#9-fixed-horizon-time-and-a-choice-of-frame)
+supplies a concrete alternative linear pair. Section 8's original correction
+extends in an adjusted time chart. Within the constant family, only $c=18$
+uses the original Kerr time transition. The subsequent azimuthal rotation
+transports the ingoing azimuth with it. Comparisons requiring identical
+coordinates must use the same transported frame for all candidates.
+The two rotations fix the constant weighted angular shifts. These restrictions
+do not select all possible even electric multipoles or physically matched charges.
 
 ## Response requirements
 
@@ -155,13 +175,20 @@ recorded sources. Changing the drivers changes the mixed source, as the boundary
 variation now demonstrates, and requires a fresh reduction before applying or
 extending that classification.
 
-The next priority is geometric interpretation of the boundary variation:
-reconstruct its metric and leading magnetic Weyl data, check horizon/axis
-extension, and determine which coefficient represents an independently applied
-moment in the fixed frame. This decides whether the intended target actually
-requires the correction. If it does, solve the changed mixed problem with
-independently stated mixed exterior data. A justified source-reference
-normalization and response extraction must then use that same problem.
+The [alternative mixed construction](changed-drivers.md) now solves a
+second specified mathematical problem. It fixes the free polynomial modes
+of the change, includes the products of the rotating frames, checks the mixed
+metric and repeats the projection. The two raw rules vanish in different
+frames of the same geometry. Lean checks the root and separation statements
+for the explicit polynomials. The link from the metric to those polynomials
+is derived separately.
+
+The next mathematical question is which comparisons should represent the
+same data. One test is to transport a reference and solution together under
+the rigid rotation and prove a transformation law for their difference.
+An absolute value still needs an independent reference. Connecting the pair
+to the original tides also requires calibration of the independent electric
+and mixed data, the observer and the mass and spin labels.
 
 A mathematical theorem with explicit conventions can precede physical matching.
 Identification with the original independently matched coefficient requires

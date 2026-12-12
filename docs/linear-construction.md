@@ -341,8 +341,8 @@ not been identified with the external variables in the
 
 This calculation, added on 7 December 2026, separates a change of the applied
 data from a change of response convention. It constructs another formal linear
-Ernst field through spin squared. Its reconstructed metric extension and its
-identification with physical electric and magnetic moments are not yet proved.
+Ernst field through spin squared. Section 8 supplies its formal metric extension
+and leading magnetic curvature. Full physical source calibration remains open.
 
 For an angular projection $v_\ell^{(1)}=\sum_j v_{\ell j}(x)P_j(y)$, the full
 odd content of the recorded drivers is $j=1,3$ for $\ell=2$ and $j=1,3,5$ for
@@ -449,7 +449,379 @@ The 28 additional symbolic checks cover the projections, completed linear
 equations, parity and potential horizon values, changed boundary data,
 unchanged dipole normalization, and mixed-source variation. They extend the
 existing script to 110 checks without changing the original six driver
-functions or their 82 checks. This calculation is not yet formalized in Lean.
-The next geometric calculation is to reconstruct the modified metric and its
-leading magnetic Weyl data in the declared frame; removing an Ernst coefficient
-alone does not identify a pure-electric physical driver.
+functions or their 82 checks. The saved `boundary_data_audit` records the
+scope of that calculation on 7 December. Sections 8 and 9 add metric and
+curvature evidence. The PDE and source variation remain outside Lean.
+
+## 8. Metric extension and leading magnetic curvature
+
+Added 10 December 2026. Let $a$ multiply the correction of section 7, so that
+$\delta\mathcal E=a(i\chi V_3+\chi^2fU_3)$. In this section $a$ is a
+perturbation amplitude, not the auxiliary soliton function used above. All
+metric variations are linear in $a$ and retained through $\chi^2$; omitted
+terms include $a^2$ and higher spin orders. For the corrected hexadecapolar
+driver take $a=4\epsilon_4/1575$. No convergent finite-amplitude or all-spin
+family is asserted.
+
+### Reconstruction
+
+Use the Weyl-Papapetrou form
+
+```math
+ds^2=-F(dt-\omega d\phi)^2+
+F^{-1}[e^{2\gamma}(d\rho^2+dz^2)+\rho^2d\phi^2],
+\qquad \rho=\sigma\sqrt{XY},\quad z=\sigma xy.
+```
+
+Here $X=x^2-1$, $Y=1-y^2$, and $F$ is the full real Ernst potential;
+$f=(x-1)/(x+1)$ remains its Schwarzschild part. The twist convention is fixed
+by the background metric in section 4, whose first-spin term is
+$g_{t\phi}=2M\chi Y/(x+1)$. It gives
+
+```math
+\omega_x=-\sigma YF^{-2}\varpi_y,\qquad
+\omega_y=\sigma XF^{-2}\varpi_x.
+```
+
+The two Weyl quadratures are
+
+```math
+\gamma_\rho=\frac{\rho}{4F^2}
+(F_\rho^2-F_z^2+\varpi_\rho^2-\varpi_z^2),\qquad
+\gamma_z=\frac{\rho}{2F^2}(F_\rho F_z+\varpi_\rho\varpi_z).
+```
+
+These are the stationary vacuum reconstruction equations used with the Ernst
+equation. Their reduction from Einstein's equations is a standard input, not
+newly formalized here. For the stated correction, the two twist equations and
+both gamma equations independently give
+
+```math
+\delta\omega=aM\chi(x+1)Q,\qquad
+\delta\gamma=a\chi^2G,
+```
+```math
+Q=-\frac{15}{8}(x+1)^2(3x-1)Y(5y^2-1),\qquad
+G=\frac{45}{2}x(1-y^4).
+```
+
+The integration constants set the axial shift and $\gamma$ to zero on both
+axes. In particular $G_x=45(1-y^4)/2$ and $G_y=-90xy^3$. The gamma calculation
+includes the cross term between the background twist $\chi t$ and the added
+twist $a\chi V_3$; dropping it would change the metric.
+
+Write $U=U_3$, $K=2G-U$ and $T=-(x+1)^2U-4Q$. The independent metric
+components in the original coordinates are
+
+```math
+\delta g_{tt}=-a\chi^2fU,\qquad
+\delta g_{t\phi}=aM\chi(x-1)Q,\qquad
+\delta g_{\phi\phi}=aM^2\chi^2YT,
+```
+```math
+\delta g_{xx}=\frac{aM^2\chi^2(x+1)^2K}{X},\qquad
+\delta g_{yy}=\frac{aM^2\chi^2(x+1)^2K}{Y}.
+```
+
+The explicit gamma quadratures, twist reconstruction and stationary-block
+determinant variation are checked in the existing linear-driver script. Together
+with section 7's Ernst residuals, they establish the formal vacuum reconstruction
+at the retained orders, conditional on the standard reduction. Section 9
+independently computes the Ricci variation directly from the metric.
+
+### Horizon and axis extension
+
+The horizon generator remains $\partial_t+\Omega_K\partial_\phi$ to this
+order. Its null and orthogonality conditions have zero variation at $x=1$.
+The decisive angular identity is
+
+```math
+K(1,y)+\frac14T(1,y)=36.
+```
+
+Thus the horizon area determinant changes relatively by $36a\chi^2$, and
+its square root changes relatively by $18a\chi^2$. Retaining the original
+Kerr horizon chart would leave a radial pole with residue $72aM^2\chi^2$.
+Instead use
+
+```math
+dt=dv-\frac{b_K+72aM\chi^2}{X}dx,\qquad
+d\phi=d\varphi-\frac{\Omega_K b_K}{X}dx.
+```
+
+Here $b_K=\Lambda_K/\sigma$ is the background quantity of section 4. The
+azimuthal correction induced by the change of $b$ starts at $a\chi^3$ and is
+outside this calculation. The required time-coordinate change is constant
+over the horizon. It is fixed by the area identity, not chosen separately at
+each angle to hide a singularity.
+
+Define the polynomial
+
+```math
+\begin{aligned}
+\Xi=3[&(10x^4-30x^3-190x^2-330x+60)y^4\\
+&+(-15x^4+15x^3+165x^2+285x+30)y^2\\
+&+15x^4+61x^3+115x^2+151x+170].
+\end{aligned}
+```
+
+Exact factorization gives
+
+```math
+(x+1)^4K-16U-8(x+1)Q-576=(x-1)\Xi.
+```
+
+Consequently the new radial and cross components are
+
+```math
+\delta g_{xx}^{\rm in}=\frac{aM^2\chi^2\Xi}{(x+1)^3},\qquad
+\delta g_{vx}^{\rm in}=aM\chi^2
+\left[\frac{4U+72}{(x+1)^2}+\frac{Q}{x+1}\right],\qquad
+\delta g_{\varphi x}^{\rm in}=-\frac{4aM^2\chi Q}{x+1}.
+```
+
+The remaining components retain their displayed values with $t,\phi$ replaced
+by $v,\varphi$. There is no $x-1$ denominator. Since $x+1$ is nonzero near
+the horizon, every coefficient is analytic there away from the coordinate
+poles. The axis identity is
+
+```math
+T-(x+1)^2K=\frac{15}{2}(x+1)^2Y(9xy^2-9x-5y^2+1).
+```
+
+To check the poles as tensors, set $y=\cos\theta$. The angular part has the
+form $A\,d\theta^2+B\sin^2\theta\,d\varphi^2$, with
+$B-A=O(\sin^2\theta)$. Its coefficients are analytic in $\sin^2\theta$
+near each pole, so it extends in local polar Cartesian coordinates with
+azimuthal period $2\pi$. The cross terms contain $Yd\varphi$, which is also
+smooth there. The other coefficients are analytic in $x$ and $y$. These facts
+give a joint extension at both horizon-axis corners, coefficient by coefficient.
+The background metric is nondegenerate in these charts. This proves formal
+local admissibility at the retained orders, without an existence claim for a
+convergent exact family.
+
+The chosen completion has $U(1,\pm1)=-18$. Adding the allowed real homogeneous
+constant $18$ to $U$ would remove the penetration-coefficient change, but would
+also change the declared spin-squared exterior normalization. Section 9 tests
+this choice separately. For the original $a=4\epsilon_4/1575$ correction,
+the added relative area-scale
+change is $8\epsilon_4\chi^2/175$, and the change of $b$ is
+$32M\epsilon_4\chi^2/175$. These quantities use the fixed reference Kerr
+labels, not matched physical mass and spin.
+
+### Leading magnetic curvature in the declared frame
+
+This is a formal buffer-region coefficient: expand first in amplitude and
+spin, then extract the highest radial power. It is not a fixed-amplitude limit
+to spatial infinity. For Cartesian lengths $(X_c,Y_c,Z_c)$ and
+$R^2=X_c^2+Y_c^2+Z_c^2$, put
+
+```math
+H_3=Z_c^3-\frac32Z_c(X_c^2+Y_c^2),\qquad
+\delta\varpi_{\rm lead}=\frac{15a\chi}{M^3}H_3.
+```
+
+The reconstructed leading Cartesian one-form $A_i=g_{0i}$ is
+
+```math
+\boldsymbol A=-\frac{45a\chi}{8M^3}
+(4Z_c^2-X_c^2-Y_c^2)(-Y_c,X_c,0),\qquad
+\nabla\times\boldsymbol A=-\nabla\delta\varpi_{\rm lead}.
+```
+
+Choose $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\cdots$,
+$\epsilon_{X_cY_cZ_c}=1$, stationary rest observers at leading order, and
+$\mathcal B_{ij}=\epsilon_i{}^{kl}C_{klj0}/2$. The stationary weak-field
+curvature formula is then $\mathcal B_{ij}=-\partial_j(\nabla\times A)_i/2$.
+This convention agrees with [Costa and Herdeiro, section 2.2, Eqs. (17), (23)](https://arxiv.org/html/gr-qc/0612140v2#S2.SS2)
+after converting their potential $A_i$ to our $g_{0i}=-2A_i$.
+
+```math
+\mathcal B^{\rm lead}=\frac{45a\chi}{2M^3}
+\begin{pmatrix}
+-Z_c&0&-X_c\\
+0&-Z_c&-Y_c\\
+-X_c&-Y_c&2Z_c
+\end{pmatrix}.
+```
+
+The tensor is nonzero, symmetric, trace-free and divergence-free. In particular
+$\delta\mathcal B_{Z_cZ_c}^{\rm lead}=4\epsilon_4\chi Z_c/(35M^3)$
+for the selected correction. It cancels the old driver's highest-growing
+magnetic octupolar coefficient. In fact the exact seed metric gives, after
+removing $M\epsilon_4\chi$, the leading $g_{t\phi}$ term
+$x^4Y(5y^2-1)/70$. The sum with the correction starts at
+$-2x^3Y(5y^2-1)/105$. Conversion to Cartesian components removes one radial
+power, and two derivatives remove two more. Products of the background spin
+field $O(R^{-2})$ and the static electric perturbation $O(R^4)$ contribute at
+most $O(1)$ in curvature, including the leading stationary frame conversion.
+They cannot change the linear-in-$R$ coefficient. Lower magnetic terms remain.
+Full calibration of a purely electric tide requires further data.
+
+The odd dipole is different. Its homogeneous twist $(x-2)y$ reconstructs to
+$g_{t\phi}=-aM\chi(x+1)^2Y/2$, an infinitesimal rigid rotation with
+$\Omega=-a\chi/(2M)$ and Schwarzschild areal coordinate $r=M(x+1)$. Its leading
+Cartesian twist is linear, hence has zero tidal Hessian. This does not claim
+that rotating observers measure zero full magnetic Weyl curvature.
+
+### Verification boundary
+
+The 40 symbolic checks for this section cover reconstruction, horizon and axis
+identities, chart transformation and leading curvature. The original 110
+checks and their outputs are preserved.
+The saved `metric_variation_audit` contains all coefficients, with powers of
+$M$, amplitude and spin specified in the field names.
+
+[BoundaryGeometry.lean](../formal/KerrRadial/BoundaryGeometry.lean) proves the
+polynomial horizon and axis identities and rational pole cancellation:
+`horizon_area_variation_constant`, `angular_mismatch_factorization`,
+`radial_pole_factorization`, `radial_pole_removed` and supporting axis and
+denominator lemmas. Seven explicit definitions are compared with the symbolic
+record by the transcription check. The tensor reconstruction, polar-chart
+argument and curvature interpretation are not Lean theorems. No corrected
+mixed solution, response value or preferred subtraction is supplied here.
+
+## 9. Fixed horizon time and a choice of frame
+
+The calculations below, added 12 December 2026, answer two separate questions.
+Which correction uses the original Kerr time transition? Which rigid rotation
+removes the constant part of a specified angular shift? These criteria refer
+only to the linear fields. Neither uses a value of the mixed response.
+
+### A fixed time transition selects one constant
+
+Keep the odd octupole of section 8 and allow only the additional real
+homogeneous term $a\chi^2cf$, with $c$ a real constant. Thus
+$U_c=U+c$, $K_c=K-c$, $T_c=T-(x+1)^2c$. The twist, $G$, and the angular
+mismatch are unchanged. The relative horizon area-determinant variation per
+$a\chi^2$ becomes $36-2c$. With the **unchanged** Kerr transition, the
+radial coefficient divided by $aM^2\chi^2$ is
+
+```math
+\frac{N_c}{(x-1)(x+1)^3},\qquad
+N_c=(x+1)^4K_c-16U_c-8(x+1)Q.
+```
+
+Writing $d=x+1$, the exact identity
+
+```math
+N_c=32(18-c)+(x-1)[\Xi-c(x+3)(d^2+4)]
+```
+
+gives the residue $4(18-c)$. Consequently **$c=18$ is necessary and
+sufficient in this constant-only family** for the radial pole to cancel in
+the fixed chart. The other components are smooth by the same axis and corner
+argument as in section 8. Equivalently $U_c(1,\pm1)=0$ at this value.
+For general $c$, changing $b_K$ by $4aM\chi^2(18-c)$ cancels the pole.
+The corresponding change of the exterior-to-ingoing time relation contains
+a logarithm at $x=1$. A regular extension in that adjusted chart by itself
+does not establish regularity under the fixed Kerr transition.
+
+For the normalized hexadecapolar correction the fixed-chart choice adds
+$8f/175$ to the real spin-squared coefficient of the section 7 driver.
+Its polynomial part changes by $8/175$. It therefore changes the exterior
+data even though the leading magnetic cancellation is identical. Neither
+smoothness alone nor this restricted uniqueness test fixes other allowed
+real homogeneous multipoles.
+
+### Independent vacuum check
+
+The direct Ricci calculation uses the metric coefficients of section 8 with
+$U_c$ and $M=1$ in the open exterior. Introduce two formal variables $s,z$
+with $s^2=z^2=0$. They track the background spin and the leading added field
+respectively. In this bookkeeping $s$ represents $\chi$, $z$ represents
+$a\chi$ and $sz$ represents $a\chi^2$. The metric is
+
+```math
+g=g_S+s g_{K,1}+z h_1+sz h_2(c).
+```
+
+Here $g_S$ is Schwarzschild and the only nonzero independent entry of
+$g_{K,1}$ is $2Y/d$ in the $t\phi$ slot. The correction begins at $a\chi$,
+so the pure Kerr spin-squared term first multiplies it at $a\chi^3$.
+This explains why retaining only these four coefficients suffices for the
+two desired variations. The script expands the inverse by $g^{-1}g=I$,
+forms the Christoffel symbols and contracts their derivatives and products.
+It substitutes no field equations. All ten independent components of each
+of $[z]R_{\mu\nu}$ and $[sz]R_{\mu\nu}$ vanish as rational identities for
+arbitrary $c$. As a control, omitting $G$ gives
+$[sz]R_{yy}=-45x(5y^2-1)$. This directly tests the added metric at the
+retained orders. Smoothness at the coordinate boundaries uses the preceding
+chart proof. The calculation does not cover a full finite-amplitude metric.
+
+### Removing a rigid rotation
+
+Use $\phi_{\rm old}=\phi_{\rm new}+\Omega t$ with
+$\Omega=-\epsilon_\ell\chi\beta_\ell/(2M)$. Acting on Kerr at linear
+amplitude gives the pair
+
+```math
+V_1=(x-2)y,\qquad W_1=2Y/d,\qquad
+\Delta h_\ell=\beta_\ell(i\chi V_1+\chi^2W_1).
+```
+
+The first term follows from the twist equations for the added metric cross
+component $-M\epsilon_\ell\chi\beta_\ell d^2Y/2$. The second follows from
+$\Delta g_{tt}=2\Omega g_{t\phi,K}$ at this amplitude order. A rotation
+leaves the horizon area and time transition fixed. Its generator in the new
+frame has angular velocity $\Omega_K-\Omega$. The ingoing azimuth is
+$\varphi_{\rm new}=\varphi_{\rm old}-\Omega v$, a smooth change even on the
+axis. The exterior azimuthal transition must be transported as well. Requiring
+its original numerical value would exclude this frame choice.
+
+To specify the rotation independently, take the constant Laurent coefficient
+of the weighted angular shift
+
+```math
+D_\ell(x)=\frac34\int_{-1}^{1}Y
+\left[M\frac{g_{t\phi}}{g_{\phi\phi}}\right]_{\epsilon_\ell\chi}dy.
+```
+
+The weight integrates to one including the factor $3/4$. It selects the
+axial dipole in the leading spherical metric. It is a declared coordinate
+convention. With the $S,T$ of section 2 and before the rotation the seed
+cross component divided by $M\epsilon_\ell\chi$ is
+
+```math
+A_\ell^{\rm met}
+=N_\ell\frac{X(S+yT)+dYS-4X\Psi_\ell}{d^2}.
+```
+
+For $\ell=4$ add $(4/1575)(x-1)Q$ to this expression. Its dipole projection
+vanishes. The integrand including $Y$ but before the factor $3/4$ is then
+$A_\ell^{\rm met}/d^2+2Yu_\ell^{(0)}/(fd^3)$, with the second term from
+varying the static denominator. Direct integration gives
+
+```math
+D_2=\frac23-\frac8{5d}+\frac8{5d^2}-\frac{32}{15d^3},\qquad
+D_4=\frac{68}{3675}-\frac{48}{1225d}+\frac{48}{1225d^2}-\frac{256}{3675d^3}.
+```
+
+Rotation shifts $D_\ell$ by $-\beta_\ell/2$. Requiring its constant term
+to vanish uniquely fixes $\beta_2=4/3$ and $\beta_4=136/3675$ within rigid
+rotations. Both growing twist dipoles disappear. Their lower terms and
+exceptional spin residues remain in the saved expressions.
+
+### A restricted pair of linear fields
+
+Write $m_2=0$, $m_4=4/1575$. With the preceding choices a concrete pair is
+
+```math
+h_\ell^{*}=h_\ell+i\chi(\beta_\ell V_1+m_\ell V_3)
++\chi^2[\beta_\ell W_1+m_\ell f(U_3+18)].
+```
+
+Within the span of these corrections the conditions fix the coefficients
+without using the response. The script substitutes both fields back into the
+linear equations. The original fields remain available separately. The
+additional 45 checks for this section include the 20 Ricci coefficients,
+the omitted-$G$ control and the time and frame comparisons. The saved
+`boundary_choices` entry gives the full linear fields and polynomial data.
+Lean checks the constant-choice algebra in `shifted_horizon_area_variation`,
+`fixed_chart_horizon_zero_iff` and `fixed_chart_radial_factorization`.
+
+The [changed mixed solution](changed-drivers.md) uses this pair with a
+polynomial prescription for the correction. The frame depends on both applied
+amplitudes. Its mixed transport contains products with the linear fields and
+between the two rotations. The octupolar change also has its own mixed source.
+The physical source map and independent response remain open.

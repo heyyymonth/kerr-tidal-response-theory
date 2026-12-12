@@ -45,10 +45,13 @@ expansion does not by itself identify an independent response.
 The [boundary-data variation](docs/linear-construction.md#7-an-explicit-boundary-data-variation)
 constructs an odd homogeneous change to the hexadecapolar driver with its
 required spin-squared companion. The original seed-family solution is retained.
-The modified fields satisfy the formal linear equations, but their metric
-extension and physical calibration are open. Their mixed source differs from
-the original one, so the earlier radial coefficient is not an answer for the
-modified boundary problem.
+The modified fields satisfy the formal linear equations. Their
+[metric extension](docs/linear-construction.md#8-metric-extension-and-leading-magnetic-curvature)
+is now proved coefficient by coefficient through spin squared, with a constant
+change of the horizon-penetrating time coordinate. The correction removes a
+leading magnetic octupolar datum in the fixed frame; full physical calibration
+remains open. Their mixed source differs from the original one, so the earlier
+radial coefficient is not an answer for the modified boundary problem.
 
 The linear and mixed constructions differentiate a known distorted-Kerr family.
 Their seed amplitudes are mathematical data, and their spin-linked odd growing
@@ -66,11 +69,19 @@ The [target-problem map](docs/target-problem.md) now records the dependencies,
 fixed scope and outstanding exterior data. It specifies a family of admissible
 boundary problems parameterized by complete data; it does not silently identify
 the available seed-family data with the original pure-electric prescription.
-The next priority is the driver compatibility audit: reconstruct the modified
-metric and its leading magnetic Weyl data before deciding which correction
-belongs to the target. A response normalization must then be justified for the
-same source problem. The earlier one-scalar classification does not mean that
-the original Kerr conjecture is one scalar away from completion.
+The [fixed-chart and frame calculation](docs/linear-construction.md#9-fixed-horizon-time-and-a-choice-of-frame)
+gives a second, explicit linear pair. Direct Ricci variations vanish for every
+constant completion. Keeping the original time transition fixes $c=18$ in
+that family. Transporting the azimuth then removes a declared constant angular
+shift for each driver. The [changed mixed solution](docs/changed-drivers.md)
+uses zero free diagonal coefficients for the polynomial correction except for
+a constant fixed at the poles. It includes products from both rotations.
+On the same corrected geometry the two raw prescriptions have disjoint zeros
+along a continuous family of frames. This limits the conclusions available
+from either zero. The next comparison should transport the reference with
+the solution. Physical electric and mixed data, parameter calibration and
+independent absolute normalization remain open. The earlier one-scalar
+classification concerns only the original two radial sources.
 
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give

@@ -299,3 +299,8 @@ changes with the subtraction convention. Choosing the regular solution itself
 as the reference would instead force a zero by definition. Neither a preferred
 invariant normalization nor physical calibration and matching has been
 established.
+
+For a second boundary prescription see [the changed mixed solution](changed-drivers.md).
+It solves the additional sourced equations, reconstructs the mixed metric
+and transports both amplitude-dependent rotations. The formulas above
+remain the original seed-family solution.

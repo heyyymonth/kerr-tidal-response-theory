@@ -12,7 +12,7 @@ from pathlib import Path
 import sympy as sp
 
 from verify_linear_drivers import B, D, x, y
-from verify_mixed_solution import mixed_fields, mixed_source, polynomial_part, project
+from verify_mixed_solution import changed_mixed, mixed_fields, mixed_source, polynomial_part, project
 
 
 X = x*x-1
@@ -118,9 +118,10 @@ def run():
     aa, bb, lam = sp.symbols("aa bb lambda", real=True)
     expected_b = [sp.Integer(0), -sp.Rational(16172, 218295)]
     expected_laurent = [sp.Integer(0), -sp.Rational(1184, 14553)]
-    for index, (order, field, source) in enumerate(zip((0, 2), (w0, w2), sources)):
-        label = f"spin{order}"
-        radial = sp.factor(project(field, 2)/f)
+
+    def verify_sector(label, field, source, expected_connection, expected_frobenius):
+        projected_field = project(field, 2)
+        radial = sp.factor(projected_field/f)
         J, residues = source_primitive(source)
         C = sp.factor(flux(radial))
         response = sp.factor(J-C)
@@ -130,7 +131,7 @@ def run():
         check(f"{label} source-only primitive derivative", sp.diff(J, x), P*source)
         check(f"{label} primitive zero finite part", finite_part_infinity(J))
         check(f"{label} flux source identity", sp.diff(C, x), P*source)
-        check(f"{label} connection coefficient", response, expected_b[index])
+        check(f"{label} connection coefficient", response, expected_connection)
         check(f"{label} asymptotic extraction", -finite_part_infinity(C), response)
         check(f"{label} homogeneous additions", J-flux(radial+aa*P+bb*Q), response+bb)
 
@@ -139,7 +140,7 @@ def run():
         check(f"{label} source fixes horizon pole", sp.limit((x-1)*radial, x, 1, dir="+"), horizon_pole)
         horizon_J = sp.limit(J+2*horizon_pole/(x-1), x, 1, dir="+")
         check(f"{label} source and horizon derive response", horizon_J+13*horizon_pole, response)
-        check(f"{label} finite projected Ernst horizon value", project(field, 2).subs(x, 1), horizon_pole/2)
+        check(f"{label} finite projected Ernst horizon value", projected_field.subs(x, 1), horizon_pole/2)
 
         # A second, source-only formal reference demonstrates subtraction dependence.
         ref, resonances = frobenius_particular(source)
@@ -147,7 +148,7 @@ def run():
             check(f"{label} Frobenius compatibility n={n}", residual)
         rc = laurent_coefficients(radial)
         b_laurent = sp.Rational(15, 2)*rc[-3]
-        check(f"{label} Laurent-reference coefficient", b_laurent, expected_laurent[index])
+        check(f"{label} Laurent-reference coefficient", b_laurent, expected_frobenius)
         check(f"{label} flux coefficient formula", sp.Rational(15, 2)*rc[-3]-5*rc[-1]-rc[1]/2, response)
         formal_reference = sum(a*x**n for n, a in ref.items())
         difference_coeffs = laurent_coefficients(radial-formal_reference-sp.Rational(2, 3)*rc[2]*P-b_laurent*Q)
@@ -155,7 +156,7 @@ def run():
         # This shift vanishes for zero source and for the static source.
         check(f"{label} source-dependent subtraction shift", (J+lam*horizon_pole)-C, response+lam*horizon_pole)
 
-        sectors[str(order)] = {
+        return {
             "radial_solution": str(sp.apart(radial, x)), "radial_source": str(sp.apart(source, x)),
             "source_only_primitive": str(sp.apart(J, x)), "flux": str(sp.apart(C, x)),
             "finite_part_connection_coefficient": str(response),
@@ -165,6 +166,10 @@ def run():
             "laurent_reference_coefficients": {str(n): str(a) for n, a in ref.items()},
             "selected_solution_laurent_coefficients": {str(n): str(rc[n]) for n in (2, 1, -1, -3)},
         }
+
+    for index, (order, field, source) in enumerate(zip((0, 2), (w0, w2), sources)):
+        sectors[str(order)] = verify_sector(f"spin{order}", field, source, expected_b[index],
+                                            expected_laurent[index])
 
     # Leading horizon balance for a forced pole plus a possible logarithm.
     s = sp.Symbol("s", positive=True)
@@ -177,12 +182,78 @@ def run():
     shifted_fp = finite_part_infinity(C2.subs(x, x+1))
     check("Shifted-coordinate finite part diagnostic", -shifted_fp, sp.Rational(2944, 43659))
 
+    # The same two rules are applied afresh after changing the linear data.
+    # Project S2 with the lower mixed orders only. Neither Z nor the changed
+    # spin-squared field enters either source or the primitive built from it.
+    changed = changed_mixed()
+    m4 = sp.Rational(4, 1575)
+    t = 2*y/(x+1)**2
+    g = (-x*(x+1)+2*y*y)/(x+1)**3
+    unit_effective = changed["S2"]-2*B(t, changed["I"])
+    total_effective = (changed["total_S2"]-g*D(w0)-w0*D(g)
+                       +2*B(g, w0)-2*B(t, changed["w1"]))
+    unit_source = sp.factor(project(sp.cancel(unit_effective), 2)/f**2)
+    total_source = sp.factor(project(sp.cancel(total_effective), 2)/f**2)
+    frame_source = sp.factor(total_source-sources[1]-m4*unit_source)
+    check("Unit octupole independent source projection", unit_source,
+          40*(63*x**4-54*x*x-20*x+15)/21)
+    check("Frame transport independent source projection", frame_source,
+          -128*x**3/735+2176*x/11025+sp.Rational(13696, 231525)
+          -1024/(3087*(x-1))+1024/(9261*(x-1)**2))
+
+    unit_field = sp.factor(f*changed["Z"])
+    octupole = verify_sector("Unit octupole", unit_field, unit_source,
+                             -sp.Rational(100, 21), sp.Integer(0))
+    frame = verify_sector("Frame transport", changed["frame2"], frame_source,
+                          sp.Rational(32672, 231525), sp.Rational(1280, 3087))
+    total = verify_sector("Changed mixed field", changed["w2"], total_source,
+                          sp.Rational(419756, 7640325), sp.Rational(33952, 101871))
+
+    # The magnetic perturbation is added first. The ensuing frame transport
+    # includes its cross term with that perturbation. Keep their contributions
+    # separate so the frame change cannot be mistaken for a magnetic response.
+    before_frame = {}
+    for key, target in (("finite_part_connection_coefficient", -sp.Rational(18812, 218295)),
+                        ("laurent_reference_coefficient", -sp.Rational(1184, 14553))):
+        oct_only = sp.Rational(sectors["2"][key])+m4*sp.Rational(octupole[key])
+        check(f"Magnetic correction before frame transport {key}", oct_only, target)
+        check(f"Reconstructed total {key}", oct_only+sp.Rational(frame[key]), sp.Rational(total[key]))
+        before_frame[key] = str(oct_only)
+
+    # Scale the full rigid rotation by z. The term from -Omega^2 g_phiphi
+    # scales quadratically. Project it independently of the total transport.
+    z = sp.Symbol("z", real=True)
+    quadratic = -sp.Rational(4, 3)*sp.Rational(136, 3675)*(x+1)**2*(1-y*y)/2
+    quadratic_radial = sp.cancel(project(quadratic, 2)/f)
+    quadratic_b = -finite_part_infinity(flux(quadratic_radial))
+    quadratic_l = sp.Rational(15, 2)*laurent_coefficients(quadratic_radial)[-3]
+    frame_polynomials = {}
+    for name, key, second, target in (
+        ("frameFinite", "finite_part_connection_coefficient", quadratic_b,
+         4*(565488*z**2-295944*z-164605)/7640325),
+        ("frameLaurent", "laurent_reference_coefficient", quadratic_l,
+         32*(15708*z**2-9108*z-1295)/509355),
+    ):
+        value = sp.Rational(before_frame[key])+z*sp.Rational(frame[key])+z*(z-1)*second
+        check(f"Rotation family {name} from projected quadratic term", value, target)
+        frame_polynomials[name] = str(sp.factor(value))
+
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
         "evidence_level": "Exact quadrupolar reduction and source-only finite-part connection coefficient in fixed coordinates; subtraction dependent",
         "definition": "b=J[F]-(x^2-1)(P2 R'-P2' R), J'=P2 F, FP_infinity J=0, R=Pi2(w)/f",
         "sectors": sectors,
+        "octupole": octupole,
+        "changed_drivers": {
+            "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",
+            "octupole_weight": str(m4),
+            "before_frame": before_frame,
+            "frame_transport": frame,
+            "total": total,
+            "rotation_polynomials": frame_polynomials,
+            "scope": "The coefficients use the same two reference rules in each frame. A sign change under frame transport is not an invariant response.",
+        },
         "not_established": ["Canonical response independent of subtraction or coordinates", "Physical Love coefficient",
                             "Pure-electric tidal calibration", "Disproof of the independently matched vanishing conjecture"],
     }

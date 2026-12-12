@@ -107,6 +107,14 @@
       "url": "https://arxiv.org/html/1509.01665v2",
       "inspection": "Primary HTML section 2: unrescaled exact metric, harmonic seed, axis condition; coordinate normalization distinguished",
       "audit_date_local": "2026-11-22"
+    },
+    {
+      "id": "CostaHerdeiro2008",
+      "version": "arXiv:gr-qc/0612140v2, 21 May 2007; publication metadata PRD 78 (2008) 024021",
+      "doi": "10.1103/PhysRevD.78.024021",
+      "url": "https://arxiv.org/html/gr-qc/0612140v2",
+      "inspection": "Author-version section 2.2 Eqs. (17), (20), (23): stationary weak-field rest-observer magnetic tidal convention; publisher PDF not compared",
+      "audit_date_local": "2026-12-10"
     }
   ],
   "continuation_audit_date_local": "2026-11-20",
@@ -120,5 +128,10 @@
     "audit_date_local": "2026-11-23",
     "sources": ["Abdolrahimi2015", "Gounis2025"],
     "inspection": "Primary 2015 section 2 permits simultaneous even seeds with c0=-c2-c4; V ordered double sum gives 8/3 cross coefficient. Published Gounis Eq. (4.1) agrees with the two-seed Ernst map. No novelty claim."
+  },
+  "metric_variation_source_check": {
+    "audit_date_local": "2026-12-10",
+    "sources": ["Abdolrahimi2015", "CostaHerdeiro2008"],
+    "inspection": "Known exact Kerr metric fixes twist sign; stationary weak-field tidal-tensor formula fixes leading magnetic interpretation. The formal metric correction and its cancellation identities are independently derived here; no matching or novelty claim."
   }
 }

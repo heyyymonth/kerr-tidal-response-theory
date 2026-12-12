@@ -7,6 +7,7 @@ pure-electric source calibration or a computed mixed Love coefficient.
 import argparse
 import hashlib
 import json
+from itertools import product
 from pathlib import Path
 
 import sympy as sp
@@ -43,6 +44,152 @@ def driver(ell):
     u2 = n*(2*psi*g+(-x*sigma+y*delta)/(x+1)**2
             + 2*y*(y*sigma-x*delta)/(x+1)**3) - sp.Rational(ell, 2)*u0
     return [sp.factor(v) for v in (u0, v1, u2)], (psi, a, b)
+
+
+def correction_metric(U, G, Q):
+    """Kerr and octupole metric coefficients, M=1, in (t,x,y,phi) order."""
+    X, Y = x**2-1, 1-y**2
+    f = (x-1)/(x+1)
+    r2 = (x+1)**2
+    K, T = 2*G-U, -r2*U-4*Q
+    metric = [sp.diag(-f, r2/X, r2/Y, r2*Y), sp.zeros(4), sp.zeros(4),
+              sp.diag(-f*U, r2*K/X, r2*K/Y, Y*T)]
+    metric[1][0, 3] = metric[1][3, 0] = 2*Y/(x+1)
+    metric[2][0, 3] = metric[2][3, 0] = (x-1)*Q
+    return metric
+
+
+def ricci_variation(metric):
+    """Direct Ricci coefficients, without substituting the field equations.
+
+    Use square-zero generators for spin, octupole amplitude times spin and
+    optionally the quadrupole amplitude (bits 1, 2, 4). The last two indices
+    are the requested first- and second-spin variations. Products can only
+    use disjoint bit sets. The background at index zero must be diagonal.
+    """
+    size = len(metric)
+    if size not in (4, 8) or not metric[0].is_diagonal():
+        raise ValueError("Expected four or eight coefficients on a diagonal background")
+    inv0 = sp.diag(*(1/metric[0][i, i] for i in range(4)))
+    inverse = [inv0]
+    pairs = [[(p, n ^ p) for p in range(n+1) if (p & n) == p] for n in range(size)]
+    for n in range(1, size):
+        inv = -inv0*sum((metric[p]*inverse[q] for p,q in pairs[n] if p), sp.zeros(4))
+        inverse.append(inv.applyfunc(sp.cancel))
+
+    def deriv(expr, i):
+        return sp.diff(expr, (x,y)[i-1]) if i in (1,2) else sp.S.Zero
+
+    first = {}
+    Gamma = {}
+    for n,i,j,k in product(range(size), range(4), range(4), range(4)):
+        first[n,i,j,k] = (deriv(metric[n][i,k], j)+deriv(metric[n][i,j], k)
+                            -deriv(metric[n][j,k], i))/2
+    for n,i,j,k in product(range(size), range(4), range(4), range(4)):
+        if j <= k:
+            val = sum(inverse[p][i,m]*first[q,m,j,k] for p,q in pairs[n] for m in range(4))
+            Gamma[n,i,j,k] = Gamma[n,i,k,j] = sp.cancel(val)
+    trace = {(n,i): sp.cancel(sum(Gamma[n,k,k,i] for k in range(4)))
+             for n,i in product(range(size), range(4))}
+    result = {}
+    for n,i,j in product((size-2, size-1), range(4), range(4)):
+        if i <= j:
+            diff = sum(deriv(Gamma[n,k,i,j], k) for k in (1,2))-deriv(trace[n,i], j)
+            quad = sum(trace[p,k]*Gamma[q,k,i,j]
+                       -sum(Gamma[p,k,j,l]*Gamma[q,l,i,k] for l in range(4))
+                       for p,q in pairs[n] for k in range(4))
+            result[n-size+3,i,j] = sp.factor(sp.cancel(diff+quad))
+    return result
+
+
+def boundary_choices(check, V3, U3, G, Q, Xi, coupling):
+    """Compare a fixed horizon transition and a separately transported frame."""
+    d, X, Y = x+1, x*x-1, 1-y*y
+    f, t = (x-1)/d, 2*y/d**2
+    c = sp.Symbol("c", real=True)
+    K = 2*G-U3-c
+    T = -d**2*(U3+c)-4*Q
+    numerator = d**4*K-16*(U3+c)-8*d*Q
+    check("Constant completion preserves the real equation",
+          f*D(c*f)+c*f*D(f)-2*B(f, c*f))
+    check("Shifted horizon determinant variation", (K+T/4).subs(x, 1), 36-2*c)
+    check("Fixed Kerr chart radial numerator at horizon", numerator.subs(x, 1), 32*(18-c))
+    check("Shifted radial factorization with adjusted chart",
+          numerator-32*(18-c), (x-1)*(Xi-c*(x+3)*(d*d+4)))
+    check("Fixed Kerr chart pole-normalized completion", (U3+18).subs({x: 1, y: 1}))
+    check("Fixed Kerr chart exterior constant change", 18*coupling, sp.Rational(8, 175))
+
+    # Directly vary Ricci for the added mode, without using Ernst or vacuum
+    # substitutions. The omitted-gamma control must fail at second spin order.
+    ricci = ricci_variation(correction_metric(U3+c, G, Q))
+    for (spin, i, j), residual in ricci.items():
+        check(f"Direct correction Ricci spin{spin} component {i}{j}", residual)
+    defect = ricci_variation(correction_metric(U3+c, 0, Q))[2, 2, 2]
+    check("Direct correction Ricci yy detects missing gamma", defect, -45*x*(5*y*y-1))
+
+    # old_phi = new_phi + Omega*t, with M*Omega/(amplitude*chi) = -1/2.
+    V1, W1 = (x-2)*y, 2*Y/d
+    check("Frame change spin-squared companion from Kerr g_tt", W1, -2*(-sp.Rational(1, 2))*2*Y/d)
+    check("Frame change spin-squared Ernst equation",
+          f*D(W1)+W1*D(f)-2*B(f, W1)+2*B(t, V1))
+    data = {}
+    for ell, n, rotation, j3 in ((2, sp.Rational(1, 3), sp.Rational(4, 3), 0),
+                                 (4, sp.Rational(1, 105), sp.Rational(136, 3675), coupling)):
+        (u, v, w), (psi, A, Bseed) = driver(ell)
+        S, L = A+Bseed, A-Bseed
+        # First-spin metric obtained from the exact seed map, independently
+        # of the twist quadratures. Factor out M*epsilon_ell*chi.
+        cross = sp.factor(n*(X*(S+y*L)+d*Y*S-4*psi*X)/d**2)
+        omega = (cross-2*Y*u/(x-1))/f
+        check(f"Frame ell{ell} seed twist x", sp.diff(omega, x),
+              -Y*(sp.diff(v, y)-2*u*sp.diff(t, y)/f)/f**2)
+        check(f"Frame ell{ell} seed twist y", sp.diff(omega, y),
+              X*(sp.diff(v, x)-2*u*sp.diff(t, x)/f)/f**2)
+        if ell == 4:
+            expected = Y*(5*y*y-1)
+            check("Original metric leading octupole", sp.limit(cross/x**4, x, sp.oo), expected/70)
+            check("Changed metric leading octupole cancels with lower term left",
+                  sp.limit((cross+j3*(x-1)*Q)/x**3, x, sp.oo), -2*expected/105)
+        # Project the variation of M*g_tphi/g_phiphi with weight 3Y/4.
+        # The last term below varies the static metric denominator.
+        weighted = (cross+j3*(x-1)*Q)/d**2+2*Y*u/(f*d**3)
+        dipole = sp.factor(sp.Rational(3, 4)*sp.integrate(sp.cancel(weighted), (y, -1, 1)))
+        check(f"Frame ell{ell} unique zero of constant angular shift",
+              sp.limit(dipole, x, sp.oo), rotation/2)
+        new_v = sp.factor(v+j3*V3+rotation*V1)
+        new_w = sp.factor(w+j3*f*(U3+18)+rotation*W1)
+        vector = sp.factor(sp.Rational(3, 2)*sp.integrate(sp.expand(y*new_v), (y, -1, 1)))
+        check(f"Frame ell{ell} no growing twist dipole", sp.limit(vector/x, x, sp.oo))
+        check(f"Frame ell{ell} spin residue preserved", sp.limit(d**2*vector, x, -1),
+              {2: -sp.Rational(16, 15), 4: -sp.Rational(32, 735)}[ell])
+        g = (-x*d+2*y*y)/d**3
+        check(f"Frame ell{ell} combined spin1 equation",
+              f*D(new_v)+u*D(t)-2*B(f, new_v)-2*B(t, u))
+        check(f"Frame ell{ell} combined spin2 equation",
+              f*D(new_w)+g*D(u)+new_w*D(f)+u*D(g)
+              -2*B(f, new_w)-2*B(g, u)+2*B(t, new_v))
+        data[str(ell)] = {
+            "original_metric_cross": str(cross), "weighted_shift_before_rotation": str(sp.apart(dipole, x)),
+            "frame_coefficient": str(rotation), "octupole_coefficient": str(j3),
+            "twist_dipole_after_rotation": str(sp.apart(vector, x)),
+            "u0": str(u), "v1": str(new_v), "u2": str(new_w),
+            "polynomial_boundary_data": [str(sp.factor(sp.div(*sp.fraction(z), x)[0]))
+                                         for z in (u, new_v, new_w)],
+        }
+    return {
+        "scope": "One restricted linear representative with fixed time transition and transported azimuth",
+        "fixed_time_constant_per_unit_octupole": "18",
+        "fixed_chart_radial_residue_per_unit_octupole": "4*(18-c)",
+        "direct_ricci": {
+            "scope": "Variation of the added octupole with arbitrary real constant c, M=1, exterior",
+            "index_order": ["t", "x", "y", "phi"],
+            "independent_components_per_spin": 10,
+            "spin_orders": [1, 2],
+            "omitted_gamma_spin2_Ryy": str(defect),
+        },
+        "linear_fields": data,
+        "not_established": ["Selection by physical matching", "Mixed boundary data or a mixed response for these fields"],
+    }
 
 
 def run():
@@ -264,12 +411,138 @@ def run():
                             "A new response coefficient or preferred subtraction"],
     }
 
+    # Reconstruct the correction's tensor coefficients, linear in its own
+    # amplitude and through chi**2. M factors are restored in the written note.
+    # The twist sign is fixed against the positive-spin Kerr metric, not chosen
+    # by the desired correction. These quadratures use ds²=-F(dt-omega*dphi)²+...
+    omega_k1 = 2*Y/(x-1)
+    check("Geometry Kerr twist sign x", sp.diff(omega_k1, x), -Y*sp.diff(t, y)/f**2)
+    check("Geometry Kerr twist sign y", sp.diff(omega_k1, y), X*sp.diff(t, x)/f**2)
+    Q3 = -sp.Rational(15, 8)*(x+1)**2*(3*x-1)*Y*(5*y*y-1)
+    omega3 = (x+1)*Q3
+    check("Geometry corrected twist quadrature x", sp.diff(omega3, x), -Y*sp.diff(V3, y)/f**2)
+    check("Geometry corrected twist quadrature y", sp.diff(omega3, y), X*sp.diff(V3, x)/f**2)
+
+    # Independent linearization of the Weyl gamma quadratures. At this order
+    # the squared twist gradient contributes the cross term between t and V3.
+    fx = sp.diff(f, x)
+    aa = 2*fx*sp.diff(W3, x)+2*sp.diff(t, x)*sp.diff(V3, x)-2*W3*fx**2/f
+    bb = 2*sp.diff(t, y)*sp.diff(V3, y)
+    cc = fx*sp.diff(W3, y)+sp.diff(t, x)*sp.diff(V3, y)+sp.diff(V3, x)*sp.diff(t, y)
+    gamma_x = Y*(x*X*aa-x*Y*bb-2*y*X*cc)/(4*f**2*(x*x-y*y))
+    gamma_y = X*(y*X*aa-y*Y*bb+2*x*Y*cc)/(4*f**2*(x*x-y*y))
+    G3 = sp.Rational(45, 2)*x*(1-y**4)
+    check("Geometry gamma quadrature x", sp.diff(G3, x), gamma_x)
+    check("Geometry gamma quadrature y", sp.diff(G3, y), gamma_y)
+    for pole in (-1, 1):
+        check(f"Geometry gamma axis {pole}", G3.subs(y, pole))
+
+    K3 = sp.factor(2*G3-U3)
+    T3 = sp.factor(-(x+1)**2*U3-4*Q3)
+    cross = (x-1)*Q3
+    check("Geometry stationary cross component", cross, f*omega3)
+    check("Geometry azimuthal reconstruction", Y*T3,
+          -X*Y*W3/f**2-2*f*omega_k1*omega3)
+    check("Geometry stationary determinant variation",
+          -W3*(x+1)**2*Y-f*Y*T3-2*f*omega_k1*cross)
+    check("Geometry horizon generator orthogonality", cross.subs(x, 1))
+    check("Geometry horizon generator null variation", (-W3-cross/2).subs(x, 1))
+    check("Geometry horizon area determinant variation",
+          (K3+T3/4).subs(x, 1), 36)
+    check("Geometry axis elementary flatness factor",
+          T3-(x+1)**2*K3,
+          sp.Rational(15, 2)*(x+1)**2*Y*(9*x*y*y-9*x-5*y*y+1))
+
+    # The old Kerr ingoing chart has a residue. Its amplitude-dependent
+    # correction b=b_K+72*M*epsilon*chi² is fixed by the horizon area identity.
+    old_xx = (x+1)**2*K3/X-(16*W3+8*cross)/X**2
+    check("Geometry unchanged Kerr chart pole residue",
+          sp.limit((x-1)*old_xx, x, 1), 72)
+    Xi3 = 3*((10*x**4-30*x**3-190*x*x-330*x+60)*y**4
+             +(-15*x**4+15*x**3+165*x*x+285*x+30)*y*y
+             +15*x**4+61*x**3+115*x*x+151*x+170)
+    check("Geometry radial numerator factorization",
+          (x+1)**4*K3-16*U3-8*(x+1)*Q3-576, (x-1)*Xi3)
+    ingoing_xx = Xi3/(x+1)**3
+    check("Geometry adjusted ingoing radial component", ingoing_xx,
+          old_xx-576/((x-1)*(x+1)**3))
+    ingoing_vx = (4*U3+72)/(x+1)**2+Q3/(x+1)
+    check("Geometry adjusted ingoing time cross component", ingoing_vx,
+          (4*W3+cross)/X+72/(x+1)**2)
+    ingoing_phix = -4*Q3/(x+1)
+    check("Geometry ingoing azimuthal cross component", ingoing_phix, -4*cross/X)
+    check("Geometry normalized horizon area-scale variation", coefficient*18, sp.Rational(8, 175))
+    check("Geometry normalized penetration-coefficient variation", coefficient*72, sp.Rational(32, 175))
+
+    # Highest-growing magnetic curvature in the declared stationary frame.
+    # Cartesian lengths are measured in M; multiply potential and curvature by
+    # amplitude*chi and amplitude*chi/M² respectively when restoring units.
+    cx, cy, cz = sp.symbols("Xc Yc Zc", real=True)
+    cart = (cx, cy, cz)
+    H3 = cz**3-sp.Rational(3, 2)*cz*(cx*cx+cy*cy)
+    avec = -sp.Rational(45, 8)*(4*cz*cz-cx*cx-cy*cy)*sp.Matrix([-cy, cx, 0])
+    # Contract the Cartesian one-form with d/dphi and compare its homogeneous
+    # radial coefficient with the independently reconstructed g_tphi.
+    cart_phi = sp.expand(-cy*avec[0]+cx*avec[1])
+    cylindrical_phi = sp.factor(cart_phi.subs(cy, 0).subs(cx**2, x*x*Y).subs(cz, x*y))
+    check("Geometry leading Cartesian metric correspondence", cylindrical_phi,
+          x**4*sp.Poly(sp.expand(cross), x).coeff_monomial(x**4))
+    curl = sp.Matrix([sp.diff(avec[2], cy)-sp.diff(avec[1], cz),
+                      sp.diff(avec[0], cz)-sp.diff(avec[2], cx),
+                      sp.diff(avec[1], cx)-sp.diff(avec[0], cy)])
+    for j, coord in enumerate(cart):
+        check(f"Geometry leading twist curl component {j}", curl[j], -15*sp.diff(H3, coord))
+    magnetic = -curl.jacobian(cart)/2
+    expected_magnetic = sp.Rational(45, 2)*sp.Matrix([[-cz, 0, -cx], [0, -cz, -cy], [-cx, -cy, 2*cz]])
+    for i in range(3):
+        for j in range(i, 3):
+            check(f"Geometry leading magnetic component {i}{j}", magnetic[i, j], expected_magnetic[i, j])
+    # These properties follow as polynomials, not by numerical point samples.
+    check("Geometry leading magnetic trace", sp.trace(magnetic))
+    for i in range(3):
+        check(f"Geometry leading magnetic divergence {i}",
+              sum(sp.diff(magnetic[i, j], cart[j]) for j in range(3)))
+    check("Geometry normalized magnetic ZZ", coefficient*magnetic[2, 2], sp.Rational(4, 35)*cz)
+    rotating_twist = (x-2)*y
+    rotating_omega = -(x+1)**3*Y/(2*(x-1))
+    check("Geometry rotating-frame twist quadrature x", sp.diff(rotating_omega, x),
+          -Y*sp.diff(rotating_twist, y)/f**2)
+    check("Geometry rotating-frame twist quadrature y", sp.diff(rotating_omega, y),
+          X*sp.diff(rotating_twist, x)/f**2)
+    check("Geometry dipole is rigid coordinate rotation", f*rotating_omega, -(x+1)**2*Y/2)
+
+    geometry_audit = {
+        "evidence_level": "Formal amplitude-linear metric reconstruction through spin squared; exact algebra and written local extension argument",
+        "polynomials": {"angularFactor": str(Y), "completionU": str(sp.expand(U3)),
+                        "gammaVariation": str(G3), "meridionalK": str(K3), "crossQ": str(Q3),
+                        "azimuthalT": str(T3), "radialNumeratorXi": str(Xi3)},
+        "omega_spin1_over_M": str(omega3),
+        "metric_coefficients": {"tt_spin2": str(-W3), "tphi_spin1_over_M": str(cross),
+                                "phiphi_spin2_over_M2": str(Y*T3),
+                                "xx_spin2_over_M2": str((x+1)**2*K3/X),
+                                "yy_spin2_over_M2": str((x+1)**2*K3/Y)},
+        "ingoing_coefficients": {"vx_spin2_over_M": str(sp.factor(ingoing_vx)),
+                                 "phix_spin1_over_M2": str(sp.factor(ingoing_phix)),
+                                 "xx_spin2_over_M2": str(ingoing_xx)},
+        "horizon": {"relative_area_scale_spin2": "18", "penetration_shift_spin2_over_M": "72",
+                    "normalized_relative_area_scale_spin2": "8/175", "normalized_penetration_shift_spin2_over_M": "32/175"},
+        "leading_magnetic": {"dimensionless_cartesian_H3": str(H3),
+                             "g0i_over_amplitude_chi": [str(v) for v in avec],
+                             "tensor_in_units_amplitude_chi_over_M2": [[str(v) for v in row] for row in magnetic.tolist()],
+                             "normalized_ZZ_in_units_epsilon4_chi_over_M2": str(coefficient*magnetic[2, 2])},
+        "not_established": ["Convergent finite-amplitude or all-spin metric family", "Full pure-electric physical source calibration",
+                            "A mixed solution for the changed source", "A new response coefficient or preferred subtraction"],
+    }
+
+    choices = boundary_choices(check, V3, U3, G3, Q3, Xi3, coefficient)
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
         "evidence_level": "Exact linear Ernst recursion and metric regularity identities for a prescribed family; conditional finite-mode uniqueness",
         "solutions": solutions,
         "boundary_data_audit": boundary_audit,
+        "metric_variation_audit": geometry_audit,
+        "boundary_choices": choices,
         "not_established": ["Pure-electric physical tidal calibration", "Unrestricted global uniqueness or convergent spin series",
                             "Mixed driven solution or independent response coefficient", "Novelty of this reconstruction"],
     }

@@ -51,6 +51,37 @@ scientific records were unchanged. The updated script hash and reproduction
 receipt bind the extended calculation. No new mixed solution or physical
 response is claimed.
 
+On 10 December 2026, the linear script gained 40 metric-reconstruction and
+leading-curvature checks. All previous 110 checks and mathematical outputs were
+preserved, and the five other scientific records were unchanged. The new
+`metric_variation_audit` establishes formal horizon/axis admissibility through
+spin squared with an adjusted horizon chart, and a leading magnetic curvature
+datum in the fixed frame. Nine new written Lean theorems verify the key
+polynomial cancellations; seven definitions are linked to the symbolic record
+by transcription checks. The tensor extension and physical interpretation
+remain written arguments, not Lean theorems. No corrected mixed solution or
+response value was added.
+
+On 12 December 2026, 45 further checks compared the constant family, its
+direct Ricci variation and the weighted frame convention. The 20 direct
+Ricci components are included in those 45. Unlike the earlier local frame
+test, this variation uses the metric coefficients without imposing the
+vacuum equations. Three more Lean theorems cover the fixed time transition.
+The original linear record's `boundary_data_audit` describes the earlier
+potential-only scope. For subsequent metric and frame results see
+`metric_variation_audit` and `boundary_choices` in the same record.
+
+The same update extends the mixed and radial scripts with a polynomial
+solution for these alternative data, the frame transport and two extraction
+rules. The [mixed note](docs/changed-drivers.md) gives the derivation. The
+46 added mixed checks include 20 direct Ricci coefficients for the unit
+correction before rotation. The 62 additional radial checks include the
+unit projection, frame terms, total and continuous rotation polynomials.
+The preceding 36 mixed and 45 radial checks and all earlier mathematical
+outputs are retained. The zero-source guard in the polynomial inverse was
+also checked against zero and resonant inputs. The updated record hash
+includes this guard. The baseline, curvature and basis records are unchanged.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -58,13 +89,13 @@ response is claimed.
 | [Baseline](verification/verify_baseline.py) | [baseline.json](results/baseline.json) | 32 Ernst, Legendre, variation and angular checks. |
 | [Horizon curvature](verification/verify_mixed_horizon.py) | [mixed-horizon.json](results/mixed-horizon.json) | 18 curvature checks and 16 Ricci components after imposing local vacuum relations. |
 | [Response basis](verification/verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
-| [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 110 checks: the original 82 plus 28 boundary-variation and mixed-source checks. |
-| [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 36 map, forced-equation, angular, boundary and regularity-identity checks. |
-| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 45 radial, primitive, horizon, Frobenius and subtraction checks. |
+| [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 195 checks including 82 original, 28 boundary/source, 40 metric/curvature and 45 fixed-chart, Ricci and frame checks. |
+| [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 82 checks of original and changed fields, equations, metric, frame products and boundary data. |
+| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 107 radial, primitive, horizon, Frobenius, frame and subtraction checks. |
 
-The total of 290 includes different kinds of evidence: exact differential
-identities, controls, bookkeeping identities and consistency checks. It is not
-290 independent proofs. [Verification coverage](docs/verification.md) explains
+The 483 checks include exact differential identities, controls, bookkeeping
+identities and consistency checks. Counting them does not count independent
+proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
 
 Mathematical outputs in the records are preserved unless a scientific correction
@@ -99,8 +130,8 @@ The [Lean project](formal/README.md) has a separate pinned toolchain and depende
 manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
-check compares the five explicit formal rational functions with the reproduced
-radial record. CI does not
+check compares eight radial functions, two frame polynomials and seven metric polynomials with the
+reproduced records. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.
 
