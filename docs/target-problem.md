@@ -21,7 +21,11 @@ flowchart TD
     F["Established: raw zeros depend on frame"]
     G["Proved: common transport preserves the radial difference"]
     H["Proved: one scalar survives static and rotation tests on five sources"]
-    N["Open: justify a normalization sensitive to the corrected spin source"]
+    I["Proved: analytic radial continuations still allow every real value"]
+    J["Conditional zero: the first variations of two flux residues cancel"]
+    K["Computed: an angular prescription with polynomial axis data gives zero"]
+    L["Proved in finite modes: polynomial traces exclude decaying differences"]
+    N["Open: constrain the applied reference trace independently"]
     T["Audit the existing fields against the target data; correct if needed"]
     R["Prove a response theorem under the declared assumptions"]
     M["Identify external amplitudes and match to the original response"]
@@ -37,7 +41,11 @@ flowchart TD
     F --> G
     G --> H
     B --> H
-    H --> N
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> N
     D --> T
     T --> R
     N --> R
@@ -183,12 +191,28 @@ After static calibration and transport, linear rules still differ by one
 scalar on the corrected spin source. The two pole prescriptions give zero
 and −64/539. The reduction from the metric is a separate symbolic calculation.
 
-**Next test.** A proposed extra condition must distinguish these two rules
-without using the value extracted from the regular solution. On the stated
-span a calibration source with a nonzero degree-five coefficient in its
-polynomial quotient would suffice, provided its reference value is fixed
-independently. More static or rotation tests cannot select the value.
-Changing the drivers or admitting more sources requires a new classification.
+The [analyticity test](analyticity.md) gives a conditional result for this
+last scalar. Requiring a finite horizon remainder of the reference is
+equivalent to requiring zero. Analytic continuation of the radial separation
+constant allows every value if the source path is free. For the Laurent
+prescription the answer depends on just two local residues of the deformed
+source. Their derivatives must sum to zero for vanishing. Within the explicit
+transported family, the positive-endpoint derivative always vanishes. The
+negative endpoint is outside the physical exterior.
+
+The [angular prescription](analyticity.md#5-an-angular-prescription-that-passes-both-tests)
+retains an axis term when the separation constant moves. Both residues
+vanish for all five full sources when the auxiliary axis data are
+polynomial. The [trace theorem](analyticity.md#6-which-polynomial-traces-come-from-full-solutions)
+determines their odd part from the source. Polynomiality of a full
+reference trace would already exclude every decaying homogeneous difference.
+
+**Next test.** Determine which logarithmic terms in the reference trace
+are allowed by an independent specification of the applied exterior
+data. In the finite angular class only the quadrupolar part of the
+logarithmic coefficient affects this comparison. An
+independent reference datum on any source with nonzero degree-five
+polynomial coefficient remains another way to fix the scalar on this span.
 The original conjecture also requires the external electric and mixed data,
 observer, mass and spin labels to be calibrated.
 
@@ -205,6 +229,8 @@ an independently constructed reference can supply additional structure.
 |---|---|
 | Reduced reference classification | Explicit source space, derivative assumptions, global constancy, all allowed shifts and calibrated freedom; see the prescription theorem. |
 | Comparison under rigid rotations | [Proved for shared lower fields](reference-transport.md). The remaining normalization needs an independently justified condition. |
+| Analytic radial reference | [Conditional theorem](analyticity.md). Analyticity alone allows arbitrary values. The residue test computes the result for an independently specified path in the stated class. |
+| Angular prescription and trace | The polynomial trace rule gives zero. The source fixes the odd polynomial. Whether the applied reference must exclude the quadrupolar logarithm is open. |
 | Target boundary-value problem | A complete $d_{\rm target}$, parameter conventions and admissible transformations that can be checked without knowing the response. |
 | Target solution | Agreement with $d_{\rm seed}$ or a corrected construction, with equation and metric-regularity evidence. |
 | Mathematical response theorem | An independently specified prescription and a proof of its value or remaining ambiguity. |

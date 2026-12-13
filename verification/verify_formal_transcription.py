@@ -105,6 +105,51 @@ def check_source_signature(lean_text, transport):
             raise ValueError(f"Lean source signature row {row} differs from the radial record")
 
 
+def check_analytic_transcription(lean_text, formulas):
+    """Compare the explicit exterior functions and separation-parameter data."""
+    signatures = {
+        "legendreQ": "x", "legendreQ₁": "x", "spectralTail": "f₁ H₁ H₃ d",
+        "spectralResponse": "h a b H₁ H₃", "spectralPoleResponse": "h a b θ",
+        "positiveDefect": "h A₁ A₂", "negativeDefect": "a b B₁ B₂ B₃",
+        "positivePeriod": "h A₁ A₂ d", "negativePeriod": "a b B₁ B₂ B₃ d",
+    }
+    if set(formulas) != set(signatures):
+        raise ValueError("Missing or unexpected analytic formulas")
+    translate = str.maketrans({"₁": "1", "₂": "2", "₃": "3", "θ": "theta"})
+    parsed = {}
+    for name, arguments in signatures.items():
+        pattern = rf"^def {name} \({arguments} : ℝ\) : ℝ :=\s*(.*?)(?=\n\n)"
+        matches = re.findall(pattern, lean_text, flags=re.MULTILINE | re.DOTALL)
+        if len(matches) != 1:
+            raise ValueError(f"Expected one explicit definition of {name}")
+        body = " ".join(matches[0].translate(translate).split())
+        symbols = {v: sp.Symbol(v) for v in arguments.translate(translate).split()}
+        # Expand only these exact calls. An unknown call or symbol fails below.
+        if name.startswith("legendreQ"):
+            x = symbols["x"]
+            body = body.replace("legendreP x", "P").replace("p x", "X")
+            body = body.replace("Real.log (x + 1)", "Lp").replace("Real.log (x - 1)", "Lm")
+            symbols.update(P=sp.legendre(2, x), X=x*x-1, Lp=sp.log(x+1), Lm=sp.log(x-1))
+        elif name == "spectralResponse":
+            body = body.replace("spectralTail (-6 * (h+a)) H1 H3 0", "tail")
+            symbols["tail"] = parsed["spectralTail"].subs(
+                {"f1": -6*(symbols["h"]+symbols["a"]), "d": 0})
+        elif name == "spectralPoleResponse":
+            body = body.replace("spectralResponse h a b (-h - theta*a) (-h - theta*(a-2*b))",
+                                "response")
+            h, a, b, theta = (symbols[v] for v in ("h", "a", "b", "theta"))
+            symbols["response"] = parsed["spectralResponse"].subs(
+                {"H1": -h-theta*a, "H3": -h-theta*(a-2*b)})
+        if (not re.fullmatch(r"[a-zA-Z0-9+*/^() -]+", body) or
+                set(re.findall(r"[a-zA-Z][a-zA-Z0-9]*", body)) - symbols.keys()):
+            raise ValueError(f"Unsupported analytic syntax in {name}")
+        actual = sp.sympify(body.replace("^", "**"), locals=symbols)
+        if sp.cancel(actual-sp.sympify(formulas[name], locals=symbols)) != 0:
+            raise ValueError(f"Lean {name} differs from the radial record")
+        parsed[name] = actual
+    return len(parsed)
+
+
 if __name__ == "__main__":
     source = (ROOT / "formal/KerrRadial/Rational.lean").read_text()
     source += "\n" + (ROOT / "formal/KerrRadial/Octupole.lean").read_text()
@@ -115,9 +160,13 @@ if __name__ == "__main__":
     check_frame_transcription((ROOT / "formal/KerrRadial/FramePair.lean").read_text(),
                               transport["raw_polynomials"], "u v")
     check_source_signature((ROOT / "formal/KerrRadial/FrameFreedom.lean").read_text(), transport)
+    analytic_source = "\n".join((ROOT / f"formal/KerrRadial/{module}.lean").read_text()
+                               for module in ("LogBranch", "Spectral"))
+    analytic_count = check_analytic_transcription(
+        analytic_source, record["analyticity"]["coefficient_formulas"])
     geometry_source = (ROOT / "formal/KerrRadial/BoundaryGeometry.lean").read_text()
     geometry_record = json.loads((ROOT / "results/linear-drivers.json").read_text())
     geometry_count = check_geometry_transcription(
         geometry_source, geometry_record["metric_variation_audit"]["polynomials"])
-    print(f"Verified {count} radial definitions, 4 frame polynomials, 5 source rows "
-          f"and {geometry_count} metric polynomials against Lean.")
+    print(f"Verified {count} radial definitions, 4 frame polynomials, 5 source rows, "
+          f"{analytic_count} analytic formulas and {geometry_count} metric polynomials against Lean.")

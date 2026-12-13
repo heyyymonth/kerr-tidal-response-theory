@@ -6,3 +6,8 @@ import KerrRadial.Octupole
 import KerrRadial.Transport
 import KerrRadial.FrameFreedom
 import KerrRadial.FramePair
+import KerrRadial.LogBranch
+import KerrRadial.Endpoint
+import KerrRadial.Selection
+import KerrRadial.Spectral
+import KerrRadial.Angular

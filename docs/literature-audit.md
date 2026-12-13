@@ -151,3 +151,15 @@ The source fixes a convention and its stationary/rest-observer scope. Our
 polynomial curvature calculation is separate and does not perform full
 physical tidal matching. The exact Kerr metric signs were also rechecked in
 [Abdolrahimi et al., section 2](https://arxiv.org/html/1509.01665v2#S2).
+
+## 13 December 2026 · Legendre and logarithm conventions
+
+The [analyticity calculation](analyticity.md) uses the NIST Digital Library
+of Mathematical Functions for the [Legendre differential equation](https://dlmf.nist.gov/14.2.E1),
+[exterior second-kind solution](https://dlmf.nist.gov/14.7.E7) and
+[its polynomial term](https://dlmf.nist.gov/14.7.E4). The logarithm uses
+the [principal argument](https://dlmf.nist.gov/4.2.E3) and the
+[Taylor series near one](https://dlmf.nist.gov/4.6.E1).
+These sources fix the branch conventions. The source deformation,
+rotation test and local residue classification are derived in the note.
+This check does not assess priority for those arguments.

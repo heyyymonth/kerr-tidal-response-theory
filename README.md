@@ -22,6 +22,22 @@ subtraction. An independently matched physical Love coefficient remains open.
 
 ## Results
 
+**A conditional zero.** The [angular calculation](docs/analyticity.md#5-an-angular-prescription-that-passes-both-tests)
+predicts the corrected field's inverse-cubic coefficient **−2368/218295**
+from the source. The actual field has that same nonzero coefficient.
+Their difference gives **zero** under this prescription in every tested
+frame. The prescription restricts the applied reference's value on the
+symmetry axis to a polynomial. The [axis trace theorem](docs/analyticity.md#6-which-polynomial-traces-come-from-full-solutions)
+shows that this restriction already excludes every decaying homogeneous
+difference in the finite angular class. Smoothness on the exterior axis
+alone does not require it.
+
+**Does analyticity suffice?** Even with a convergent Laurent expansion
+and a common rotation law, [analytic variations of the source](docs/analyticity.md)
+can give **every real comparison** on the same regular field. Two local
+flux residues explain the freedom. The comparison vanishes exactly when
+their first variations cancel.
+
 **Transporting the reference.** For the corrected mixed field, the difference
 between a solution and a reference with the same source is invariant when
 both undergo the same rigid rotation. Even then, two rules constructed from
@@ -90,6 +106,7 @@ and prescribed frames. Even agreement on a raw zero can depend on the frame.
 | [Radial response](docs/radial-response.md) | Source subtraction, connection coefficient and its ambiguity. |
 | [Prescription freedom](docs/prescription-freedom.md) | Classification of linear references and the remaining calibrated scalar. |
 | [Reference transport](docs/reference-transport.md) | Rotation of a solution and reference together, two invariant rules and the remaining freedom. |
+| [Analyticity and response](docs/analyticity.md) | Horizon test, radial continuation, angular projection and the axis trace theorem. |
 | [Response definition](docs/response-definition.md) | Tensor structures and the combination accessible in alignment. |
 | [Regularity and matching](docs/regularity-and-matching.md) | Physical interpretation and remaining matching obligations. |
 | [Claims and evidence](CLAIMS.md) | Results, assumptions and limits. |

@@ -1,7 +1,7 @@
 {
-  "script_sha256": "171315259612b0dccbadb8dea7ab300de139d6bf23718e38cb4cf9135e0faa4c",
+  "script_sha256": "1b5743c44db249ba048c304f50d0184c301b27ef24084a77c06e1ffc57295a00",
   "sympy_version": "1.11.1",
-  "checks_passed": 162,
+  "checks_passed": 267,
   "checks": [
     {
       "name": "Growing Legendre branch equation",
@@ -812,6 +812,531 @@
       "name": "Omitting the product term from the reference changes the comparison at x=2",
       "expected": "162",
       "status": "verified"
+    },
+    {
+      "name": "Positive source defect from residue",
+      "expected": "A1 + 3*A2 + h",
+      "status": "verified"
+    },
+    {
+      "name": "Negative source defect from residue",
+      "expected": "B1 - 3*B2 + 3*B3/2 + a - 3*b",
+      "status": "verified"
+    },
+    {
+      "name": "Defects sum to inverse-linear coefficient",
+      "expected": "A1 + 3*A2 + B1 - 3*B2 + 3*B3/2 + a - 3*b + h",
+      "status": "verified"
+    },
+    {
+      "name": "All polar terms left after varying the operator",
+      "expected": "(B1*d - 6*a + (d + 4)*(d + 6)*(B3*d - 8*b)/16 - (d + 6)*(B2*d - 2*a - 4*b)/2)/(x + 1) + (A1*d - 6*h + (d + 6)*(A2*d + 2*h)/2)/(x - 1)",
+      "status": "verified"
+    },
+    {
+      "name": "Positive compatibility derivative",
+      "expected": "A1 + 3*A2 + h",
+      "status": "verified"
+    },
+    {
+      "name": "Negative compatibility derivative",
+      "expected": "B1 - 3*B2 + 3*B3/2 + a - 3*b",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized homogeneous test at 1 through linear order",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Local flux residue at 1",
+      "expected": "A1*d - 6*h + (d + 6)*(A2*d + 2*h)/2",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized homogeneous test at -1 through linear order",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Local flux residue at -1",
+      "expected": "B1*d - 6*a + (d + 4)*(d + 6)*(B3*d - 8*b)/16 - (d + 6)*(B2*d - 2*a - 4*b)/2",
+      "status": "verified"
+    },
+    {
+      "name": "Compatible first variation has an exact quadratic completion",
+      "expected": "-6*a/(x + 1) - 6*b/(x + 1)**2 - 6*d*(v/(x - 1) + w/(x + 1) + z/(x + 1)**2) - d*(a/(x + 1) + b/(x + 1)**2 + d*(v/(x - 1) + w/(x + 1) + z/(x + 1)**2) + h/(x - 1)) - 6*h/(x - 1) + 2*x*(-a/(x + 1)**2 - 2*b/(x + 1)**3 + d*(-v/(x - 1)**2 - w/(x + 1)**2 - 2*z/(x + 1)**3) - h/(x - 1)**2) + (x**2 - 1)*(2*a/(x + 1)**3 + 6*b/(x + 1)**4 + d*(2*v/(x - 1)**3 + 2*w/(x + 1)**3 + 6*z/(x + 1)**4) + 2*h/(x - 1)**3)",
+      "status": "verified"
+    },
+    {
+      "name": "Inverse-cubic removable resonance",
+      "expected": "H1/3 - H3 - f1/18",
+      "status": "verified"
+    },
+    {
+      "name": "Spectral response as a sum of source defects",
+      "expected": "5*A1 + 15*A2 + 5*B1 - 15*B2 + 15*B3/2 + 5*a - 15*b + 5*h",
+      "status": "verified"
+    },
+    {
+      "name": "Cancellation without local compatibility",
+      "expected": "2",
+      "status": "verified"
+    },
+    {
+      "name": "Opposite defects yield zero",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior split-log derivative",
+      "expected": "-2/(x**2 - 1)",
+      "status": "verified"
+    },
+    {
+      "name": "Split-log decaying solution equation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Split-log flux",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Q Laurent series through inverse seventh order",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static spectral compatibility at n=-3",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static spectral equation at n=2",
+      "expected": "32/2205",
+      "status": "verified"
+    },
+    {
+      "name": "static limiting reference equation",
+      "expected": "32*x**2*(27*x**4 - 26*x**2 + 3)/6615",
+      "status": "verified"
+    },
+    {
+      "name": "static limiting inverse matches series through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static fixed source continuation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected spectral compatibility at n=-3",
+      "expected": "-128*theta/14553 - 64/31185",
+      "status": "verified"
+    },
+    {
+      "name": "corrected spectral equation at n=2",
+      "expected": "32/735",
+      "status": "verified"
+    },
+    {
+      "name": "corrected limiting reference equation",
+      "expected": "(-85536*x**11 - 104544*x**10 + 212256*x**9 + 326592*x**8 - 101088*x**7 - 520736*x**6 - 166176*x**5 + 617952*x**4 + 214912*x**3 - 470784*x**2 - 74880*x + 169440)/(218295*x**5 + 218295*x**4 - 436590*x**3 - 436590*x**2 + 218295*x + 218295)",
+      "status": "verified"
+    },
+    {
+      "name": "corrected limiting inverse matches series through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected fixed source continuation",
+      "expected": "-256/6237",
+      "status": "verified"
+    },
+    {
+      "name": "Corrected fixed source value",
+      "expected": "-256/6237",
+      "status": "verified"
+    },
+    {
+      "name": "Corrected spectral comparison with actual field",
+      "expected": "320*theta/4851 - 320/4851",
+      "status": "verified"
+    },
+    {
+      "name": "Recover the earlier horizon-only coefficient",
+      "expected": "-64/539",
+      "status": "verified"
+    },
+    {
+      "name": "p spectral compatibility at n=-3",
+      "expected": "-64/2205",
+      "status": "verified"
+    },
+    {
+      "name": "p spectral equation at n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p limiting reference equation",
+      "expected": "(-288*x**5 + 576*x**4 + 256*x**3 - 384*x**2 - 480*x + 192)/(2205*x**2 - 4410*x + 2205)",
+      "status": "verified"
+    },
+    {
+      "name": "p limiting inverse matches series through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p fixed source continuation",
+      "expected": "-64/441",
+      "status": "verified"
+    },
+    {
+      "name": "p transported source for nonzero separation shift",
+      "expected": "-d*(-48*x**4 - 40*x**3 + 24*x**2 - 24*x + 24)/(2205*x - 2205) + (-288*x**5 + 576*x**4 + 256*x**3 - 384*x**2 - 480*x + 192)/(2205*x**2 - 4410*x + 2205)",
+      "status": "verified"
+    },
+    {
+      "name": "p transported inverse for nonzero separation shift",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q spectral compatibility at n=-3",
+      "expected": "-64/63",
+      "status": "verified"
+    },
+    {
+      "name": "q spectral equation at n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q limiting reference equation",
+      "expected": "(224*x**3 + 160*x**2 - 608*x + 96)/(63*x**2 - 126*x + 63)",
+      "status": "verified"
+    },
+    {
+      "name": "q limiting inverse matches series through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q fixed source continuation",
+      "expected": "-320/63",
+      "status": "verified"
+    },
+    {
+      "name": "q transported source for nonzero separation shift",
+      "expected": "-d*(-28*x**3 - 28*x**2 - 36*x + 28)/(63*x - 63) + (224*x**3 + 160*x**2 - 608*x + 96)/(63*x**2 - 126*x + 63)",
+      "status": "verified"
+    },
+    {
+      "name": "q transported inverse for nonzero separation shift",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq spectral compatibility at n=-3",
+      "expected": "8/3",
+      "status": "verified"
+    },
+    {
+      "name": "pq spectral equation at n=2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq limiting reference equation",
+      "expected": "(-16*x**3 - 12*x**2 + 24*x + 20)/(3*x**2 - 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "pq limiting inverse matches series through x^-7",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq fixed source continuation",
+      "expected": "40/3",
+      "status": "verified"
+    },
+    {
+      "name": "pq transported source for nonzero separation shift",
+      "expected": "-d*(x**3 + 3*x**2 + 3*x + 1)/(3*x - 3) + (-16*x**3 - 12*x**2 + 24*x + 20)/(3*x**2 - 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "pq transported inverse for nonzero separation shift",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Endpoint moment for angular degree 0",
+      "expected": "d",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior second-kind mode 0",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior Wronskian for mode 0",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Endpoint moment for angular degree 2",
+      "expected": "d",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior second-kind mode 2",
+      "expected": "-9*x + 3*(3*x**2/2 - 1/2)*log((x + 1)/(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior Wronskian for mode 2",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Endpoint moment for angular degree 4",
+      "expected": "d",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior second-kind mode 4",
+      "expected": "-125*x**3/2 - 50*x*(3*x**2/2 - 1/2)/3 + 75*x/2 + 10*(35*x**4/8 - 15*x**2/4 + 3/8)*log((x + 1)/(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior Wronskian for mode 4",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Endpoint moment for angular degree 6",
+      "expected": "d",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior second-kind mode 6",
+      "expected": "-3087*x**5/8 + 1715*x**3/4 - 147*x*(35*x**4/8 - 15*x**2/4 + 3/8)/5 - 735*x/8 - 49*(3*x**2/2 - 1/2)*(5*x**3/2 - 3*x/2)/2 + 21*(231*x**6/16 - 315*x**4/16 + 105*x**2/16 - 5/16)*log((x + 1)/(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior Wronskian for mode 6",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Endpoint moment for angular degree 8",
+      "expected": "d",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior second-kind mode 8",
+      "expected": "-34749*x**7/16 + 56133*x**5/16 - 25515*x**3/16 - 324*x*(231*x**6/16 - 315*x**4/16 + 105*x**2/16 - 5/16)/7 + 2835*x/16 - 36*(3*x**2/2 - 1/2)*(63*x**5/8 - 35*x**3/4 + 15*x/8) - 162*(5*x**3/2 - 3*x/2)*(35*x**4/8 - 15*x**2/4 + 3/8)/5 + 36*(6435*x**8/128 - 3003*x**6/32 + 3465*x**4/64 - 315*x**2/32 + 35/128)*log((x + 1)/(x - 1))",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior Wronskian for mode 8",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Unprojected real field operator after division by f",
+      "expected": "(x - 1)**2*(2*x*Derivative(W(x, y), x) - 2*y*Derivative(W(x, y), y) + (1 - y**2)*Derivative(W(x, y), (y, 2)) + (x**2 - 1)*Derivative(W(x, y), (x, 2)))/(x + 1)**2",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior logarithmic quadrupole leaves the full forcing unchanged",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static angular continuation at zero",
+      "expected": "32*x**2*(27*x**4 - 26*x**2 + 3)/6615",
+      "status": "verified"
+    },
+    {
+      "name": "static positive angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static negative angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static angular response by direct resonance cancellation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected angular continuation at zero",
+      "expected": "(-85536*x**11 - 104544*x**10 + 212256*x**9 + 326592*x**8 - 101088*x**7 - 520736*x**6 - 166176*x**5 + 617952*x**4 + 214912*x**3 - 470784*x**2 - 74880*x + 169440)/(218295*x**5 + 218295*x**4 - 436590*x**3 - 436590*x**2 + 218295*x + 218295)",
+      "status": "verified"
+    },
+    {
+      "name": "corrected positive angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected negative angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected angular response by direct resonance cancellation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p angular continuation at zero",
+      "expected": "(-288*x**5 + 576*x**4 + 256*x**3 - 384*x**2 - 480*x + 192)/(2205*x**2 - 4410*x + 2205)",
+      "status": "verified"
+    },
+    {
+      "name": "p positive angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p negative angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p angular response by direct resonance cancellation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q angular continuation at zero",
+      "expected": "(224*x**3 + 160*x**2 - 608*x + 96)/(63*x**2 - 126*x + 63)",
+      "status": "verified"
+    },
+    {
+      "name": "q positive angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q negative angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q angular response by direct resonance cancellation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq angular continuation at zero",
+      "expected": "(-16*x**3 - 12*x**2 + 24*x + 20)/(3*x**2 - 6*x + 3)",
+      "status": "verified"
+    },
+    {
+      "name": "pq positive angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq negative angular source period",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq angular response by direct resonance cancellation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static odd axis polynomial from the source",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static full equation for trace audit",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "static endpoint contribution to displaced projection",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected odd axis polynomial from the source",
+      "expected": "-4*x**5/315 + 200*x**3/1323 + 5972*x/19845",
+      "status": "verified"
+    },
+    {
+      "name": "corrected full equation for trace audit",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "corrected endpoint contribution to displaced projection",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p odd axis polynomial from the source",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p full equation for trace audit",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "p endpoint contribution to displaced projection",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q odd axis polynomial from the source",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q full equation for trace audit",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "q endpoint contribution to displaced projection",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq odd axis polynomial from the source",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq full equation for trace audit",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "pq endpoint contribution to displaced projection",
+      "expected": "0",
+      "status": "verified"
     }
   ],
   "evidence_level": "Exact quadrupolar reduction and source-only finite-part connection coefficient in fixed coordinates; subtraction dependent",
@@ -1034,6 +1559,175 @@
       "both_poles": "0"
     },
     "remaining_freedom": "One arbitrary scalar on corrected spin squared for real-linear, static-calibrated, frame-covariant primitives on this source span."
+  },
+  "analyticity": {
+    "scope": "Auxiliary radial separation 6+d. Laurent coefficients checked through x^-7, convergence proved in the note.",
+    "basis": {
+      "static": {
+        "first_source_variation": "0",
+        "limit_x2": "-8/5145",
+        "limit_inverse_cube": "0",
+        "fixed_source_response": "0",
+        "transported_response": "0"
+      },
+      "corrected": {
+        "first_source_variation": "512*theta/(24255*(x + 1)) + 64*theta/(24255*(x + 1)**2) - 1088/(218295*(x - 1))",
+        "limit_x2": "8/735",
+        "limit_inverse_cube": "-128*theta/14553 - 64/31185",
+        "fixed_source_response": "-256/6237",
+        "transported_response": "320*(theta - 1)/4851"
+      },
+      "p": {
+        "first_source_variation": "16*x**3/735 + 88*x**2/2205 + 64*x/2205 + 88/2205 + 64/(2205*(x - 1))",
+        "limit_x2": "-88/2205",
+        "limit_inverse_cube": "-64/2205",
+        "fixed_source_response": "-64/441",
+        "transported_response": "0"
+      },
+      "q": {
+        "first_source_variation": "4*x**2/9 + 8*x/9 + 92/63 + 64/(63*(x - 1))",
+        "limit_x2": "-4/9",
+        "limit_inverse_cube": "-64/63",
+        "fixed_source_response": "-320/63",
+        "transported_response": "0"
+      },
+      "pq": {
+        "first_source_variation": "-x**2/3 - 4*x/3 - 7/3 - 8/(3*(x - 1))",
+        "limit_x2": "1/3",
+        "limit_inverse_cube": "8/3",
+        "fixed_source_response": "40/3",
+        "transported_response": "0"
+      }
+    },
+    "affine_polar_variation": [
+      "-h",
+      "0",
+      "-a",
+      "-b",
+      "0"
+    ],
+    "rejected_resonances": [
+      2,
+      -3
+    ],
+    "coefficient_formulas": {
+      "legendreQ": "-3*x/2 + (3*x**2/2 - 1/2)*(-log(x - 1) + log(x + 1))/2",
+      "legendreQ\u2081": "3*x*(-log(x - 1) + log(x + 1))/2 + (3*x**2/2 - 1/2)*(1/(x + 1) - 1/(x - 1))/2 - 3/2",
+      "spectralTail": "(6*H1 - 3*H3*d - 18*H3 - f1)/(3*d + 18)",
+      "spectralResponse": "-5*H1/2 + 15*H3/2 + 5*a - 15*b + 5*h",
+      "spectralPoleResponse": "-5*(a - 3*b)*(theta - 1)",
+      "positiveDefect": "A1 + 3*A2 + h",
+      "negativeDefect": "B1 - 3*B2 + 3*B3/2 + a - 3*b",
+      "positivePeriod": "A1*d - 6*h + (d + 6)*(A2*d + 2*h)/2",
+      "negativePeriod": "B1*d - 6*a + (d + 4)*(d + 6)*(B3*d - 8*b)/16 - (d + 6)*(B2*d - 2*a - 4*b)/2"
+    },
+    "fixed_source_warning": "Holding F fixed introduces a shift of five times the added horizon pole under frame rotation.",
+    "not_established": "Selection of a physical or unique continuation of the angular and radial data.",
+    "angular": {
+      "scope": "Even modes through degree eight. Zero trace term and polynomial trace data of degree at most six give the same limiting flux.",
+      "moments": {
+        "0": "d/(d + 6)",
+        "2": "1",
+        "4": "d/(d - 14)",
+        "6": "d/(d - 36)",
+        "8": "d/(d - 66)"
+      },
+      "polar_order": [
+        "alpha1",
+        "alpha2",
+        "beta1",
+        "beta2",
+        "beta3"
+      ],
+      "basis": {
+        "static": {
+          "polar_coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "periods": [
+            "0",
+            "0"
+          ],
+          "forced_odd_axis_polynomial": "0",
+          "limit_inverse_cube": "0",
+          "comparison": "0",
+          "actual_axis_trace": "4*x**6/315 - 4*x**4/315 - 4*x**2/315 + 4/315"
+        },
+        "corrected": {
+          "polar_coefficients": [
+            "-1024*(d - 34)/(35*(d - 66)*(d - 36)*(d - 14))",
+            "2048*(d - 34)/(35*(d - 66)*(d - 36)*(d - 14)*(d + 6))",
+            "-128*(d - 18)*(3*d**2 - 158*d - 192)/(105*(d - 66)*(d - 36)*(d - 14))",
+            "256*(3*d**3 - 52*d**2 - 4020*d - 4320)/(105*(d - 66)*(d - 36)*(d - 14)*(d + 6))",
+            "4096*(d**2 - 48*d - 36)/(35*(d - 66)*(d - 36)*(d - 14)*(d + 6))"
+          ],
+          "periods": [
+            "0",
+            "0"
+          ],
+          "forced_odd_axis_polynomial": "-4*x**5/315 + 200*x**3/1323 + 5972*x/19845",
+          "limit_inverse_cube": "-2368/218295",
+          "comparison": "0",
+          "actual_axis_trace": "-4*x**6/105 - 4*x**5/315 - 92*x**4/2205 + 200*x**3/1323 - 9172*x**2/46305 + 5972*x/19845 - 22436/138915"
+        },
+        "p": {
+          "polar_coefficients": [
+            "-512*(d - 18)/(105*(d - 36)*(d - 14))",
+            "1024*(d - 18)/(105*(d - 36)*(d - 14)*(d + 6))",
+            "0",
+            "0",
+            "0"
+          ],
+          "periods": [
+            "0",
+            "0"
+          ],
+          "forced_odd_axis_polynomial": "0",
+          "limit_inverse_cube": "-64/2205",
+          "comparison": "0",
+          "actual_axis_trace": "0"
+        },
+        "q": {
+          "polar_coefficients": [
+            "-256/(3*(d - 14))",
+            "512/(3*(d - 14)*(d + 6))",
+            "0",
+            "0",
+            "0"
+          ],
+          "periods": [
+            "0",
+            "0"
+          ],
+          "forced_odd_axis_polynomial": "0",
+          "limit_inverse_cube": "-64/63",
+          "comparison": "0",
+          "actual_axis_trace": "0"
+        },
+        "pq": {
+          "polar_coefficients": [
+            "-16",
+            "32/(d + 6)",
+            "0",
+            "0",
+            "0"
+          ],
+          "periods": [
+            "0",
+            "0"
+          ],
+          "forced_odd_axis_polynomial": "0",
+          "limit_inverse_cube": "8/3",
+          "comparison": "0",
+          "actual_axis_trace": "0"
+        }
+      },
+      "limitation": "A decaying homogeneous quadrupole adds Q to the axis trace. Axis smoothness at each exterior radius does not exclude this freedom."
+    }
   },
   "changed_drivers": {
     "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",

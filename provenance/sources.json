@@ -5,6 +5,12 @@
   "third_party_files_distributed": false,
   "sources": [
     {
+      "id": "DLMFLegendre",
+      "audit_date_local": "2026-12-13",
+      "url": "https://dlmf.nist.gov/14.7",
+      "inspection": "NIST DLMF 14.2.1, 14.7.4, 14.7.7, 4.2.3 and 4.6.1 for the Legendre equation, exterior quadrupole branch, logarithm and power series. No matching or priority claim."
+    },
+    {
       "id": "Gounis2025",
       "version": "Published JCAP 03 (2025) 002",
       "doi": "10.1088/1475-7516/2025/03/002",

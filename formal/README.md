@@ -148,6 +148,31 @@ rows of the source map to the symbolic calculation. The gravitational
 transformation, projection, rational inversion and Laurent data are inputs
 to the formal reasoning.
 
+## Analyticity and the horizon
+
+The [analyticity note](../docs/analyticity.md) uses five modules.
+
+| Module | Statements and hypotheses |
+|---|---|
+| [LogBranch](KerrRadial/LogBranch.lean) | Derivatives, equation and flux of the real exterior logarithmic branch. `exterior_same_source_decomposition` gives a growing and a decaying term for every difference of two solutions on the exterior. |
+| [Endpoint](KerrRadial/Endpoint.lean) | A continuous remainder with a finite limit cannot hide the logarithm at either endpoint. The left approach to −1 uses the explicit real formula with logarithms of absolute values. |
+| [Selection](KerrRadial/Selection.lean) | `finite_remainder_of_projected_slope` gives a sufficient inner condition. `reference_selection_iff` assumes the actual remainder finite and proves that finiteness of the reference remainder is equivalent to a zero comparison at any exterior radius. |
+| [Spectral](KerrRadial/Spectral.lean) | `spectral_recurrence_limit` proves the real punctured limit from two recurrence hypotheses. `spectral_corrected_all_values` proves existence and uniqueness of a parameter giving each target. `spectral_zero_iff_defects_cancel` and `affine_periods_iff` classify cancellation at first order and separate vanishing throughout the real interval. |
+
+The [Angular](KerrRadial/Angular.lean) module proves the obstruction to
+exact separation for a normalized projection. Given a defect proportional
+to endpoint evaluation, it determines the coefficient, the angular moments
+and the trace term in the projected equation. `displaced_log_shift`
+checks how adding the decaying quadrupole changes the displaced forcing
+and the original flux. The finite-mode eigenvalues are inputs. The
+classification of polynomial axis traces is a written argument.
+
+The transcription check compares the logarithmic solution and derivative,
+the tail and two response expressions, both residue derivatives and both
+affine residues. The complex continuation, convergence of the series,
+construction of the test functions, residue extraction and derivation of
+the recurrence from the full equation remain outside Lean.
+
 ## Reproduce
 
 Install Lean through the official [Lean community setup guide](https://leanprover-community.github.io/install/project.html).
@@ -177,6 +202,7 @@ After `lake build cache`, the interpreter provided the same cache operation:
 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Analysis.Calculus.Deriv.Polynomial \
   Mathlib.Analysis.Calculus.Deriv.Inv \
+  Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Tactic.LinearCombination \
   Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
 ```

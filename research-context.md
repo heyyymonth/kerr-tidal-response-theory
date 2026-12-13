@@ -91,6 +91,22 @@ mathematical choices. An independent condition must distinguish the corrected
 spin direction to select an absolute value. The physical source and charge
 calibration remain open.
 
+The [analytic continuation study](docs/analyticity.md) tests a possible
+normalization for this remaining direction. The logarithmic branch is
+analytic in the exterior and has a convergent series at infinity. Requiring
+the reference to have a finite remainder at the horizon would already force
+the comparison to vanish. Moving the separation constant solves a different
+problem for each source path. Even after transporting every rotation term
+these paths give arbitrary comparisons. For the stated Laurent rule, the
+first variations of two local flux residues determine the answer. Their
+cancellation gives a conditional zero. A finite-mode angular prescription
+applied to the unprojected source gives both cancellations for polynomial
+axis data. For a full exterior solution the source fixes the odd powers
+of that polynomial. In particular the corrected trace cannot be identically
+zero. Requiring a polynomial trace would exclude every decaying homogeneous
+difference in this class. An independent justification of the allowed
+logarithmic terms on the axis is missing.
+
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give
 

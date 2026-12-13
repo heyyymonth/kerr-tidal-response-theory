@@ -390,3 +390,7 @@ field calibration, observer, mass and spin conventions and matching.
   This analysis covers a fixed radial variable, shared lower fields and the
   specified rigid rotations. It makes no claim about general gauge changes,
   global reference metrics, or an independently matched Love coefficient.
+
+The [analyticity test](analyticity.md) asks whether varying the separation
+constant can supply the missing datum. It isolates two local conditions
+on the source and proves what each one controls.

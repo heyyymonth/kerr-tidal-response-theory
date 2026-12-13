@@ -40,7 +40,8 @@ def radial_sources():
     t = 2*y/(x+1)**2
     g = (-x*(x+1)+2*y*y)/(x+1)**3
     effective2 = s2-g*D(w0)-w0*D(g)+2*B(g, w0)-2*B(t, w1)
-    return [sp.factor(project(sp.cancel(v), 2)/f**2) for v in (s0, effective2)]
+    projected = [sp.factor(project(sp.cancel(v), 2)/f**2) for v in (s0, effective2)]
+    return projected, (s0/f**2, effective2/f**2)
 
 
 def source_primitive(source):
@@ -165,12 +166,275 @@ def independent_rotations(check, changed):
     check("Recover the prescribed-frame metric change",
           (p*A4+q*A2+p*q*cross).subs({p: sp.Rational(4, 3), q: sp.Rational(136, 3675)}),
           changed["frame2"])
-    return shifts, sources
+    return shifts, sources, changes, forcing
 
 
-def reference_comparison(check, changed, static, corrected, solution, polynomials):
+def spectral_series(source, variation, delta):
+    """Laurent inverse of (L-delta) at infinity through x^-7, source F+delta H.
+
+    Cancel before setting delta to zero. The two resonances are genuine
+    obstructions if the initial source has not passed the compatibility tests.
+    """
+    f0 = laurent_coefficients(source)
+    deriv = laurent_coefficients(variation)
+    values = {}
+    for n in range(6, -8, -1):
+        rhs = f0[n]+delta*deriv[n]+(n+2)*(n+1)*values.get(n+2, 0)
+        values[n] = sp.cancel(rhs/((n-2)*(n+3)-delta))
+        if n in (2, -3) and values[n].as_numer_denom()[1].subs(delta, 0) == 0:
+            raise ValueError(f"Nonremovable resonance at n={n}")
+    return values
+
+
+def analytic_references(check, names, basis, shifts, solution):
+    """Compare the independent radial continuation choices on the five-source span."""
+    d, theta = sp.symbols("d theta")
+    h, a, b, A1, A2, B1, B2, B3 = sp.symbols("h a b A1 A2 B1 B2 B3")
+    s, u = x-1, x+1
+    poles = h/s+a/u+b/u**2
+    H = A1/s+A2/s**2+B1/u+B2/u**2+B3/u**3
+    # A polynomial in H has no residue here and contributes no inverse powers.
+    plus = sp.residue(P*(poles+H), x, 1)
+    minus = sp.residue(P*(poles+H), x, -1)
+    check("Positive source defect from residue", plus, h+A1+3*A2)
+    check("Negative source defect from residue", minus, a-3*b+B1-3*B2+3*B3/2)
+    check("Defects sum to inverse-linear coefficient", plus+minus,
+          laurent_coefficients(P*(poles+H), -1, -1)[-1])
+
+    # Match the higher orders independently, then the remaining simple poles.
+    lam = 6+d
+    A, B = 2*h+d*A2, -8*b+d*B3
+    second = -2*a-4*b+d*B2
+    trial = A/(2*s) + (-second/2+(lam-2)*B/16)/u - B/(8*u**2)
+    defects = (-6*h+d*A1+lam*A/2, -6*a+d*B1-lam*second/2+lam*(lam-2)*B/16)
+    check("All polar terms left after varying the operator",
+          radial_operator(poles)+d*H-(radial_operator(trial)-d*trial),
+          defects[0]/s+defects[1]/u)
+    check("Positive compatibility derivative", sp.diff(defects[0], d).subs(d, 0), plus)
+    check("Negative compatibility derivative", sp.diff(defects[1], d).subs(d, 0), minus)
+    forcing = radial_operator(poles)+d*H
+    for sign, target in zip((1, -1), defects):
+        t = x-sign
+        germ = 1+sign*lam*t/2+lam*(lam-2)*t**2/16
+        residual = radial_operator(germ)-d*germ
+        check(f"Normalized homogeneous test at {sign} through linear order",
+              residual.subs(x, sign)+t*sp.diff(residual, x).subs(x, sign))
+        check(f"Local flux residue at {sign}", sp.residue(germ*forcing, x, sign), target)
+    equations = [c for value in defects for c in sp.Poly(value, d).all_coeffs()]
+    affine = sp.linsolve(equations, A1, A2, B1, B2, B3)
+    if affine != sp.FiniteSet((-h, 0, -a, -b, 0)):
+        raise AssertionError(f"Unexpected affine variation: {affine}")
+    v, w, z = sp.symbols("v w z")
+    change = v/s+w/u+z/u**2
+    lifted = H.subs({A1: -6*v-h, A2: 2*v, B1: -6*w-a, B2: -2*w-4*z-b, B3: -8*z})
+    check("Compatible first variation has an exact quadratic completion",
+          radial_operator(poles)+d*lifted-d**2*change,
+          radial_operator(poles+d*change)-d*(poles+d*change))
+    f1, H1, H3 = sp.symbols("f1 H1 H3")
+    c1 = -(f1+d*H1)/(6+d)
+    c3 = sp.cancel(-(f1/3+d*H3+2*c1)/d)
+    tail = c3.subs(d, 0)
+    check("Inverse-cubic removable resonance", tail, -f1/18+H1/3-H3)
+    response = sp.Rational(15, 2)*(h+a-2*b-tail.subs(f1, -6*(h+a)))
+    varied = response.subs({H1: A1+B1, H3: A1+2*A2+B1-2*B2+B3})
+    check("Spectral response as a sum of source defects", varied, 5*(plus+minus))
+    opposite = {A1: 1-h, A2: 0, B1: -1-a, B2: -b, B3: 0}
+    check("Cancellation without local compatibility", plus.subs(opposite)-minus.subs(opposite), 2)
+    check("Opposite defects yield zero", varied.subs(opposite))
+    for power in (2, -3):
+        try:
+            spectral_series(x**power, sp.S.Zero, d)
+        except ValueError as exc:
+            if str(exc) != f"Nonremovable resonance at n={power}":
+                raise
+        else:
+            raise AssertionError(f"Failed to reject resonance {power}")
+
+    # The exterior real logarithm and the power series in 1/x have the same
+    # derivative. Terms through x^-7 provide a separate finite truncation test.
+    logdiff = sp.log(x+1)-sp.log(x-1)
+    split_q = P*logdiff/2-3*x/2
+    check("Exterior split-log derivative", sp.diff(logdiff, x), -2/X)
+    check("Split-log decaying solution equation", radial_operator(split_q))
+    check("Split-log flux", flux(split_q), -1)
+    series_log = sum(2*x**(-2*j-1)/(2*j+1) for j in range(5))
+    q_terms = laurent_coefficients(Q)
+    series_q = sp.expand(P*series_log/2-3*x/2)
+    check("Q Laurent series through inverse seventh order",
+          sum((series_q.coeff(x, n)-qn)*x**n for n, qn in q_terms.items()))
+
+    records = {}
+    for name, source, shift in zip(names, basis, [None, None, *shifts]):
+        T, (hp, ap, bp) = rational_reference(source)
+        # For each rotation source use H=-D, including the polynomial part.
+        variation = -shift if shift is not None else -hp/s-theta*(ap/u+bp/u**2)
+        values = spectral_series(source, variation, d)
+        limit = {n: sp.cancel(v.subs(d, 0)) for n, v in values.items()}
+        check(f"{name} spectral compatibility at n=-3",
+              limit[-3], hp+ap-2*bp-sp.Rational(2, 3)*(1-theta)*(ap-3*bp))
+        check(f"{name} spectral equation at n=2", -12*limit[4], laurent_coefficients(source)[2])
+        # The limit can differ from the rational inverse only by P and Q.
+        result = sp.cancel(sp.Rational(15, 2)*(hp+ap-2*bp-limit[-3]))
+        lift = T+sp.Rational(2, 3)*limit[2]*P-result*Q
+        check(f"{name} limiting reference equation", radial_operator(lift), source)
+        actual = laurent_coefficients(lift)
+        check(f"{name} limiting inverse matches series through x^-7",
+              sum((actual[n]-v)*x**n for n, v in limit.items()))
+        fixed = spectral_series(source, sp.S.Zero, d)
+        fixed_result = sp.cancel(sp.Rational(15, 2)*(hp+ap-2*bp-fixed[-3].subs(d, 0)))
+        check(f"{name} fixed source continuation", fixed_result, 5*(hp+ap-3*bp))
+        if shift is not None:
+            check(f"{name} transported source for nonzero separation shift",
+                  radial_operator(shift)-d*shift, source+d*variation)
+            shift_coeffs = laurent_coefficients(shift)
+            check(f"{name} transported inverse for nonzero separation shift",
+                  sum((v-shift_coeffs[n])*x**n for n, v in values.items()))
+        elif name == "corrected":
+            check("Corrected fixed source value", fixed_result, -sp.Rational(256, 6237))
+            check("Corrected spectral comparison with actual field",
+                  flux(lift)-flux(solution), (theta-1)*sp.Rational(320, 4851))
+            check("Recover the earlier horizon-only coefficient",
+                  result.subs(theta, -sp.Rational(4, 5)), -sp.Rational(64, 539))
+        records[name] = {
+            "first_source_variation": str(sp.apart(variation, x)),
+            "limit_x2": str(limit[2]), "limit_inverse_cube": str(limit[-3]),
+            "fixed_source_response": str(fixed_result),
+            "transported_response": str(sp.factor(result)),
+        }
+
+    return {
+        "scope": "Auxiliary radial separation 6+d. Laurent coefficients checked through x^-7, convergence proved in the note.",
+        "basis": records,
+        "affine_polar_variation": [str(value) for value in next(iter(affine))],
+        "rejected_resonances": [2, -3],
+        "coefficient_formulas": {
+            "legendreQ": str(split_q), "legendreQ₁": str(sp.diff(split_q, x)),
+            "spectralTail": str(c3), "spectralResponse": str(sp.expand(response)),
+            "spectralPoleResponse": str(sp.factor(response.subs({H1: -h-theta*a, H3: -h-theta*(a-2*b)}))),
+            "positiveDefect": str(plus), "negativeDefect": str(minus),
+            "positivePeriod": str(defects[0]), "negativePeriod": str(defects[1]),
+        },
+        "fixed_source_warning": "Holding F fixed introduces a shift of five times the added horizon pole under frame rotation.",
+        "not_established": "Selection of a physical or unique continuation of the angular and radial data.",
+    }
+
+
+def angular_continuation(check, names, basis, full_sources, full_fields):
+    """Impose an endpoint evaluation defect on the even angular polynomials.
+
+    Compute the local periods and inverse-cube response from the unprojected
+    forcing first. Use the actual field only in the final trace audit.
+    """
+    d = sp.Symbol("d")
+    lam = 6+d
+    modes = range(0, 9, 2)
+    moments = {j: sp.cancel(d/(lam-j*(j+1))) for j in modes}
+    angular = {j: sp.Poly(sp.legendre(j, y), y, domain="EX") for j in modes}
+    for j, Y in angular.items():
+        if sp.expand(D(Y.as_expr())+j*(j+1)*Y.as_expr()) != 0 or Y.eval(-1) != 1:
+            raise ValueError(f"Unexpected angular mode {j}")
+        check(f"Endpoint moment for angular degree {j}", (lam-j*(j+1))*moments[j], d)
+        # Exterior Legendre branch, DLMF 14.7.4 and 14.7.7.
+        pj = sp.legendre(j, x)
+        correction = sum(sp.legendre(i-1, x)*sp.legendre(j-i, x)/i for i in range(1, j+1))
+        qj = pj*sp.log((x+1)/(x-1))/2-correction
+        check(f"Exterior second-kind mode {j}", sp.diff(X*sp.diff(qj, x), x), j*(j+1)*qj)
+        check(f"Exterior Wronskian for mode {j}",
+              X*(pj*sp.diff(qj, x)-sp.diff(pj, x)*qj), -1)
+
+    def decompose(expr):
+        """Triangular Legendre expansion, with an exact zero remainder test."""
+        remainder, terms = sp.Poly(expr, y, domain="EX"), {}
+        for j, Y in reversed(angular.items()):
+            coeff = remainder.nth(j)/Y.LC()
+            remainder -= Y.mul_ground(coeff)
+            terms[j] = coeff
+        if not remainder.is_zero:
+            raise ValueError("Expected even angular polynomial of degree at most eight")
+        return terms
+
+    def apply_moments(expr):
+        return sp.factor(sum(coeff*moments[j] for j, coeff in decompose(expr).items()))
+
+    def odd_trace(forcing):
+        """Odd powers of a rational particular solution, forced mode by mode."""
+        trace = 0
+        for j, coeff in decompose(polynomial_part(forcing)).items():
+            poly = sp.Poly(coeff, x)
+            if poly.degree() > 6:
+                raise ValueError("Unexpected polynomial forcing degree")
+            upper = 0
+            for n in (5, 3, 1):
+                upper = (poly.nth(n)+(n+2)*(n+1)*upper)/(n*(n+1)-j*(j+1))
+                trace += upper*x**n
+        return sp.expand(trace)
+
+    trial = sp.Function("W")(x, y)
+    check("Unprojected real field operator after division by f",
+          f*D(f*trial)+f*trial*D(f)-2*B(f, f*trial), f**2*D(trial))
+    check("Exterior logarithmic quadrupole leaves the full forcing unchanged",
+          D(Q*sp.legendre(2, y)))
+    records, projected_sources, forced_odd = {}, {}, {}
+    for name, base, src in zip(names, basis, full_sources):
+        forcing = sp.cancel(src)
+        projected = apply_moments(forcing)
+        projected_sources[name] = projected
+        check(f"{name} angular continuation at zero", projected.subs(d, 0), base)
+        polar = []
+        for center, order in ((1, 2), (-1, 3)):
+            cleared = sp.cancel((x-center)**order*forcing)
+            for j in range(1, order+1):
+                coeff = sp.diff(cleared, x, order-j).subs(x, center)/sp.factorial(order-j)
+                polar.append(apply_moments(sp.cancel(coeff)))
+        A1, A2, B1, B2, B3 = polar
+        polynomial = sp.cancel(projected-A1/(x-1)-A2/(x-1)**2
+                               - B1/(x+1)-B2/(x+1)**2-B3/(x+1)**3)
+        if not polynomial.is_polynomial(x) or sp.degree(polynomial, x) > 6:
+            raise ValueError(f"Unexpected radial growth or poles for {name}")
+        omega_p = sp.factor(A1+lam*A2/2)
+        omega_m = sp.factor(B1-lam*B2/2+lam*(lam-2)*B3/16)
+        check(f"{name} positive angular source period", omega_p)
+        check(f"{name} negative angular source period", omega_m)
+        c1 = -(A1+B1)/lam
+        c3 = sp.cancel(-(A1+2*A2+B1-2*B2+B3+2*c1)/d)
+        _, (h, a, b) = rational_reference(base)
+        result = sp.cancel(sp.Rational(15, 2)*(h+a-2*b-c3.subs(d, 0)))
+        check(f"{name} angular response by direct resonance cancellation", result)
+        forced_odd[name] = odd_trace(forcing)
+        records[name] = {
+            "polar_coefficients": [str(c) for c in polar],
+            "periods": [str(omega_p), str(omega_m)],
+            "forced_odd_axis_polynomial": str(forced_odd[name]),
+            "limit_inverse_cube": str(c3.subs(d, 0)), "comparison": str(result),
+        }
+
+    for name, src, field in zip(names, full_sources, full_fields):
+        W = sp.cancel(field)
+        axis = sp.cancel(W.subs(y, -1))
+        if not axis.is_polynomial(x) or sp.degree(axis, x) > 6:
+            raise ValueError(f"Non-polynomial or high-degree axis trace for {name}")
+        if name in ("p", "q", "pq") and axis != 0:
+            raise ValueError(f"Rotation {name} changes the axis trace")
+        check(f"{name} odd axis polynomial from the source", (axis-axis.subs(x, -x))/2,
+              forced_odd[name])
+        check(f"{name} full equation for trace audit", sp.cancel(D(W)-src))
+        projected = apply_moments(W)
+        check(f"{name} endpoint contribution to displaced projection",
+              sp.cancel(radial_operator(projected)-d*projected-projected_sources[name]+d*axis))
+        records[name]["actual_axis_trace"] = str(sp.expand(axis))
+    return {
+        "scope": "Even modes through degree eight. Zero trace term and polynomial trace data of degree at most six give the same limiting flux.",
+        "moments": {str(j): str(m) for j, m in moments.items()},
+        "polar_order": ["alpha1", "alpha2", "beta1", "beta2", "beta3"],
+        "basis": records,
+        "limitation": "A decaying homogeneous quadrupole adds Q to the axis trace. Axis smoothness at each exterior radius does not exclude this freedom.",
+    }
+
+
+def reference_comparison(check, changed, static, corrected, solution, polynomials,
+                         full_sources, full_fields):
     """Audit source-only references and the independent two-parameter rotation."""
-    shifts, sources = independent_rotations(check, changed)
+    shifts, sources, changes, forcing = independent_rotations(check, changed)
     basis = [static, corrected, *sources]
     powers = (6, 5, 3, 1, 0)
     matrix = sp.Matrix([[sp.expand(polynomial_part(src)).coeff(x, n) for src in basis]
@@ -259,7 +523,7 @@ def reference_comparison(check, changed, static, corrected, solution, polynomial
     check("Laurent to horizon-only change", laurent[1]-horizon_only, sp.Rational(15, 2)*base_h)
     check("Omitting the product term from the reference changes the comparison at x=2",
           -flux(shifts[2]).subs(x, 2), 162)
-    return {
+    transport = {
         "scope": "Exterior radial comparison for the corrected drivers, with independent rigid rotations p, q. No new mixed rotation.",
         "basis_order": list(names), "polynomial_powers": list(powers),
         "source_coefficients": [[str(value) for value in matrix.row(i)] for i in range(matrix.rows)],
@@ -269,6 +533,11 @@ def reference_comparison(check, changed, static, corrected, solution, polynomial
         "pole_prescriptions": {"horizon_only": str(horizon_only), "both_poles": str(both)},
         "remaining_freedom": "One arbitrary scalar on corrected spin squared for real-linear, static-calibrated, frame-covariant primitives on this source span.",
     }
+    analyticity = analytic_references(check, names, basis, shifts, solution)
+    analyticity["angular"] = angular_continuation(
+        check, names, basis, [*full_sources, *(v/f**2 for v in forcing)],
+        [*full_fields, *(v/f for v in changes)])
+    return transport, analyticity
 
 
 def run():
@@ -293,7 +562,7 @@ def run():
           f**2*sp.legendre(2, y)*radial_operator(r))
 
     w0, _, w2 = mixed_fields()
-    sources = radial_sources()
+    sources, unprojected = radial_sources()
     aa, bb, lam = sp.symbols("aa bb lambda", real=True)
     expected_b = [sp.Integer(0), -sp.Rational(16172, 218295)]
     expected_laurent = [sp.Integer(0), -sp.Rational(1184, 14553)]
@@ -419,7 +688,10 @@ def run():
 
     corrected = sp.cancel(sources[1]+m4*unit_source)
     solution = sp.cancel(project(w2+m4*unit_field, 2)/f)
-    transport = reference_comparison(check, changed, sources[0], corrected, solution, frame_polynomials)
+    transport, analyticity = reference_comparison(
+        check, changed, sources[0], corrected, solution, frame_polynomials,
+        (unprojected[0], unprojected[1]+m4*unit_effective/f**2),
+        (w0/f, (w2+m4*unit_field)/f))
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
@@ -428,6 +700,7 @@ def run():
         "sectors": sectors,
         "octupole": octupole,
         "reference_transport": transport,
+        "analyticity": analyticity,
         "changed_drivers": {
             "convention": "Spin squared, pole-fixed real completion. Add 4/1575 times the unit octupole to the seed problem, then rotate the frame.",
             "octupole_weight": str(m4),

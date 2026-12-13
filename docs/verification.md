@@ -23,6 +23,9 @@ problem and the interpretation of the result.
 | The changed mixed field obeys the new equation and the metric regularity conditions. | [Construction and hypotheses](changed-drivers.md), 46 additional symbolic checks including 20 direct mixed Ricci identities, plus agreement of four linear inputs across records. | Restricted polynomial prescription. The exterior Ricci check applies to the unit change before rotation. |
 | The unit radial connection is $-100/21$ and the re-evaluated rules have no common zero along the specified rotation. | 62 additional radial checks, [Lean](../formal/KerrRadial/Octupole.lean) derivatives, primitive uniqueness on the real extension, connection and polynomial root proofs. | Domain of physical rotations, selection of a reference and the derivation of the two frame polynomials are outside Lean. |
 | Reference transport preserves the difference and leaves one normalization open. | 55 further radial checks including separate rotation sources, five inversions and both references. [Lean](../formal/README.md#reference-transport) verifies common transport, pole algebra, the two common zeros with independent rates and the linear classification. | The metric projection, rational inverse construction and Laurent expansions are separate arguments. The two invariant rules disagree on the same solution. |
+| A finite reference remainder at the horizon is equivalent to zero comparison. | [Lean](../formal/KerrRadial/Selection.lean) proves the equivalence using a same-source decomposition and a one-sided limit. | The actual remainder is assumed finite after removing the same forced pole. Metric admissibility and external reference selection are separate questions. |
+| Analytic radial continuation allows every real value unless the source path is further constrained. | 53 added radial checks, including Laurent inversion on five sources and local residues. [Lean](../formal/KerrRadial/Spectral.lean) checks the two resonant-tail equations, limit, interpolation and affine residue test. | [Normal convergence and the local test functions](analyticity.md) use written proofs. The original angular problem has yet to select a source variation. |
+| The angular prescription gives a conditional zero and the source forces the odd axis polynomial. | 52 angular checks including the full operator, five Wronskians, both residues on each source, trace terms and odd powers. [Lean](../formal/KerrRadial/Angular.lean) verifies the normalized projection obstruction, endpoint identities and exterior logarithmic shift. | Actual source construction and the [trace classification](analyticity.md#6-which-polynomial-traces-come-from-full-solutions) are outside Lean. Angular smoothness alone leaves the logarithmic freedom. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 original Ricci-component checks impose local vacuum relations before
@@ -45,8 +48,8 @@ applying the differential operator would make a purported solution check
 circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
-eight radial functions, four frame polynomials, five source coefficient rows
-and seven metric polynomials with the saved calculations
+eight radial functions, four frame polynomials, five source coefficient rows,
+nine analytic formulas and seven metric polynomials with the saved calculations
 by exact symbolic equality. CI first reproduces those records and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
@@ -65,8 +68,10 @@ custom axioms and native-evaluation shortcuts from its formal statements; the
 axiom audit makes the remaining foundational dependencies visible.
 
 The formal layer is deliberately limited. It does not yet include the Ernst
-reduction, the distorted-Kerr vacuum family, the tensor-chart regularity proof, completeness of
-the homogeneous kernel, asymptotic existence or physical matching. The rational
+reduction, the distorted-Kerr vacuum family, the tensor-chart regularity proof,
+completeness of the full perturbation kernel, convergence of the Laurent
+series or physical matching. The exterior quadrupolar radial kernel is
+now classified in [LogBranch](../formal/KerrRadial/LogBranch.lean). The rational
 radial identities can be proved while one of those larger premises remains
 unformalized. Review [CLAIMS.md](../CLAIMS.md) alongside any build result.
 
@@ -97,9 +102,11 @@ corners. Its algebraic cancellations are formalized; the chart argument and
 full homogeneous-kernel classification are not. Extending Lean to those
 geometric and analytic steps would strengthen coverage. The
 [transport calculation](reference-transport.md) distinguishes a common
-reference from a fresh application of the same coordinate rule. The next
-normalization test must involve the corrected spin source. Static data and
-rigid rotations alone cannot constrain its remaining scalar.
+reference from a fresh application of the same coordinate rule. The
+[analytic continuation calculation](analyticity.md) locates the freedom
+in two source residues. With the stated angular prescription both vanish.
+The next test is whether independent applied data fix the quadrupolar
+logarithm of the axis trace.
 
 ## Reproduce and review
 

@@ -97,6 +97,20 @@ The link checker skips fenced math displays so a flux evaluated at a radius
 does not become a file link. Test documents with missing and out-of-tree
 targets between two displays still failed the check.
 
+On 13 December 2026 the [analyticity study](docs/analyticity.md) extended
+the radial record from 162 to 267 checks. All 162 preceding checks and
+mathematical outputs were compared with commit `0d22270` and preserved.
+The other five scientific records are unchanged. The new `analyticity`
+section records the separation-parameter calculation, polar variation and
+five basis tests. The code also rejects nonremovable resonances at indices
+2 and −3. Of the 105 additions, 53 concern the radial continuation and
+52 concern the angular projection and traces. Five new Lean modules
+cover the real exterior logarithm, endpoint limits, horizon selection,
+spectral coefficient algebra and angular projection.
+The transcription test rejected an in-memory change to each of the nine
+newly compared definitions. The analytic continuation and convergence
+arguments in the note remain written proofs.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -106,9 +120,9 @@ targets between two displays still failed the check.
 | [Response basis](verification/verify_response_basis.py) | [response-basis.json](results/response-basis.json) | 33 tensor, normalization and harmonic-coordinate checks. |
 | [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 195 checks including 82 original, 28 boundary/source, 40 metric/curvature and 45 fixed-chart, Ricci and frame checks. |
 | [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 82 checks of original and changed fields, equations, metric, frame products and boundary data. |
-| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 162 checks of the projection, references, horizon, Laurent coefficients, two rotation rates and transport. |
+| [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 267 checks of projection, references, horizon, Laurent coefficients, rotations, transport, continuation and axis data. |
 
-The 538 checks include exact differential identities, controls, bookkeeping
+The 643 checks include exact differential identities, controls, bookkeeping
 identities and consistency checks. Counting them does not count independent
 proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
@@ -146,7 +160,7 @@ manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
 check compares eight radial functions, four frame polynomials, five source
-coefficient rows and seven metric polynomials with the
+coefficient rows, nine analytic formulas and seven metric polynomials with the
 reproduced records. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.
