@@ -221,6 +221,13 @@ def check_exterior_transcription(lean_text, record):
     compare("sphericalPair", "r h2 u0 u2", surface["sphere"])
     compare("auxiliaryMass", "m0", surface["auxiliary_mass"])
     compare("auxiliaryQuadrupole", "m0 m1", surface["auxiliary_quadrupole"])
+    boundary = record["outer_boundary"]
+    rows = sp.Matrix(boundary["rows"])
+    if (boundary["degrees"] != finite["degrees"] or rows.shape != (5, 5)
+            or boundary["columns"][:2] != ["a", "b"]):
+        raise ValueError("Unexpected outer profile matrix")
+    for ell, value in zip(boundary["degrees"], rows[:, :2]*sp.Matrix(sp.symbols("u v"))):
+        compare(f"outerD{ell}", "u v", value)
     return comparisons
 
 
@@ -239,7 +246,7 @@ if __name__ == "__main__":
     analytic_count = check_analytic_transcription(
         analytic_source, record["analyticity"]["coefficient_formulas"])
     exterior_source = "\n".join((ROOT / f"formal/KerrRadial/{module}.lean").read_text()
-                               for module in ("AxisMoments", "ExteriorData"))
+                               for module in ("AxisMoments", "ExteriorData", "OuterBoundary"))
     exterior_record = json.loads((ROOT / "results/exterior-data.json").read_text())
     exterior_count = check_exterior_transcription(analytic_source+"\n"+exterior_source,
                                                   exterior_record)

@@ -207,6 +207,132 @@ def rod_tests(check):
     }
 
 
+def outer_boundary(check):
+    """Recover the outer profiles from the full source, then test the trace spaces."""
+    from verify_linear_drivers import B
+    from verify_mixed_solution import (changed_mixed, mixed_fields, polynomial_part,
+                                       project, separated_inverse)
+    from verify_radial_response import f, independent_rotations, radial_sources
+
+    changed = changed_mixed()
+    correction = sp.Rational(4, 1575)
+    _, (static, base) = radial_sources()
+    twist = 2*y/(x+1)**2
+    source = sp.cancel(base + correction*(changed["S2"]-2*B(twist, changed["I"]))/f**2)
+    degrees = range(0, 9, 2)
+
+    def recover(forcing):
+        # D_x(1/(x-1))=2/(x-1)^2. The negative-pole block is triangular.
+        polynomial = polynomial_part(forcing)
+        polar = sp.cancel(forcing-polynomial)
+        plus = sp.cancel((x-1)**2*polar)
+        minus = sp.cancel((x+1)**3*polar)
+        h = sp.factor(plus.subs(x, 1)/2)
+        b = sp.factor(-minus.subs(x, -1)/8)
+        a = sp.factor((D(b)+2*b-sp.diff(minus, x).subs(x, -1))/2)
+        return h, a, b, polynomial
+
+    h, a, b, polynomial = recover(source)
+    polar = h/(x-1)+a/(x+1)+b/(x+1)**2
+    particular = separated_inverse(polynomial, False)
+    check("Full corrected forcing from recovered poles and polynomial inverse",
+          sp.cancel(D(particular+polar)-source))
+    check("Static forcing has no polar terms", sp.cancel(static-polynomial_part(static)))
+    # Absolute normalization of the polynomial kernel is prescribed separately.
+    actual = sp.cancel(mixed_fields()[2]/f+correction*changed["Z"])
+    growing = polynomial_part(actual)
+    check("Actual field has exactly the source-derived polar terms",
+          sp.cancel(actual-growing-polar))
+    check("Difference in polynomial normalization is harmonic", D(growing-particular))
+    check("Horizon profile in the unrotated corrected field", h, 2*(y*y-1)**3*(y*y+1)/315)
+    check("Simple negative pole from forcing", a,
+          2*(y*y-1)*(51*y**6-11*y**4+5*y*y+3)/105)
+    check("Double negative pole from forcing", b, -4*y*y*(y*y-1)**2*(y*y+1)/35)
+
+    # Reuse the independent variations. The radial record already counts their
+    # internal consistency checks. Count only new full-profile tests here.
+    def validate(name, value, expected=0):
+        if sp.cancel(value-expected) != 0:
+            raise AssertionError(name)
+
+    _, _, changes, shifts = independent_rotations(validate, changed)
+    for label, change, shift in zip(("p", "q", "pq"), changes, shifts):
+        dh, da, db, _ = recover(sp.cancel(shift/f**2))
+        check(f"Rotation {label} leaves both negative-pole profiles invariant", x*da+db)
+        check(f"Rotation {label} is carried by polynomial and horizon data",
+              sp.cancel(change/f-polynomial_part(change/f)-dh/(x-1)))
+
+    profiles = [a, b, D(a), D(b), D(D(b))]
+    rows = sp.Matrix([[project(g, j) for g in profiles] for j in degrees])
+    for col, profile in enumerate(profiles):
+        check(f"Full angular reconstruction for column {col+1}",
+              sum(r*sp.legendre(j, y) for r, j in zip(rows[:, col], degrees)), profile)
+    for j in degrees:
+        check(f"Neumann kernel leading constant in degree {j}",
+              sp.integrate((1-y**2)**j, (y, 0, 1))/2**j,
+              2**j*sp.factorial(j)**2/sp.factorial(2*j+1))
+    pair = rows[:, :2]
+    u, v, r, s = sp.symbols("u v r s")
+    d0, d2, d4, d6, d8 = pair*sp.Matrix([u, v])
+    check("Common radial coefficients determined by degrees six and eight",
+          pair[3:, :].det(), sp.Rational(16384, 496621125))
+    check("Two-profile quadrupole elimination", 28*d2, 84*d6-221*d8)
+    check("Two-profile monopole elimination", 10*d0, 116*d6-299*d8)
+    check("Two-profile fourth-mode elimination", 140*d4, -2184*d6+5151*d8)
+    ratios = [row[0]/row[1] for row in pair.tolist()]
+    t0, t2, t4, t6 = ratios[:4]
+    cross_ratio = (t0-t2)*(t4-t6)/((t0-t4)*(t2-t6))
+    check("Cross ratio obstructing two distinct shells", cross_ratio, -sp.Rational(202, 925))
+
+    first = rows[:, :4]
+    annihilator = sp.Matrix([68, -472, -52, -184, 221])
+    check("One angular Laplacian on each profile has a shared constraint",
+          (annihilator.T*first*sp.Matrix([u, v, r, s]))[0])
+    square = first.extract([0, 2, 3, 4], range(4))
+    check("One-Laplacian constraint is sufficient", square.det(),
+          sp.Rational(63350767616, 301138634671875))
+    witness = square.inv()*sp.Matrix([sp.Rational(118, 17), 0, 0, 0])
+    check("One-Laplacian trace with nonzero quadrupole and no higher modes",
+          sum(c*g for c, g in zip(witness, profiles)), sp.legendre(2, y)+sp.Rational(118, 17))
+    check("Second Laplacian on b completes the angular space", rows.det(),
+          -sp.Rational(549755813888, 1505693173359375))
+    pure = [-64800, 388800, -1320, 23070, 295]
+    check("Pure quadrupole with exactly zero monopole",
+          sum(c*g for c, g in zip(pure, profiles)), 512*sp.legendre(2, y))
+
+    # For four (or three with fixed monopole) shells the null density is
+    # a monic quartic orthogonal to all cubics with weight 1/product.
+    radii = sp.symbols("A:4")
+    coefficients = sp.symbols("p:4")
+    p = s**4+sum(c*s**j for j, c in enumerate(coefficients))
+    product = sp.prod(A-s for A in radii)
+    linear = (3*s-1)/2
+    check("Four-shell monopole quotient", sp.quo(product, p, s), 1)
+    check("Four-shell quadrupole quotient", sp.quo(product*linear, p, s),
+          (3*(s-coefficients[3]-sum(radii))-1)/2)
+    check("Three-shell quadrupole quotient at fixed monopole",
+          sp.quo(sp.prod(A-s for A in radii[:3])*linear, p, s), -sp.Rational(3, 2))
+    check("Monotonicity factor for the four-shell trace bound",
+          sp.diff((1-s)/(radii[0]-s), s), (1-radii[0])/(radii[0]-s)**2)
+
+    # Raw source coefficients at x=-1 are a different set of input profiles.
+    beta = [D(a), D(b)+2*b-2*a, -8*b]
+    raw = sp.Matrix([[project(g, j) for g in [*beta, D(beta[0]), D(beta[1])]] for j in degrees])
+    discrepancy = pair[:, 0]-raw[:, :3]*raw[2:, :3].inv()*pair[2:, 0]
+    check("Unprocessed pole data fail to reproduce the leading quadrupole",
+          discrepancy[1], -sp.Rational(544, 33765))
+    check("One Laplacian on raw source profiles already gives full rank",
+          raw.det(), sp.Rational(7054466603810816, 4517079520078125))
+    return {
+        "corrected_poles": {"h": str(h), "a": str(a), "b": str(b)},
+        "degrees": list(degrees), "columns": ["a", "b", "D_y a", "D_y b", "D_y^2 b"],
+        "rows": [list(map(str, row)) for row in rows.tolist()],
+        "cross_ratio": str(cross_ratio), "constraint": list(map(int, annihilator)),
+        "one_laplacian_witness": list(map(str, witness)), "pure_quadrupole_times_512": pure,
+        "raw_source_defect": str(discrepancy[1]), "raw_extended_determinant": str(raw.det()),
+    }
+
+
 def run():
     checks = []
 
@@ -219,11 +345,13 @@ def run():
     finite = finite_modes(check)
     surface = surface_and_ernst(check)
     rod = rod_tests(check)
+    boundary = outer_boundary(check)
     return {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "sympy_version": sp.__version__, "checks_passed": len(checks), "checks": checks,
         "scope": "Reference minus actual with the same full forcing in the fixed chart. Auxiliary mass moments refer only to the static comparison family.",
         "finite_modes": finite, "surface_and_ernst": surface, "rod": rod,
+        "outer_boundary": boundary,
         "not_established": ["External reference selected by Kerr data",
                             "A regular black hole for the singular comparison fields",
                             "Identification with the matched tidal coefficient"],

@@ -190,6 +190,24 @@ compared separately against the earlier radial record. The three-dimensional
 harmonic reduction, surface and measure arguments, construction of the
 extremizers and geometric interpretation are outside Lean.
 
+## Outer boundary
+
+The [shell calculation](../docs/outer-boundary.md) adds five transcription
+comparisons for the input rows `outerD0` through `outerD8`, bringing the
+exterior total to 27.
+
+| Module | Proved statements |
+|---|---|
+| [OuterAsymptotics](KerrRadial/OuterAsymptotics.lean) | `outer_Q0_limit` through `outer_Q8_limit` extract the five real leading constants from the axis expansion. |
+| [OuterBoundary](KerrRadial/OuterBoundary.lean) | `outer_profile_relation`, `outer_angular_relation` and `outer_quadrupole_witness` check the elimination and the additional profile. `outer_two_profile_selection` and `outer_angular_selection` give decay rates and convergence from eventual trace equations and bounded higher modes. The latter requires an exactly vanishing monopole trace. |
+| [ShellRigidity](KerrRadial/ShellRigidity.lean) | `shell_independence` and `shell_rigidity` apply to constant amplitudes satisfying an identity at all sufficiently large radii. |
+| [ShellIntegrals](KerrRadial/ShellIntegrals.lean) | `shell_integrals_injective` proves that a polynomial of degree below the number of distinct squared radii is zero if the stated integrals vanish. The proof uses Lagrange interpolation and strict positivity of a continuous integral. |
+
+The Neumann representation, reduction to this polynomial, two-shell
+argument, fixed-monopole improvement and sharpness are written proofs.
+The source inversion and projection producing the five input rows are
+symbolic calculations. The protocol for the reference is an assumption.
+
 ## Reproduce
 
 Install Lean through the official [Lean community setup guide](https://leanprover-community.github.io/install/project.html).
@@ -219,6 +237,7 @@ After `lake build cache`, the interpreter provided the same cache operation:
 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Analysis.Calculus.Deriv.Polynomial \
   Mathlib.Analysis.Calculus.Deriv.Inv \
+  Mathlib.LinearAlgebra.Lagrange Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic \
   Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Tactic.LinearCombination \
   Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.NormNum

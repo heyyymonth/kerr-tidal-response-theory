@@ -28,7 +28,9 @@ flowchart TD
     O["Proved: five exterior coefficients suffice through degree eight"]
     U["Counterexample: degree ten can hide the comparison"]
     V["Bounded absolute flux: sharp error at finite order and uniqueness from the full sequence"]
-    N["Open: derive independent applied-field data and test their flux"]
+    S["One reference on several surfaces: sharp thresholds for specified profiles"]
+    W["More angular freedom: a pure quadrupole survives on every surface"]
+    N["Open: derive the angular dependence and subtraction from independent data"]
     T["Audit the existing fields against the target data; correct if needed"]
     R["Prove a response theorem under the declared assumptions"]
     M["Identify external amplitudes and match to the original response"]
@@ -51,8 +53,11 @@ flowchart TD
     L --> O
     O --> U
     U --> V
-    O --> N
-    V --> N
+    O --> S
+    V --> S
+    S --> W
+    S --> N
+    W --> N
     D --> T
     T --> R
     N --> R
@@ -223,13 +228,19 @@ sharp uncertainty bound from a finite record and uniqueness from the
 remaining infinite sequence. Even that bound requires a hypothesis
 about the reference at the interior segment.
 
-**Next test.** Construct an applied reference from specified outer
-data and a self-field subtraction rule. Check the absolute flux of
-the resulting difference and compute the monopole and higher axis
-coefficients without supplying the withheld coefficient. State whether
-the data fix an exact result, an interval or neither. Deriving these
-inputs independently is essential. Assuming that all other moments
-agree would predetermine the answer in the bounded class.
+**Current result.** The [outer boundary theorem](outer-boundary.md)
+tests a single reference on several confocal surfaces. With the two
+recovered pole profiles, two surfaces suffice. Adding their angular
+Laplacians requires five surfaces, or four with fixed monopole. One
+more column permits a pure quadrupole on every surface. Bounded flux
+alone cannot distinguish these possibilities.
+
+**Next test.** Propagate independent boundary values and normal
+derivatives through a source-free annulus. Determine the resulting
+angular weights and which driven terms belong to the applied field.
+Check whether they imply the four-column constraint or allow the
+additional quadrupole. The rule has to be derived before reading off
+the comparison.
 The original conjecture also requires the external electric and mixed data,
 observer, mass and spin labels to be calibrated.
 
@@ -249,6 +260,7 @@ an independently constructed reference can supply additional structure.
 | Analytic radial reference | [Conditional theorem](analyticity.md). Analyticity alone allows arbitrary values. The residue test computes the result for an independently specified path in the stated class. |
 | Angular prescription and trace | The polynomial trace rule gives zero. The source fixes the odd polynomial. Whether the applied reference must exclude the quadrupolar logarithm is open. |
 | Exterior data and comparison | [Proved within stated classes](exterior-data.md). Finite recovery, its breakdown, a surface criterion and a sharp bound. The actual independent reference data remain unknown. |
+| Consistency across outer surfaces | [Sharp conditional thresholds](outer-boundary.md). The allowed profile space and the treatment of the driven part still require an independent derivation. |
 | Target boundary-value problem | A complete $d_{\rm target}$, parameter conventions and admissible transformations that can be checked without knowing the response. |
 | Target solution | Agreement with $d_{\rm seed}$ or a corrected construction, with equation and metric-regularity evidence. |
 | Mathematical response theorem | An independently specified prescription and a proof of its value or remaining ambiguity. |

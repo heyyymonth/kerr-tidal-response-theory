@@ -7,6 +7,7 @@
     {
       "id": "DLMFExterior",
       "audit_date_local": "2026-12-13",
+      "follow_up": {"date_local": "2026-12-14", "inspection": "Rechecked 14.12.13 and 14.3.10 with 14.7.10 at order zero for the positive kernel on outer shells."},
       "url": "https://dlmf.nist.gov/14.7",
       "inspection": "NIST DLMF 14.2.1, 14.3.10, 14.7.4, 14.7.7, 14.12.13, 18.5.1, 4.2.3 and 4.6.1 for Legendre branches, logarithms, Neumann normalization and Chebyshev polynomials."
     },

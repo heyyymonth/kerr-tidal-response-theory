@@ -12,7 +12,7 @@ symbolic checks, and compares the complete output with the saved JSON records in
 `results/`. It also checks dependency pins and
 local Markdown links outside fenced math displays. The formal-transcription script compares eight radial
 functions, four frame polynomials, five source coefficient rows, nine analytic
-formulas, 22 exterior comparisons and seven metric polynomials with the saved
+formulas, 27 exterior comparisons and seven metric polynomials with the saved
 calculations. Lean's separate
 build checks the proofs. See the [verification guide](../docs/verification.md)
 and [formal package](../formal/README.md) for the boundaries of each check.
@@ -25,7 +25,7 @@ and [formal package](../formal/README.md) for the boundaries of each check.
 | `verify_linear_drivers.py` | Linear drivers, metric reconstruction, direct Ricci variation and boundary choices |
 | `verify_mixed_solution.py` | Original and changed mixed fields, polynomial inversion, metric and frame transport |
 | `verify_radial_response.py` | Radial projection, rotations, reference transport, Laurent continuation, flux residues and angular trace tests |
-| `verify_exterior_data.py` | Axis moments, surface probes, hidden modes, signed measures and auxiliary mass moments |
+| `verify_exterior_data.py` | Axis moments, surface probes, hidden modes, signed measures, auxiliary mass moments and outer boundary profiles |
 
 The calculation scripts remain directly executable. Their sibling imports are
 resolved from this directory, and their `--write` option writes to the

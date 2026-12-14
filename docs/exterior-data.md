@@ -434,12 +434,11 @@ finite-measure theorem gives a different route when the cutoff cannot
 be justified. Exterior analyticity and fixed mass alone permit the
 counterexamples above.
 
-The next test is to construct the applied field from independently chosen
-outer boundary data and a rule for separating the object's self field.
-Check its limiting absolute flux and derive the allowed higher moments
-without imposing a polynomial axis trace. The surface criterion tests
-membership in the measure class. The moment identities then test the
-value. A general physical claim still needs the [response calibration](response-definition.md).
+The [outer boundary study](outer-boundary.md) tests several rules for
+the angular data without imposing a polynomial axis trace. The finite
+angular class automatically gives a finite measure for each solution.
+Different rules can still disagree on the comparison. The choice of
+rule and the [response calibration](response-definition.md) remain open.
 
 ## Evidence and limitations
 

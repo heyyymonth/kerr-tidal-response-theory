@@ -14,3 +14,7 @@ import KerrRadial.Angular
 import KerrRadial.AxisMoments
 import KerrRadial.ExteriorData
 import KerrRadial.MomentBound
+import KerrRadial.OuterAsymptotics
+import KerrRadial.OuterBoundary
+import KerrRadial.ShellRigidity
+import KerrRadial.ShellIntegrals

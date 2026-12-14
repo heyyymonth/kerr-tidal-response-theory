@@ -175,6 +175,13 @@ the Chebyshev convention. The surface criterion uses
 [Schenker, theorem 18.1](https://math.jhu.edu/~js/Math637/functionalanalysis.notes.pdf#page=82)
 for the representation and norm of a bounded functional.
 
+For the [outer boundary calculation](outer-boundary.md), the Neumann
+normalization was checked again on 14 December 2026 together with
+[DLMF 14.7.10](https://dlmf.nist.gov/14.7.E10) at order zero.
+Rodrigues' formula supplies the positive integral after integration
+by parts. The choice of shell profiles and the thresholds in that
+calculation are deductions under the stated assumptions.
+
 For the auxiliary isolated family the four-dimensional equations are
 [Emparan and Reall, v2, (1.1)–(1.4)](https://arxiv.org/pdf/hep-th/0110258v2#page=2),
 [publication](https://doi.org/10.1103/PhysRevD.65.084025). The fractional

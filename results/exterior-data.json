@@ -1,7 +1,7 @@
 {
-  "script_sha256": "a1d5c467b9432110fdeb02d005422c3734b92da7058b245eb1013b2136da5eaa",
+  "script_sha256": "7dfed9fce8f335e3aa0ae3f334f105b3db9fa65a1d3e305be78c6ca94fdaa584",
   "sympy_version": "1.11.1",
-  "checks_passed": 82,
+  "checks_passed": 121,
   "checks": [
     {
       "name": "Neumann integral and Laurent column 0",
@@ -412,6 +412,201 @@
       "name": "Degree 6 dual saturation",
       "expected": "1/72",
       "status": "verified"
+    },
+    {
+      "name": "Full corrected forcing from recovered poles and polynomial inverse",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Static forcing has no polar terms",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Actual field has exactly the source-derived polar terms",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Difference in polynomial normalization is harmonic",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Horizon profile in the unrotated corrected field",
+      "expected": "2*(y**2 - 1)**3*(y**2 + 1)/315",
+      "status": "verified"
+    },
+    {
+      "name": "Simple negative pole from forcing",
+      "expected": "(2*y**2 - 2)*(51*y**6 - 11*y**4 + 5*y**2 + 3)/105",
+      "status": "verified"
+    },
+    {
+      "name": "Double negative pole from forcing",
+      "expected": "-4*y**2*(y**2 - 1)**2*(y**2 + 1)/35",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation p leaves both negative-pole profiles invariant",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation p is carried by polynomial and horizon data",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation q leaves both negative-pole profiles invariant",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation q is carried by polynomial and horizon data",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation pq leaves both negative-pole profiles invariant",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Rotation pq is carried by polynomial and horizon data",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Full angular reconstruction for column 1",
+      "expected": "2*(y - 1)*(y + 1)*(51*y**6 - 11*y**4 + 5*y**2 + 3)/105",
+      "status": "verified"
+    },
+    {
+      "name": "Full angular reconstruction for column 2",
+      "expected": "-4*y**2*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35",
+      "status": "verified"
+    },
+    {
+      "name": "Full angular reconstruction for column 3",
+      "expected": "-2*y*(2*(y - 1)*(y + 1)*(306*y**5 - 44*y**3 + 10*y)/105 + 2*(y - 1)*(51*y**6 - 11*y**4 + 5*y**2 + 3)/105 + 2*(y + 1)*(51*y**6 - 11*y**4 + 5*y**2 + 3)/105) + (1 - y**2)*(68*y**6/35 - 44*y**4/105 + 4*y**2/21 + 2*(y - 1)*(y + 1)*(1530*y**4 - 132*y**2 + 10)/105 + 4*(y - 1)*(306*y**5 - 44*y**3 + 10*y)/105 + 4*(y + 1)*(306*y**5 - 44*y**3 + 10*y)/105 + 4/35)",
+      "status": "verified"
+    },
+    {
+      "name": "Full angular reconstruction for column 4",
+      "expected": "-2*y*(-8*y**3*(y - 1)**2*(y + 1)**2/35 - 4*y**2*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 - 4*y**2*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35 - 8*y*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35) + (1 - y**2)*(-16*y**3*(y - 1)**2*(2*y + 2)/35 - 16*y**3*(y + 1)**2*(2*y - 2)/35 - 8*y**2*(y - 1)**2*(y + 1)**2/7 - 8*y**2*(y - 1)**2*(y**2 + 1)/35 - 8*y**2*(y + 1)**2*(y**2 + 1)/35 - 8*y**2*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35 - 16*y*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 - 16*y*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35 - 8*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35)",
+      "status": "verified"
+    },
+    {
+      "name": "Full angular reconstruction for column 5",
+      "expected": "-2*y*(16*y**3*(y - 1)**2*(y + 1)**2/35 + 8*y**2*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 + 8*y**2*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35 + 16*y*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35 - 4*y*(-16*y**3*(y - 1)**2*(2*y + 2)/35 - 16*y**3*(y + 1)**2*(2*y - 2)/35 - 8*y**2*(y - 1)**2*(y + 1)**2/7 - 8*y**2*(y - 1)**2*(y**2 + 1)/35 - 8*y**2*(y + 1)**2*(y**2 + 1)/35 - 8*y**2*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35 - 16*y*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 - 16*y*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35 - 8*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35) + (1 - y**2)*(-48*y**3*(y - 1)**2/35 - 48*y**3*(y + 1)**2/35 - 48*y**3*(2*y - 2)*(2*y + 2)/35 - 24*y**2*(y - 1)**2*(2*y + 2)/7 - 24*y**2*(y + 1)**2*(2*y - 2)/7 - 24*y**2*(2*y - 2)*(y**2 + 1)/35 - 24*y**2*(2*y + 2)*(y**2 + 1)/35 - 96*y*(y - 1)**2*(y + 1)**2/35 - 48*y*(y - 1)**2*(y**2 + 1)/35 - 48*y*(y + 1)**2*(y**2 + 1)/35 - 48*y*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35 - 24*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 - 24*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35)) + (1 - y**2)*(96*y**3*(y - 1)**2*(2*y + 2)/35 + 96*y**3*(y + 1)**2*(2*y - 2)/35 + 48*y**2*(y - 1)**2*(y + 1)**2/7 + 48*y**2*(y - 1)**2*(y**2 + 1)/35 + 48*y**2*(y + 1)**2*(y**2 + 1)/35 + 48*y**2*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35 + 96*y*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 + 96*y*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35 - 6*y*(-48*y**3*(y - 1)**2/35 - 48*y**3*(y + 1)**2/35 - 48*y**3*(2*y - 2)*(2*y + 2)/35 - 24*y**2*(y - 1)**2*(2*y + 2)/7 - 24*y**2*(y + 1)**2*(2*y - 2)/7 - 24*y**2*(2*y - 2)*(y**2 + 1)/35 - 24*y**2*(2*y + 2)*(y**2 + 1)/35 - 96*y*(y - 1)**2*(y + 1)**2/35 - 48*y*(y - 1)**2*(y**2 + 1)/35 - 48*y*(y + 1)**2*(y**2 + 1)/35 - 48*y*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35 - 24*(y - 1)**2*(2*y + 2)*(y**2 + 1)/35 - 24*(y + 1)**2*(2*y - 2)*(y**2 + 1)/35) + (1 - y**2)*(-192*y**3*(2*y - 2)/35 - 192*y**3*(2*y + 2)/35 - 96*y**2*(y - 1)**2/7 - 96*y**2*(y + 1)**2/7 - 96*y**2*(2*y - 2)*(2*y + 2)/7 - 96*y**2*(y**2 + 1)/35 - 384*y*(y - 1)**2*(2*y + 2)/35 - 384*y*(y + 1)**2*(2*y - 2)/35 - 192*y*(2*y - 2)*(y**2 + 1)/35 - 192*y*(2*y + 2)*(y**2 + 1)/35 - 96*(y - 1)**2*(y + 1)**2/35 - 96*(y - 1)**2*(y**2 + 1)/35 - 96*(y + 1)**2*(y**2 + 1)/35 - 96*(2*y - 2)*(2*y + 2)*(y**2 + 1)/35) + 48*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35)",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann kernel leading constant in degree 0",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann kernel leading constant in degree 2",
+      "expected": "2/15",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann kernel leading constant in degree 4",
+      "expected": "8/315",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann kernel leading constant in degree 6",
+      "expected": "16/3003",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann kernel leading constant in degree 8",
+      "expected": "128/109395",
+      "status": "verified"
+    },
+    {
+      "name": "Common radial coefficients determined by degrees six and eight",
+      "expected": "16384/496621125",
+      "status": "verified"
+    },
+    {
+      "name": "Two-profile quadrupole elimination",
+      "expected": "-2048*u/3465 - 256*v/3465",
+      "status": "verified"
+    },
+    {
+      "name": "Two-profile monopole elimination",
+      "expected": "-512*u/735 - 256*v/2205",
+      "status": "verified"
+    },
+    {
+      "name": "Two-profile fourth-mode elimination",
+      "expected": "58112*u/15015 + 16384*v/5005",
+      "status": "verified"
+    },
+    {
+      "name": "Cross ratio obstructing two distinct shells",
+      "expected": "-202/925",
+      "status": "verified"
+    },
+    {
+      "name": "One angular Laplacian on each profile has a shared constraint",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "One-Laplacian constraint is sufficient",
+      "expected": "63350767616/301138634671875",
+      "status": "verified"
+    },
+    {
+      "name": "One-Laplacian trace with nonzero quadrupole and no higher modes",
+      "expected": "3*y**2/2 + 219/34",
+      "status": "verified"
+    },
+    {
+      "name": "Second Laplacian on b completes the angular space",
+      "expected": "-549755813888/1505693173359375",
+      "status": "verified"
+    },
+    {
+      "name": "Pure quadrupole with exactly zero monopole",
+      "expected": "768*y**2 - 256",
+      "status": "verified"
+    },
+    {
+      "name": "Four-shell monopole quotient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Four-shell quadrupole quotient",
+      "expected": "-3*A0/2 - 3*A1/2 - 3*A2/2 - 3*A3/2 - 3*p3/2 + 3*s/2 - 1/2",
+      "status": "verified"
+    },
+    {
+      "name": "Three-shell quadrupole quotient at fixed monopole",
+      "expected": "-3/2",
+      "status": "verified"
+    },
+    {
+      "name": "Monotonicity factor for the four-shell trace bound",
+      "expected": "(1 - A0)/(A0 - s)**2",
+      "status": "verified"
+    },
+    {
+      "name": "Unprocessed pole data fail to reproduce the leading quadrupole",
+      "expected": "-544/33765",
+      "status": "verified"
+    },
+    {
+      "name": "One Laplacian on raw source profiles already gives full rank",
+      "expected": "7054466603810816/4517079520078125",
+      "status": "verified"
     }
   ],
   "scope": "Reference minus actual with the same full forcing in the fixed chart. Auxiliary mass moments refer only to the static comparison family.",
@@ -657,6 +852,87 @@
         "absolute_comparison": "5/48"
       }
     }
+  },
+  "outer_boundary": {
+    "corrected_poles": {
+      "h": "2*(y - 1)**3*(y + 1)**3*(y**2 + 1)/315",
+      "a": "2*(y - 1)*(y + 1)*(51*y**6 - 11*y**4 + 5*y**2 + 3)/105",
+      "b": "-4*y**2*(y - 1)**2*(y + 1)**2*(y**2 + 1)/35"
+    },
+    "degrees": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "columns": [
+      "a",
+      "b",
+      "D_y a",
+      "D_y b",
+      "D_y^2 b"
+    ],
+    "rows": [
+      [
+        "-256/3675",
+        "-128/11025",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-512/24255",
+        "-64/24255",
+        "1024/8085",
+        "128/8085",
+        "-256/2695"
+      ],
+      [
+        "14528/525525",
+        "4096/175175",
+        "-58112/105105",
+        "-16384/35035",
+        "65536/7007"
+      ],
+      [
+        "5312/121275",
+        "-832/121275",
+        "-10624/5775",
+        "1664/5775",
+        "-3328/275"
+      ],
+      [
+        "4352/225225",
+        "-512/225225",
+        "-34816/25025",
+        "4096/25025",
+        "-294912/25025"
+      ]
+    ],
+    "cross_ratio": "-202/925",
+    "constraint": [
+      68,
+      -472,
+      -52,
+      -184,
+      221
+    ],
+    "one_laplacian_witness": [
+      "-7785/544",
+      "-557055/1088",
+      "-4725/2176",
+      "-6495/272"
+    ],
+    "pure_quadrupole_times_512": [
+      -64800,
+      388800,
+      -1320,
+      23070,
+      295
+    ],
+    "raw_source_defect": "-544/33765",
+    "raw_extended_determinant": "7054466603810816/4517079520078125"
   },
   "not_established": [
     "External reference selected by Kerr data",

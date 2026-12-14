@@ -119,6 +119,21 @@ matters. A separate static isolated family supplies a mass-moment check.
 The independent exterior data and the physical identification of that
 family with any part of a matched solution remain unresolved.
 
+The [outer boundary calculation](docs/outer-boundary.md) asks for a
+single applied field on several confocal surfaces. Carry the common
+polynomial and horizon pole and recover two angular profiles from the
+other pole of the source. The same two radial weights across all modes
+force zero on any two distinct surfaces. With the angular Laplacians
+of both profiles allowed, five surfaces are necessary and sufficient,
+or four if the monopole is fixed. A second Laplacian on one profile
+admits any quadrupole even on every surface. A family constructed
+anew at each radius has weaker consistency requirements. Recovering
+the profiles already differentiates the forcing, so a derivative
+count on raw source coefficients defines a different problem. The
+next test is to derive the allowed angular dependence from independent
+boundary data and propagation, including the subtraction of the driven
+field. The zero and nonzero branches both remain relevant.
+
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give
 

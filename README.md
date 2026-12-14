@@ -22,6 +22,16 @@ subtraction. An independently matched physical Love coefficient remains open.
 
 ## Results
 
+**Can the same applied field fit several outer surfaces?** The
+[outer boundary calculation](docs/outer-boundary.md) gives a sharp test
+for the corrected five-mode problem. With two angular profiles recovered
+from the source, satisfying the rule on any two confocal surfaces forces the
+comparison to vanish. Allowing one angular Laplacian on each profile
+raises the threshold to five surfaces, or four with a fixed monopole.
+Adding one more profile permits **every real comparison**, even with
+the monopole fixed on every surface. The open question is which angular
+dependence an independent exterior construction requires.
+
 **What can be learned without measuring the quadrupole directly?**
 In the five-mode problem, the [exterior calculation](docs/exterior-data.md)
 recovers the comparison from the monopole and four higher axis
@@ -117,6 +127,7 @@ and prescribed frames. Even agreement on a raw zero can depend on the frame.
 | [Reference transport](docs/reference-transport.md) | Rotation of a solution and reference together, two invariant rules and the remaining freedom. |
 | [Analyticity and response](docs/analyticity.md) | Horizon test, radial continuation, angular projection and the axis trace theorem. |
 | [Exterior data](docs/exterior-data.md) | Recovery without the inverse cube, a sharp uncertainty bound, a surface test and an isolated mass-moment comparison. |
+| [Outer boundary](docs/outer-boundary.md) | Exact numbers of surfaces needed for one field, moving-boundary limits and a pure quadrupole that survives the enlarged rule. |
 | [Response definition](docs/response-definition.md) | Tensor structures and the combination accessible in alignment. |
 | [Regularity and matching](docs/regularity-and-matching.md) | Physical interpretation and remaining matching obligations. |
 | [Claims and evidence](CLAIMS.md) | Results, assumptions and limits. |

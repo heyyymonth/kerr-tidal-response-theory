@@ -122,6 +122,18 @@ in-memory changes to all 22 additional comparisons. The bibliography
 and source ledger distinguish the earlier Legendre equation check from
 the later branch and moment conventions under separate DLMF keys.
 
+On 14 December 2026 the [outer boundary calculation](docs/outer-boundary.md)
+extended the exterior record with 39 checks and an `outer_boundary`
+section. The prior 82 entries, earlier mathematical outputs and six
+other scientific records were compared with `28f9af4` and preserved.
+The new calculation reconstructs the pole profiles from the full
+forcing and tests the actual field separately. It compares the angular
+spaces, their shell constraints and sharpness algebra. Four Lean modules
+cover the profile relations, limits, rigidity near infinity and the
+finite integral theorem. The transcription check rejected an individual
+in-memory change to each of the five new rows. Counting angular
+derivatives on recovered profiles is a choice of boundary problem.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -132,9 +144,9 @@ the later branch and moment conventions under separate DLMF keys.
 | [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 195 checks including 82 original, 28 boundary/source, 40 metric/curvature and 45 fixed-chart, Ricci and frame checks. |
 | [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 82 checks of original and changed fields, equations, metric, frame products and boundary data. |
 | [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 267 checks of projection, references, horizon, Laurent coefficients, rotations, transport, continuation and axis data. |
-| [Exterior data](verification/verify_exterior_data.py) | [exterior-data.json](results/exterior-data.json) | 82 checks of moments, surface extraction, missing data, witnesses and the isolated comparison. |
+| [Exterior data](verification/verify_exterior_data.py) | [exterior-data.json](results/exterior-data.json) | 121 checks of moments, surface extraction, missing data, witnesses, the isolated comparison and outer boundary profiles. |
 
-The 725 checks include exact differential identities, controls, bookkeeping
+The 764 checks include exact differential identities, controls, bookkeeping
 identities and consistency checks. Counting them does not count independent
 proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
@@ -172,7 +184,7 @@ manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
 check compares eight radial functions, four frame polynomials, five source
-coefficient rows, nine analytic formulas, 22 exterior expressions and seven metric polynomials with the
+coefficient rows, nine analytic formulas, 27 exterior expressions and seven metric polynomials with the
 reproduced records. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.

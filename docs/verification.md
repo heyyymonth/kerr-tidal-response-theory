@@ -28,7 +28,9 @@ problem and the interpretation of the result.
 | The angular prescription gives a conditional zero and the source forces the odd axis polynomial. | 52 angular checks including the full operator, five Wronskians, both residues on each source, trace terms and odd powers. [Lean](../formal/KerrRadial/Angular.lean) verifies the normalized projection obstruction, endpoint identities and exterior logarithmic shift. | Actual source construction and the [trace classification](analyticity.md#6-which-polynomial-traces-come-from-full-solutions) are outside Lean. Angular smoothness alone leaves the logarithmic freedom. |
 | Other exterior coefficients recover the comparison in the five-mode class. | [Lean Laurent expansion and range](../formal/KerrRadial/AxisMoments.lean), exact inverse, five unit variations and a degree-ten control. | The restriction to five modes must be justified. The degree-ten example evades the inference. |
 | A finite signed measure gives sharp error bounds without a cutoff. | [Lean functional estimate and uniqueness](../formal/KerrRadial/MomentBound.lean), [interpolation and surface arguments](exterior-data.md), independently solved witnesses through order six. | The correspondence with shrinking surface flux and construction of all extremizers are written proofs. Coefficient noise can be strongly amplified. |
-| The surface comparison admits an isolated-moment interpretation. | [Lean surface and Ernst identities](../formal/KerrRadial/ExteriorData.lean), six solid harmonic probes and the three-point check. The [exterior record](../results/exterior-data.json) contains 82 checks across these three claims. | The isolated Weyl family and published multipole formulas are outside Lean. Tidal matching is open. |
+| The surface comparison admits an isolated-moment interpretation. | [Lean surface and Ernst identities](../formal/KerrRadial/ExteriorData.lean), six solid harmonic probes and the three-point check. The first 82 checks in the [exterior record](../results/exterior-data.json) cover these three claims. | The isolated Weyl family and published multipole formulas are outside Lean. Tidal matching is open. |
+| The number of shells that force a zero depends on the allowed angular profiles. | [Derivation and sharpness](outer-boundary.md), 39 further symbolic checks, [integral uniqueness](../formal/KerrRadial/ShellIntegrals.lean) and [rigidity near infinity](../formal/KerrRadial/ShellRigidity.lean). | Connecting the integral theorem to Neumann's identity, the two-shell proof, fixed-monopole refinement and sharpness arguments are outside Lean. |
+| With varying references, bounded higher modes imply conditional decay. A wider law admits a pure quadrupole. | [Leading limits](../formal/KerrRadial/OuterAsymptotics.lean), [Lean selection estimates and witness](../formal/KerrRadial/OuterBoundary.lean), five transcribed rows. | Bounds, the profile space and common treatment of the polynomial and horizon pole are assumptions. No physical reference has been selected. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 original Ricci-component checks impose local vacuum relations before
@@ -52,7 +54,7 @@ circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
 eight radial functions, four frame polynomials, five source coefficient rows,
-nine analytic formulas, 22 exterior expressions and seven metric polynomials with the saved calculations
+nine analytic formulas, 27 exterior expressions and seven metric polynomials with the saved calculations
 by exact symbolic equality. CI first reproduces those records and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
@@ -111,6 +113,12 @@ in two source residues. With the stated angular prescription both vanish.
 The exterior-data calculation gives explicit sufficient inputs. An
 independent applied reference must supply them and meet the stated
 angular or surface conditions.
+
+The [outer boundary study](outer-boundary.md) shows how much depends
+on the allowed angular profiles, even when one reference must fit all
+surfaces. Deriving an angular rule from the exterior field and its
+normal derivative would test the key premise. Changing from recovered
+profiles to raw source coefficients can change the rank of the rule.
 
 ## Reproduce and review
 
