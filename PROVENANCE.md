@@ -111,6 +111,17 @@ The transcription test rejected an in-memory change to each of the nine
 newly compared definitions. The analytic continuation and convergence
 arguments in the note remain written proofs.
 
+The exterior-data calculation of 13 December 2026 adds a seventh
+scientific record. All six previous scientific records are unchanged
+from `4bcf4af`. Its 82 checks use both polynomial integration and the
+exterior Legendre formula, omitted-data witnesses, probes on enclosing
+surfaces, harmonic counterexamples, the isolated Ernst transformation
+and six orders of extremal signed weights. Three Lean modules give
+30 written theorems. The transcription check rejected individual
+in-memory changes to all 22 additional comparisons. The bibliography
+and source ledger distinguish the earlier Legendre equation check from
+the later branch and moment conventions under separate DLMF keys.
+
 ## Evidence records
 
 | Calculation | Saved record | Checks and scope |
@@ -121,8 +132,9 @@ arguments in the note remain written proofs.
 | [Linear drivers](verification/verify_linear_drivers.py) | [linear-drivers.json](results/linear-drivers.json) | 195 checks including 82 original, 28 boundary/source, 40 metric/curvature and 45 fixed-chart, Ricci and frame checks. |
 | [Mixed solution](verification/verify_mixed_solution.py) | [mixed-solution.json](results/mixed-solution.json) | 82 checks of original and changed fields, equations, metric, frame products and boundary data. |
 | [Radial response](verification/verify_radial_response.py) | [radial-response.json](results/radial-response.json) | 267 checks of projection, references, horizon, Laurent coefficients, rotations, transport, continuation and axis data. |
+| [Exterior data](verification/verify_exterior_data.py) | [exterior-data.json](results/exterior-data.json) | 82 checks of moments, surface extraction, missing data, witnesses and the isolated comparison. |
 
-The 643 checks include exact differential identities, controls, bookkeeping
+The 725 checks include exact differential identities, controls, bookkeeping
 identities and consistency checks. Counting them does not count independent
 proofs. [Verification coverage](docs/verification.md) explains
 which claims each method supports.
@@ -160,7 +172,7 @@ manifest. It checks selected statements from the radial calculation, including
 their derivative and domain assumptions. The [CI workflow](.github/workflows/verify.yml)
 runs symbolic reproduction and formal verification separately. A transcription
 check compares eight radial functions, four frame polynomials, five source
-coefficient rows, nine analytic formulas and seven metric polynomials with the
+coefficient rows, nine analytic formulas, 22 exterior expressions and seven metric polynomials with the
 reproduced records. CI does not
 certify the encoding of the full Einstein problem or the unformalized analytic
 arguments.

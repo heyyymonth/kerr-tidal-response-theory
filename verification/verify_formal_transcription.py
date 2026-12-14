@@ -150,6 +150,80 @@ def check_analytic_transcription(lean_text, formulas):
     return len(parsed)
 
 
+def check_exterior_transcription(lean_text, record):
+    """Verify branch polynomials and moment maps from the exterior calculation."""
+    finite = record["finite_modes"]
+    surface = record["surface_and_ernst"]
+    if (finite["degrees"] != [0, 2, 4, 6, 8] or
+            finite["retained_moment_indices"] != [0, 2, 3, 4, 5]):
+        raise ValueError("Unexpected external moment order")
+    translation = str.maketrans("₀₁₂₃₄₅₆₇₈", "012345678")
+    definitions = lean_text.translate(translation)
+    x = sp.Symbol("x")
+    k = sp.Matrix(sp.symbols("k0 k2 k4 k6 k8"))
+    m = sp.Matrix(sp.symbols("m0:6"))
+    branches = [sp.sympify(finite["branches"][str(j)], locals={"x": x}) for j in finite["degrees"]]
+    matrix = sp.Matrix(finite["axis_matrix"])
+    selected = m.extract(finite["retained_moment_indices"], [0])
+    weights = sp.Matrix(finite["response_weights"])
+    parsed = {}
+    comparisons = 0
+
+    def compare(name, arguments, expected):
+        nonlocal comparisons
+        expected = list(expected) if isinstance(expected, sp.MatrixBase) else [expected]
+        codomain = " × ".join(["ℝ"]*len(expected))
+        pattern = rf"^def {name} \({arguments} : ℝ\) : {codomain} :=\s*(.*?)(?=\n\n|\ndef )"
+        matches = re.findall(pattern, definitions, flags=re.MULTILINE | re.DOTALL)
+        if len(matches) != 1:
+            raise ValueError(f"Missing or duplicated exterior definition {name}")
+        args = {v: sp.Symbol(v) for v in arguments.split()}
+        text = " ".join(matches[0].split())
+        if name in ("axisQ0", "legendreQ"):
+            text = re.sub(r"Real\.log \(x\s*\+\s*1\)", "Lp", text)
+            text = re.sub(r"Real\.log \(x\s*-\s*1\)", "Lm", text)
+            text = text.replace("legendreP x", "P")
+            args.update(Lp=sp.log(x+1), Lm=sp.log(x-1), P=sp.legendre(2, x))
+        if name.startswith("axisQ") or name == "axisTail":
+            for dep in ("axisQ0", "legendreQ", "axisQ4", "axisQ6", "axisQ8"):
+                if dep in parsed:
+                    text = text.replace(dep+" x", dep)
+                    args[dep] = parsed[dep]
+        if len(expected) > 1:
+            if not (text.startswith("(") and text.endswith(")")):
+                raise ValueError(f"Expected an explicit tuple for {name}")
+            text = text[1:-1]
+        parts = text.split(",")
+        if len(parts) != len(expected):
+            raise ValueError(f"Wrong tuple length for {name}")
+        for index, (part, target) in enumerate(zip(parts, expected)):
+            if (not re.fullmatch(r"[a-zA-Z0-9+*/^() -]+", part) or
+                    set(re.findall(r"[a-zA-Z][a-zA-Z0-9]*", part)) - args.keys()):
+                raise ValueError(f"Unsupported exterior syntax in {name}")
+            actual = sp.sympify(part.strip().replace("^", "**"), locals=args)
+            if sp.cancel(actual-sp.sympify(target)) != 0:
+                raise ValueError(f"Lean {name} row {index} differs from the exterior record")
+            if len(expected) == 1:
+                parsed[name] = actual
+            comparisons += 1
+
+    # Independently compare Q2 from the new integral with the Lean branch
+    # checked against the separate radial record.
+    compare("legendreQ", "x", branches[1])
+    for ell, branch in zip(finite["degrees"], branches):
+        if ell != 2:
+            compare(f"axisQ{ell}", "x", branch)
+    compare("axisTail", "k0 k2 k4 k6 k8 x", k.dot(sp.Matrix(branches)))
+    compare("axisMoments", "k0 k2 k4 k6 k8", matrix*k)
+    compare("recoverAxisModes", "m0 m1 m2 m3 m4", matrix[:5, :].inv()*m[:5, :])
+    compare("axisComparison", "m0 m1", surface["axis_comparison"])
+    compare("axisBypass", "m0 m2 m3 m4 m5", weights.dot(selected))
+    compare("sphericalPair", "r h2 u0 u2", surface["sphere"])
+    compare("auxiliaryMass", "m0", surface["auxiliary_mass"])
+    compare("auxiliaryQuadrupole", "m0 m1", surface["auxiliary_quadrupole"])
+    return comparisons
+
+
 if __name__ == "__main__":
     source = (ROOT / "formal/KerrRadial/Rational.lean").read_text()
     source += "\n" + (ROOT / "formal/KerrRadial/Octupole.lean").read_text()
@@ -164,9 +238,15 @@ if __name__ == "__main__":
                                for module in ("LogBranch", "Spectral"))
     analytic_count = check_analytic_transcription(
         analytic_source, record["analyticity"]["coefficient_formulas"])
+    exterior_source = "\n".join((ROOT / f"formal/KerrRadial/{module}.lean").read_text()
+                               for module in ("AxisMoments", "ExteriorData"))
+    exterior_record = json.loads((ROOT / "results/exterior-data.json").read_text())
+    exterior_count = check_exterior_transcription(analytic_source+"\n"+exterior_source,
+                                                  exterior_record)
     geometry_source = (ROOT / "formal/KerrRadial/BoundaryGeometry.lean").read_text()
     geometry_record = json.loads((ROOT / "results/linear-drivers.json").read_text())
     geometry_count = check_geometry_transcription(
         geometry_source, geometry_record["metric_variation_audit"]["polynomials"])
     print(f"Verified {count} radial definitions, 4 frame polynomials, 5 source rows, "
-          f"{analytic_count} analytic formulas and {geometry_count} metric polynomials against Lean.")
+          f"{analytic_count} analytic formulas, {exterior_count} exterior expressions "
+          f"and {geometry_count} metric polynomials against Lean.")

@@ -17,6 +17,7 @@ import time
 from urllib.parse import unquote, urlsplit
 
 import verify_baseline
+import verify_exterior_data
 import verify_mixed_horizon
 import verify_response_basis
 import verify_linear_drivers
@@ -32,6 +33,7 @@ CALCULATIONS = (
     (verify_linear_drivers, "results/linear-drivers.json", 195, 0),
     (verify_mixed_solution, "results/mixed-solution.json", 82, 0),
     (verify_radial_response, "results/radial-response.json", 267, 0),
+    (verify_exterior_data, "results/exterior-data.json", 82, 0),
 )
 
 
@@ -167,7 +169,8 @@ def run(report_path=None):
         report["github_run_id"] = os.environ.get("GITHUB_RUN_ID")
     print(f"Reproduced 32 baseline + 18 curvature checks, 16 local-frame Ricci components, "
           f"33 response-basis, 195 linear-driver (including 20 direct Ricci), "
-          f"82 mixed-solution (including 20 direct Ricci) and 267 radial-response checks. "
+          f"82 mixed-solution (including 20 direct Ricci), 267 radial-response and "
+          f"82 exterior-data checks. "
           f"Four changed inputs agree. {link_count} local file links valid.")
     return report
 

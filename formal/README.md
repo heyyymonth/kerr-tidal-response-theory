@@ -173,6 +173,23 @@ affine residues. The complex continuation, convergence of the series,
 construction of the test functions, residue extraction and derivation of
 the recurrence from the full equation remain outside Lean.
 
+## Exterior data
+
+The [exterior calculation](../docs/exterior-data.md) adds three modules.
+
+| Module | Proved statements |
+|---|---|
+| [AxisMoments](KerrRadial/AxisMoments.lean) | A real logarithm remainder gives `axis_six_moments_limit` for the explicit finite sum. The inverse, range, comparison omitting the inverse cube and fixed-monopole freedom follow. `exterior_axis_comparison` connects the formulas to the radial flux with other mode amplitudes as parameters. |
+| [ExteriorData](KerrRadial/ExteriorData.lean) | The normalized spherical pairing after angular integration, derivative of the fractional Ernst map in the linear direction, mass and quadrupole conversion, three-point trace and the consequence of the telescoping identity. |
+| [MomentBound](KerrRadial/MomentBound.lean) | The shifted Chebyshev recurrence, uniform bound, missing linear coefficient, estimator equality on identical data, quantitative error and all-orders uniqueness for bounded polynomial functionals. `rodMoment_lower_bound` gives a lower bound for a supplied opposite pair of witnesses. |
+
+The 22 transcription comparisons include five branches, their combination,
+six coefficient rows, five inverse rows, two response formulas and three
+surface or isolated-moment expressions. The quadrupole branch is also
+compared separately against the earlier radial record. The three-dimensional
+harmonic reduction, surface and measure arguments, construction of the
+extremizers and geometric interpretation are outside Lean.
+
 ## Reproduce
 
 Install Lean through the official [Lean community setup guide](https://leanprover-community.github.io/install/project.html).

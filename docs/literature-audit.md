@@ -163,3 +163,24 @@ the [principal argument](https://dlmf.nist.gov/4.2.E3) and the
 These sources fix the branch conventions. The source deformation,
 rotation test and local residue classification are derived in the note.
 This check does not assess priority for those arguments.
+
+## 13 December 2026 · Exterior comparison and moments
+
+The [exterior calculation](exterior-data.md) uses
+[DLMF 14.12.13](https://dlmf.nist.gov/14.12.E13) together with
+[14.3.10](https://dlmf.nist.gov/14.3.E10). The bold second-kind
+function in the integral carries a factorial relative to the exterior
+branch used here. [DLMF 18.5.1](https://dlmf.nist.gov/18.5.E1) gives
+the Chebyshev convention. The surface criterion uses
+[Schenker, theorem 18.1](https://math.jhu.edu/~js/Math637/functionalanalysis.notes.pdf#page=82)
+for the representation and norm of a bounded functional.
+
+For the auxiliary isolated family the four-dimensional equations are
+[Emparan and Reall, v2, (1.1)–(1.4)](https://arxiv.org/pdf/hep-th/0110258v2#page=2),
+[publication](https://doi.org/10.1103/PhysRevD.65.084025). The fractional
+potential, upper-axis expansion and low moments are from
+[Fodor, Costa Filho and Hartmann, v1, (15), (86), (99)–(105)](https://arxiv.org/pdf/2012.05548v1),
+[publication](https://doi.org/10.1103/PhysRevD.104.064012). Equation
+numbers refer to the inspected author versions. Both uses are restricted
+to the mathematical comparison. No identification of the growing
+tidal spacetime with an isolated solution or novelty claim is intended.

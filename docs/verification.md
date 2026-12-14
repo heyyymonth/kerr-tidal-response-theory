@@ -26,6 +26,9 @@ problem and the interpretation of the result.
 | A finite reference remainder at the horizon is equivalent to zero comparison. | [Lean](../formal/KerrRadial/Selection.lean) proves the equivalence using a same-source decomposition and a one-sided limit. | The actual remainder is assumed finite after removing the same forced pole. Metric admissibility and external reference selection are separate questions. |
 | Analytic radial continuation allows every real value unless the source path is further constrained. | 53 added radial checks, including Laurent inversion on five sources and local residues. [Lean](../formal/KerrRadial/Spectral.lean) checks the two resonant-tail equations, limit, interpolation and affine residue test. | [Normal convergence and the local test functions](analyticity.md) use written proofs. The original angular problem has yet to select a source variation. |
 | The angular prescription gives a conditional zero and the source forces the odd axis polynomial. | 52 angular checks including the full operator, five Wronskians, both residues on each source, trace terms and odd powers. [Lean](../formal/KerrRadial/Angular.lean) verifies the normalized projection obstruction, endpoint identities and exterior logarithmic shift. | Actual source construction and the [trace classification](analyticity.md#6-which-polynomial-traces-come-from-full-solutions) are outside Lean. Angular smoothness alone leaves the logarithmic freedom. |
+| Other exterior coefficients recover the comparison in the five-mode class. | [Lean Laurent expansion and range](../formal/KerrRadial/AxisMoments.lean), exact inverse, five unit variations and a degree-ten control. | The restriction to five modes must be justified. The degree-ten example evades the inference. |
+| A finite signed measure gives sharp error bounds without a cutoff. | [Lean functional estimate and uniqueness](../formal/KerrRadial/MomentBound.lean), [interpolation and surface arguments](exterior-data.md), independently solved witnesses through order six. | The correspondence with shrinking surface flux and construction of all extremizers are written proofs. Coefficient noise can be strongly amplified. |
+| The surface comparison admits an isolated-moment interpretation. | [Lean surface and Ernst identities](../formal/KerrRadial/ExteriorData.lean), six solid harmonic probes and the three-point check. The [exterior record](../results/exterior-data.json) contains 82 checks across these three claims. | The isolated Weyl family and published multipole formulas are outside Lean. Tidal matching is open. |
 | Expected evidence can be reproduced. | Complete JSON and hash comparison with pinned Python packages. | Correctness of every premise or interpretation. Reproduction alone is not a proof. |
 
 The 16 original Ricci-component checks impose local vacuum relations before
@@ -49,7 +52,7 @@ circular.
 
 [verify_formal_transcription.py](../verification/verify_formal_transcription.py) compares the
 eight radial functions, four frame polynomials, five source coefficient rows,
-nine analytic formulas and seven metric polynomials with the saved calculations
+nine analytic formulas, 22 exterior expressions and seven metric polynomials with the saved calculations
 by exact symbolic equality. CI first reproduces those records and
 then checks the transcription. This connects the two representations without
 making the symbolic system part of Lean's proof kernel.
@@ -105,8 +108,9 @@ geometric and analytic steps would strengthen coverage. The
 reference from a fresh application of the same coordinate rule. The
 [analytic continuation calculation](analyticity.md) locates the freedom
 in two source residues. With the stated angular prescription both vanish.
-The next test is whether independent applied data fix the quadrupolar
-logarithm of the axis trace.
+The exterior-data calculation gives explicit sufficient inputs. An
+independent applied reference must supply them and meet the stated
+angular or surface conditions.
 
 ## Reproduce and review
 

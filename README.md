@@ -22,6 +22,15 @@ subtraction. An independently matched physical Love coefficient remains open.
 
 ## Results
 
+**What can be learned without measuring the quadrupole directly?**
+In the five-mode problem, the [exterior calculation](docs/exterior-data.md)
+recovers the comparison from the monopole and four higher axis
+coefficients. Adding degree ten makes that test inconclusive. For a
+broader class with bounded absolute normal flux, the complete remaining
+sequence fixes the answer and finitely many terms give a sharp error
+bound. A pure spherical quadrupole shows why the flux condition matters.
+The independent reference data needed to apply the test remain open.
+
 **A conditional zero.** The [angular calculation](docs/analyticity.md#5-an-angular-prescription-that-passes-both-tests)
 predicts the corrected field's inverse-cubic coefficient **−2368/218295**
 from the source. The actual field has that same nonzero coefficient.
@@ -107,6 +116,7 @@ and prescribed frames. Even agreement on a raw zero can depend on the frame.
 | [Prescription freedom](docs/prescription-freedom.md) | Classification of linear references and the remaining calibrated scalar. |
 | [Reference transport](docs/reference-transport.md) | Rotation of a solution and reference together, two invariant rules and the remaining freedom. |
 | [Analyticity and response](docs/analyticity.md) | Horizon test, radial continuation, angular projection and the axis trace theorem. |
+| [Exterior data](docs/exterior-data.md) | Recovery without the inverse cube, a sharp uncertainty bound, a surface test and an isolated mass-moment comparison. |
 | [Response definition](docs/response-definition.md) | Tensor structures and the combination accessible in alignment. |
 | [Regularity and matching](docs/regularity-and-matching.md) | Physical interpretation and remaining matching obligations. |
 | [Claims and evidence](CLAIMS.md) | Results, assumptions and limits. |
@@ -133,7 +143,7 @@ python3 -m venv .venv
 .venv/bin/python verification/verify_formal_transcription.py
 ```
 
-This reruns six calculations, compares their complete outputs and hashes with
+This reruns seven calculations, compares their complete outputs and hashes with
 the saved records, and checks local Markdown file links. It does not rewrite
 expected results. See [provenance](PROVENANCE.md), the
 [execution receipt](results/reproduction.json) and the

@@ -25,7 +25,10 @@ flowchart TD
     J["Conditional zero: the first variations of two flux residues cancel"]
     K["Computed: an angular prescription with polynomial axis data gives zero"]
     L["Proved in finite modes: polynomial traces exclude decaying differences"]
-    N["Open: constrain the applied reference trace independently"]
+    O["Proved: five exterior coefficients suffice through degree eight"]
+    U["Counterexample: degree ten can hide the comparison"]
+    V["Bounded absolute flux: sharp error at finite order and uniqueness from the full sequence"]
+    N["Open: derive independent applied-field data and test their flux"]
     T["Audit the existing fields against the target data; correct if needed"]
     R["Prove a response theorem under the declared assumptions"]
     M["Identify external amplitudes and match to the original response"]
@@ -45,7 +48,11 @@ flowchart TD
     I --> J
     J --> K
     K --> L
-    L --> N
+    L --> O
+    O --> U
+    U --> V
+    O --> N
+    V --> N
     D --> T
     T --> R
     N --> R
@@ -207,12 +214,22 @@ polynomial. The [trace theorem](analyticity.md#6-which-polynomial-traces-come-fr
 determines their odd part from the source. Polynomiality of a full
 reference trace would already exclude every decaying homogeneous difference.
 
-**Next test.** Determine which logarithmic terms in the reference trace
-are allowed by an independent specification of the applied exterior
-data. In the finite angular class only the quadrupolar part of the
-logarithmic coefficient affects this comparison. An
-independent reference datum on any source with nonzero degree-five
-polynomial coefficient remains another way to fix the scalar on this span.
+The [exterior-data theorem](exterior-data.md) isolates the missing information.
+Growing data and the monopole allow every value. If the prolate cutoff
+is eight, four additional inverse powers determine the comparison without
+measuring the inverse cube. At degree ten this fails. Without a cutoff,
+bounded absolute normal flux on shrinking prolate surfaces gives a
+sharp uncertainty bound from a finite record and uniqueness from the
+remaining infinite sequence. Even that bound requires a hypothesis
+about the reference at the interior segment.
+
+**Next test.** Construct an applied reference from specified outer
+data and a self-field subtraction rule. Check the absolute flux of
+the resulting difference and compute the monopole and higher axis
+coefficients without supplying the withheld coefficient. State whether
+the data fix an exact result, an interval or neither. Deriving these
+inputs independently is essential. Assuming that all other moments
+agree would predetermine the answer in the bounded class.
 The original conjecture also requires the external electric and mixed data,
 observer, mass and spin labels to be calibrated.
 
@@ -231,6 +248,7 @@ an independently constructed reference can supply additional structure.
 | Comparison under rigid rotations | [Proved for shared lower fields](reference-transport.md). The remaining normalization needs an independently justified condition. |
 | Analytic radial reference | [Conditional theorem](analyticity.md). Analyticity alone allows arbitrary values. The residue test computes the result for an independently specified path in the stated class. |
 | Angular prescription and trace | The polynomial trace rule gives zero. The source fixes the odd polynomial. Whether the applied reference must exclude the quadrupolar logarithm is open. |
+| Exterior data and comparison | [Proved within stated classes](exterior-data.md). Finite recovery, its breakdown, a surface criterion and a sharp bound. The actual independent reference data remain unknown. |
 | Target boundary-value problem | A complete $d_{\rm target}$, parameter conventions and admissible transformations that can be checked without knowing the response. |
 | Target solution | Agreement with $d_{\rm seed}$ or a corrected construction, with equation and metric-regularity evidence. |
 | Mathematical response theorem | An independently specified prescription and a proof of its value or remaining ambiguity. |

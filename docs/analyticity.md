@@ -615,6 +615,10 @@ coefficient of the reference trace, allowing for growing-mode and
 charge conventions? Physical identification separately requires the
 [external amplitude and charge calibration](target-problem.md).
 
+The [exterior-data calculation](exterior-data.md) answers the question
+for three specified function classes, including a test that withholds
+the inverse-cubic axis coefficient.
+
 ## Evidence
 
 - [LogBranch](../formal/KerrRadial/LogBranch.lean),

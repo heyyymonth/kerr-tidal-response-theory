@@ -1,0 +1,666 @@
+{
+  "script_sha256": "a1d5c467b9432110fdeb02d005422c3734b92da7058b245eb1013b2136da5eaa",
+  "sympy_version": "1.11.1",
+  "checks_passed": 82,
+  "checks": [
+    {
+      "name": "Neumann integral and Laurent column 0",
+      "expected": "u**11/11 + u**9/9 + u**7/7 + u**5/5 + u**3/3 + u",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann integral and Laurent column 2",
+      "expected": "10*u**11/143 + 8*u**9/99 + 2*u**7/21 + 4*u**5/35 + 2*u**3/15",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann integral and Laurent column 4",
+      "expected": "16*u**11/429 + 16*u**9/429 + 8*u**7/231 + 8*u**5/315",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann integral and Laurent column 6",
+      "expected": "32*u**11/2431 + 64*u**9/6435 + 16*u**7/3003",
+      "status": "verified"
+    },
+    {
+      "name": "Neumann integral and Laurent column 8",
+      "expected": "128*u**11/46189 + 128*u**9/109395",
+      "status": "verified"
+    },
+    {
+      "name": "Monopole and inverse cube isolate the quadrupole",
+      "expected": "-k2",
+      "status": "verified"
+    },
+    {
+      "name": "Degree-ten orthogonality constraint",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Exterior map omitting the inverse cube",
+      "expected": "32768/20691402957225",
+      "status": "verified"
+    },
+    {
+      "name": "Recovered comparison without the inverse cube",
+      "expected": "-k2",
+      "status": "verified"
+    },
+    {
+      "name": "Omission witness for inverse power 1",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Omission witness for inverse power 5",
+      "expected": "u",
+      "status": "verified"
+    },
+    {
+      "name": "Omission witness for inverse power 7",
+      "expected": "u**2",
+      "status": "verified"
+    },
+    {
+      "name": "Omission witness for inverse power 9",
+      "expected": "u**3",
+      "status": "verified"
+    },
+    {
+      "name": "Omission witness for inverse power 11",
+      "expected": "u**4",
+      "status": "verified"
+    },
+    {
+      "name": "Degree-ten correction to the extracted response",
+      "expected": "-128/4851",
+      "status": "verified"
+    },
+    {
+      "name": "Six-mode witness invisible to all five exterior data",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Six-mode witness has unit inverse cube",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Prolate test is a regular harmonic polynomial",
+      "expected": "3*x**2*y**2/2 - 3*(1 - y**2)*(x**2 - 1)/4 - 1/2",
+      "status": "verified"
+    },
+    {
+      "name": "Flat harmonic probe",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Constant and quadrupole surface pairing",
+      "expected": "-27*m1/8 + (-6*a0*r**5 - 2*a2*r**5 - 9*m0*r**4 + 15*m1*r**2 + 3*m1)/(4*r**2) + (12*a0*r**5 + 4*a2*r**5 + 18*m0*r**4 + 4*m0*r**2 - 15*m1*r**2 - 6*m1)/(8*r**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Spherical comparison removes growing modes",
+      "expected": "5*m0/2 - 15*m1/2",
+      "status": "verified"
+    },
+    {
+      "name": "Surface integral of prolate quadrupole squared",
+      "expected": "2/5",
+      "status": "verified"
+    },
+    {
+      "name": "Zero-order axis potential",
+      "expected": "1/x",
+      "status": "verified"
+    },
+    {
+      "name": "First variation of auxiliary axis potential",
+      "expected": "h*(-1 + x**(-2))/2",
+      "status": "verified"
+    },
+    {
+      "name": "Auxiliary mass and quadrupole normalization",
+      "expected": "5*(m0 - 3*m1)/2",
+      "status": "verified"
+    },
+    {
+      "name": "Transformed higher moment telescopes",
+      "expected": "m0 - m2",
+      "status": "verified"
+    },
+    {
+      "name": "Auxiliary fourth moment contains the quadrupole",
+      "expected": "-m0/14 + 4*m1/7 - m2/2",
+      "status": "verified"
+    },
+    {
+      "name": "Three-point trace changes only the raw reciprocal cube",
+      "expected": "q/x**3",
+      "status": "verified"
+    },
+    {
+      "name": "Fourth invariant moment changes despite a zero fifth-order axis coefficient",
+      "expected": "-q/7",
+      "status": "verified"
+    },
+    {
+      "name": "Unit point on Weyl segment solves full homogeneous equation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Outward flux density for one point on a prolate surface",
+      "expected": "(x**2 - 1)*(-t*y + x)/(t**2 - 2*t*x*y + x**2 + y**2 - 1)**(3/2)",
+      "status": "verified"
+    },
+    {
+      "name": "Prolate growth integral for the field trace",
+      "expected": "1/(x**2 - 1)",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 0",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 0",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 2",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 2",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 4",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 4",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 6",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 6",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 8",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 8",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Solid harmonic probe of degree 10",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Normalized spherical extraction of degree 10",
+      "expected": "-1",
+      "status": "verified"
+    },
+    {
+      "name": "Signed three-point field solves full homogeneous equation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Signed three-point field on upper axis",
+      "expected": "-1/(x + 1) - 1/(x - 1) + 2/x",
+      "status": "verified"
+    },
+    {
+      "name": "Second source derivative generates the pure spherical quadrupole",
+      "expected": "(3*x**2*y**2 - x**2 - y**2 + 1)/(2*(x**2 + y**2 - 1)**(5/2))",
+      "status": "verified"
+    },
+    {
+      "name": "Pure spherical quadrupole solves full homogeneous equation",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Pure spherical quadrupole has no other inverse powers on axis",
+      "expected": "x**(-3)",
+      "status": "verified"
+    },
+    {
+      "name": "Leading angular term of the pure spherical quadrupole",
+      "expected": "3*y**2/2 - 1/2",
+      "status": "verified"
+    },
+    {
+      "name": "One point's quadrupolar moment",
+      "expected": "3*t**2/2 - 1/2",
+      "status": "verified"
+    },
+    {
+      "name": "Symmetric pair axis kernel",
+      "expected": "x/(-t**2 + x**2)",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 1 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 1 higher-moment noise amplification",
+      "expected": "0",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 1 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 1 witness moments",
+      "expected": "u/2",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 1 dual saturation",
+      "expected": "1/2",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 2 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 2 higher-moment noise amplification",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 2 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 2 witness moments",
+      "expected": "u/8",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 2 dual saturation",
+      "expected": "1/8",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 3 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 3 higher-moment noise amplification",
+      "expected": "40/9",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 3 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 3 witness moments",
+      "expected": "u/18",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 3 dual saturation",
+      "expected": "1/18",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 4 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 4 higher-moment noise amplification",
+      "expected": "17",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 4 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 4 witness moments",
+      "expected": "u/32",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 4 dual saturation",
+      "expected": "1/32",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 5 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 5 higher-moment noise amplification",
+      "expected": "1656/25",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 5 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 5 witness moments",
+      "expected": "u/50",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 5 dual saturation",
+      "expected": "1/50",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 6 residual has unit linear coefficient",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 6 higher-moment noise amplification",
+      "expected": "2441/9",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 6 witness norm",
+      "expected": "1",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 6 witness moments",
+      "expected": "u/72",
+      "status": "verified"
+    },
+    {
+      "name": "Degree 6 dual saturation",
+      "expected": "1/72",
+      "status": "verified"
+    }
+  ],
+  "scope": "Reference minus actual with the same full forcing in the fixed chart. Auxiliary mass moments refer only to the static comparison family.",
+  "finite_modes": {
+    "degrees": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "retained_moment_indices": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "branches": {
+      "0": "-log(x - 1)/2 + log(x + 1)/2",
+      "2": "-3*x/2 + (3*x**2/2 - 1/2)*(-log(x - 1) + log(x + 1))/2",
+      "4": "-35*x**3/8 + 55*x/24 + (-log(x - 1) + log(x + 1))*(35*x**4/8 - 15*x**2/4 + 3/8)/2",
+      "6": "-231*x**5/16 + 119*x**3/8 - 231*x/80 + (-log(x - 1) + log(x + 1))*(231*x**6/16 - 315*x**4/16 + 105*x**2/16 - 5/16)/2",
+      "8": "-6435*x**7/128 + 9867*x**5/128 - 4213*x**3/128 + 15159*x/4480 + (-log(x - 1) + log(x + 1))*(6435*x**8/128 - 3003*x**6/32 + 3465*x**4/64 - 315*x**2/32 + 35/128)/2"
+    },
+    "axis_matrix": [
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/3",
+        "2/15",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/5",
+        "4/35",
+        "8/315",
+        "0",
+        "0"
+      ],
+      [
+        "1/7",
+        "2/21",
+        "8/231",
+        "16/3003",
+        "0"
+      ],
+      [
+        "1/9",
+        "8/99",
+        "16/429",
+        "64/6435",
+        "128/109395"
+      ],
+      [
+        "1/11",
+        "10/143",
+        "16/429",
+        "32/2431",
+        "128/46189"
+      ]
+    ],
+    "retained_determinant": "32768/20691402957225",
+    "response_weights": [
+      "26/11",
+      "-65",
+      "195",
+      "-3315/14",
+      "4199/42"
+    ],
+    "unit_datum_witnesses": {
+      "0": [
+        "1",
+        "-26/11",
+        "243/88",
+        "-221/88",
+        "2261/1408"
+      ],
+      "2": [
+        "0",
+        "65",
+        "-2025/8",
+        "7735/16",
+        "-33915/64"
+      ],
+      "3": [
+        "0",
+        "-195",
+        "1755/2",
+        "-32487/16",
+        "88179/32"
+      ],
+      "4": [
+        "0",
+        "3315/14",
+        "-29835/28",
+        "43095/16",
+        "-566865/128"
+      ],
+      "5": [
+        "0",
+        "-4199/42",
+        "12597/28",
+        "-54587/48",
+        "71383/32"
+      ]
+    },
+    "degree_ten_correction": "-128/4851",
+    "six_mode_witness": [
+      "0",
+      "15/2",
+      "-135/4",
+      "1365/16",
+      "-5355/32",
+      "72765/256"
+    ]
+  },
+  "surface_and_ernst": {
+    "sphere": "-3*h2*r**3/5 + 3*r**4*u2/10 - r**2*u0/2",
+    "axis_comparison": "5*(m0 - 3*m1)/2",
+    "auxiliary_mass": "-m0/2",
+    "auxiliary_quadrupole": "m0/2 - m1/2",
+    "auxiliary_fourth": "-(m0 - 8*m1 + 7*m2)/14",
+    "three_point_axis": "q*(-1/(x + 1) - 1/(x - 1) + 2/x)"
+  },
+  "rod": {
+    "pure_spherical_mode": "(3*x**2*y**2 - x**2 - y**2 + 1)/(2*(x**2 + y**2 - 1)**(5/2))",
+    "unit_rod_kernel": "1/sqrt(t**2 - 2*t*x*y + x**2 + y**2 - 1)",
+    "sharpness_examples": {
+      "1": {
+        "residual": "s - 1/2",
+        "nodes_in_s": [
+          "0",
+          "1"
+        ],
+        "signed_weights": [
+          "-1/2",
+          "1/2"
+        ],
+        "hidden_inverse_cube": "1/2",
+        "absolute_comparison": "15/4"
+      },
+      "2": {
+        "residual": "-s**2 + s - 1/8",
+        "nodes_in_s": [
+          "0",
+          "1/2",
+          "1"
+        ],
+        "signed_weights": [
+          "-3/8",
+          "1/2",
+          "-1/8"
+        ],
+        "hidden_inverse_cube": "1/8",
+        "absolute_comparison": "15/16"
+      },
+      "3": {
+        "residual": "16*s**3/9 - 8*s**2/3 + s - 1/18",
+        "nodes_in_s": [
+          "0",
+          "1/4",
+          "3/4",
+          "1"
+        ],
+        "signed_weights": [
+          "-19/54",
+          "4/9",
+          "-4/27",
+          "1/18"
+        ],
+        "hidden_inverse_cube": "1/18",
+        "absolute_comparison": "5/12"
+      },
+      "4": {
+        "residual": "-4*s**4 + 8*s**3 - 5*s**2 + s - 1/32",
+        "nodes_in_s": [
+          "0",
+          "1/2 - sqrt(2)/4",
+          "1/2",
+          "sqrt(2)/4 + 1/2",
+          "1"
+        ],
+        "signed_weights": [
+          "-11/32",
+          "sqrt(2)/8 + 1/4",
+          "-1/8",
+          "1/4 - sqrt(2)/8",
+          "-1/32"
+        ],
+        "hidden_inverse_cube": "1/32",
+        "absolute_comparison": "15/64"
+      },
+      "5": {
+        "residual": "256*s**5/25 - 128*s**4/5 + 112*s**3/5 - 8*s**2 + s - 1/50",
+        "nodes_in_s": [
+          "0",
+          "3/8 - sqrt(5)/8",
+          "5/8 - sqrt(5)/8",
+          "sqrt(5)/8 + 3/8",
+          "sqrt(5)/8 + 5/8",
+          "1"
+        ],
+        "signed_weights": [
+          "-17/50",
+          "2*sqrt(5)/25 + 6/25",
+          "-2/25 - 2*sqrt(5)/125",
+          "6/25 - 2*sqrt(5)/25",
+          "-2/25 + 2*sqrt(5)/125",
+          "1/50"
+        ],
+        "hidden_inverse_cube": "1/50",
+        "absolute_comparison": "3/20"
+      },
+      "6": {
+        "residual": "-256*s**6/9 + 256*s**5/3 - 96*s**4 + 448*s**3/9 - 35*s**2/3 + s - 1/72",
+        "nodes_in_s": [
+          "0",
+          "1/2 - sqrt(3)/4",
+          "1/4",
+          "1/2",
+          "3/4",
+          "sqrt(3)/4 + 1/2",
+          "1"
+        ],
+        "signed_weights": [
+          "-73/216",
+          "sqrt(3)/9 + 2/9",
+          "-1/9",
+          "1/18",
+          "-1/27",
+          "2/9 - sqrt(3)/9",
+          "-1/72"
+        ],
+        "hidden_inverse_cube": "1/72",
+        "absolute_comparison": "5/48"
+      }
+    }
+  },
+  "not_established": [
+    "External reference selected by Kerr data",
+    "A regular black hole for the singular comparison fields",
+    "Identification with the matched tidal coefficient"
+  ]
+}

@@ -11,3 +11,6 @@ import KerrRadial.Endpoint
 import KerrRadial.Selection
 import KerrRadial.Spectral
 import KerrRadial.Angular
+import KerrRadial.AxisMoments
+import KerrRadial.ExteriorData
+import KerrRadial.MomentBound

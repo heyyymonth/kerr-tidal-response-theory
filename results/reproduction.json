@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at_utc": "2026-12-13T19:11:49.085476+00:00",
+  "completed_at_utc": "2026-12-14T03:15:36.040207+00:00",
   "evidence_level": "reproduction of declared symbolic identities and saved evidence; no matched Love coefficient",
   "python_version": "3.11.1",
   "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -11,22 +11,26 @@
   "inputs_sha256": {
     "requirements.txt": "62a66612eba47ab2843e8c22844ee6ab9e64b1a2af5c31975d56443c14d6b1ac",
     "verification/verify_baseline.py": "680f79ef9519604f76d1fb402bfb53962c55e035e71335950bfb660aecba0237",
-    "verification/verify_formal_transcription.py": "243cb8a5bb8061e5d3b9d955b28b8c79b07aaa495c42d7417dfeedd1201aab19",
+    "verification/verify_exterior_data.py": "a1d5c467b9432110fdeb02d005422c3734b92da7058b245eb1013b2136da5eaa",
+    "verification/verify_formal_transcription.py": "7f03159ebfbed46c189951d311f19da2cfe8f686a43e8a29e5a382ff4dce7231",
     "verification/verify_linear_drivers.py": "69a06e591a84e37d9b05c475e5d4d0bfcf847596b3c106258db7f0e065beb813",
     "verification/verify_mixed_horizon.py": "5249b757101e6b7d2f8ab9a0a6049bca458765d532702a5e681bcb45bebd078f",
     "verification/verify_mixed_solution.py": "c3c21aa2ebcddaf2cfe8372427f73616d4e76af29a9b789a547d1f30774980fb",
     "verification/verify_radial_response.py": "1b5743c44db249ba048c304f50d0184c301b27ef24084a77c06e1ffc57295a00",
-    "verification/verify_reproduction.py": "013d0625592b30cdcf1712d33b8a6933acced366f1afa83c6425a49b51e30552",
+    "verification/verify_reproduction.py": "19309586f5e32326a4f3bbcc86b2f2714952163c5c959f063f4ae7f18d39e93b",
     "verification/verify_response_basis.py": "97a6e42a3f51f19e6d0a1eb186fff34f74e5246964f0cac670c2cafa916afef0",
     "formal/CheckAxioms.lean": "c000f1cc0a2e4f20dbd558d88d455bb5db7ff6f839a6b7c61677e1b6f172b7e2",
-    "formal/KerrRadial.lean": "8a10d39e45efa409c24bb58a1d4f20799c7a1b0571bdc61fd786aa816f01022f",
+    "formal/KerrRadial.lean": "adcba209c859a7c3cfefed5cc4d01e62b8160fd0ac391fdea206d08200cd54a8",
     "formal/KerrRadial/Angular.lean": "05126b76157a197503eddbfc3ba9d7db8e01b9e31c230b52d55920884685c01e",
+    "formal/KerrRadial/AxisMoments.lean": "b6da8dcb84ed8ee98cc42b69b3b7063ea243cb729b84131e302e1a8c68c3ccc4",
     "formal/KerrRadial/Basic.lean": "67bbe9fea447b2c854b56ebc2f03921501ef93ffe1e9532ee0dd317e6ecca736",
     "formal/KerrRadial/BoundaryGeometry.lean": "cab2828a00f4db9ba2252002df12cbf95942e214af4fad6fea6f969e97682749",
     "formal/KerrRadial/Endpoint.lean": "95d4fcaebf6e1eaae63351e65acdf0df0b9c09205bd7b9bfec2deebf024e70f6",
+    "formal/KerrRadial/ExteriorData.lean": "9a3959d8ec5c4c6a454c8cf550a364bd967c248b01c6af874e607bdeae983eb8",
     "formal/KerrRadial/FrameFreedom.lean": "3edf35c26677264cfeef34757d5801b5f2ff61f6a70be944efc2fe6d9fa51cc4",
     "formal/KerrRadial/FramePair.lean": "f60848c371afdca05916a9b1b735b9cb8386b081a1ffc0620f6f076c73fe6bb8",
     "formal/KerrRadial/LogBranch.lean": "94e96fc398d686371e89480d38e05074596f14dc9b7a23f1c03763ca3ed16267",
+    "formal/KerrRadial/MomentBound.lean": "4cb3cb2d147b7650fdb30d888d43b0acaefc454aa5be1aa3b7e87ed17aa9fe26",
     "formal/KerrRadial/Octupole.lean": "2ca23c2a0ff2f74fa4e26946b127edb9d0a2901491bff895458a453cf666799a",
     "formal/KerrRadial/Prescriptions.lean": "02b779afc48041eb51fd3035d4b0f26cdf4f164ca7bd4d56c8b77e0e479be1eb",
     "formal/KerrRadial/Rational.lean": "66897e7c382bd3f9d07bd5a4b4cffb92b089b5018106a6eb76e22532103bf313",
@@ -41,7 +45,8 @@
     "results/response-basis.json": "787ec6e26008c5acd7afd395f8fa72f31ce656fabbb4df2924f0dc03eb1783f6",
     "results/linear-drivers.json": "8109e33e3dd5344048b82578b75a1eb7b93468744043a34a4bafe00c88ec33a2",
     "results/mixed-solution.json": "63b96d16a45661f9b8c6ad52863a9c0c60b8b8167f908091bca36c6a71516bd9",
-    "results/radial-response.json": "656929726c1beb2a3f3a6715d0e6f6cde011acb21f6b353603b191dfee31bb17"
+    "results/radial-response.json": "656929726c1beb2a3f3a6715d0e6f6cde011acb21f6b353603b191dfee31bb17",
+    "results/exterior-data.json": "47ecf74bf093684a29f81ff6091c8cd60b2f8a174a84b92090e7dcb3d35a784d"
   },
   "comparisons": [
     {
@@ -50,7 +55,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.832
+      "elapsed_seconds": 2.803
     },
     {
       "record": "results/mixed-horizon.json",
@@ -58,7 +63,7 @@
       "vacuum_ricci_components_checked": 16,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 2.865
+      "elapsed_seconds": 2.545
     },
     {
       "record": "results/response-basis.json",
@@ -66,7 +71,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 0.126
+      "elapsed_seconds": 0.116
     },
     {
       "record": "results/linear-drivers.json",
@@ -74,7 +79,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 33.51
+      "elapsed_seconds": 32.185
     },
     {
       "record": "results/mixed-solution.json",
@@ -82,7 +87,7 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 23.196
+      "elapsed_seconds": 21.802
     },
     {
       "record": "results/radial-response.json",
@@ -90,10 +95,18 @@
       "vacuum_ricci_components_checked": 0,
       "complete_output_matches_saved_record": true,
       "serialized_output_matches_saved_bytes": true,
-      "elapsed_seconds": 33.124
+      "elapsed_seconds": 30.996
+    },
+    {
+      "record": "results/exterior-data.json",
+      "checks_passed": 82,
+      "vacuum_ricci_components_checked": 0,
+      "complete_output_matches_saved_record": true,
+      "serialized_output_matches_saved_bytes": true,
+      "elapsed_seconds": 2.241
     }
   ],
   "changed_linear_inputs_compared": 4,
-  "local_markdown_file_links_checked": 338,
+  "local_markdown_file_links_checked": 374,
   "expected_scientific_records_rewritten": false
 }

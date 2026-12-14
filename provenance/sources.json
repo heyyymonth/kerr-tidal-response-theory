@@ -5,10 +5,30 @@
   "third_party_files_distributed": false,
   "sources": [
     {
-      "id": "DLMFLegendre",
+      "id": "DLMFExterior",
       "audit_date_local": "2026-12-13",
       "url": "https://dlmf.nist.gov/14.7",
-      "inspection": "NIST DLMF 14.2.1, 14.7.4, 14.7.7, 4.2.3 and 4.6.1 for the Legendre equation, exterior quadrupole branch, logarithm and power series. No matching or priority claim."
+      "inspection": "NIST DLMF 14.2.1, 14.3.10, 14.7.4, 14.7.7, 14.12.13, 18.5.1, 4.2.3 and 4.6.1 for Legendre branches, logarithms, Neumann normalization and Chebyshev polynomials."
+    },
+    {
+      "id": "Fodor2021",
+      "audit_date_local": "2026-12-13",
+      "doi": "10.1103/PhysRevD.104.064012",
+      "url": "https://arxiv.org/pdf/2012.05548v1",
+      "inspection": "Author version equations (15), (86), (99) through (105). Applied only to the auxiliary asymptotically flat static comparison."
+    },
+    {
+      "id": "EmparanReall2002",
+      "audit_date_local": "2026-12-13",
+      "doi": "10.1103/PhysRevD.65.084025",
+      "url": "https://arxiv.org/pdf/hep-th/0110258v2",
+      "inspection": "Author version equations (1.1) through (1.4) for four-dimensional static vacuum Weyl construction."
+    },
+    {
+      "id": "Schenker2008",
+      "audit_date_local": "2026-12-13",
+      "url": "https://math.jhu.edu/~js/Math637/functionalanalysis.notes.pdf#page=82",
+      "inspection": "Theorem 18.1 on real continuous functions over a compact space and finite signed measures with the total variation norm."
     },
     {
       "id": "Gounis2025",

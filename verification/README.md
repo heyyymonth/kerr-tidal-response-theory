@@ -7,12 +7,12 @@ Run these scripts from the repository root with the pinned Python environment:
 .venv/bin/python verification/verify_formal_transcription.py
 ```
 
-The reproduction runner imports the six calculation scripts, reruns their exact
+The reproduction runner imports the seven calculation scripts, reruns their exact
 symbolic checks, and compares the complete output with the saved JSON records in
 `results/`. It also checks dependency pins and
 local Markdown links outside fenced math displays. The formal-transcription script compares eight radial
 functions, four frame polynomials, five source coefficient rows, nine analytic
-formulas and seven metric polynomials with the saved
+formulas, 22 exterior comparisons and seven metric polynomials with the saved
 calculations. Lean's separate
 build checks the proofs. See the [verification guide](../docs/verification.md)
 and [formal package](../formal/README.md) for the boundaries of each check.
@@ -25,11 +25,12 @@ and [formal package](../formal/README.md) for the boundaries of each check.
 | `verify_linear_drivers.py` | Linear drivers, metric reconstruction, direct Ricci variation and boundary choices |
 | `verify_mixed_solution.py` | Original and changed mixed fields, polynomial inversion, metric and frame transport |
 | `verify_radial_response.py` | Radial projection, rotations, reference transport, Laurent continuation, flux residues and angular trace tests |
+| `verify_exterior_data.py` | Axis moments, surface probes, hidden modes, signed measures and auxiliary mass moments |
 
 The calculation scripts remain directly executable. Their sibling imports are
 resolved from this directory, and their `--write` option writes to the
 repository's `results/` directory. Ordinary reproduction does not rewrite the
-six expected records. To save a separate execution receipt, use:
+seven expected records. To save a separate execution receipt, use:
 
 ```sh
 .venv/bin/python verification/verify_reproduction.py --report results/reproduction.json
@@ -37,11 +38,11 @@ six expected records. To save a separate execution receipt, use:
 
 The report option rejects calculation inputs, expected records, source and
 provenance directories, and aliases of protected files. A receipt records the
-current paths and hashes of all eight Python scripts, the Lean sources and
-pinned package files, dependencies, and six scientific records. Recording Lean
+current paths and hashes of all nine Python scripts, the Lean sources and
+pinned package files, dependencies, and seven scientific records. Recording Lean
 source hashes does not mean the Python runner checked Lean proofs.
 
-Moving these scripts changed only the six calculation scripts' output-path
+Moving the original scripts changed only the six earlier calculation scripts' output-path
 expressions, from their own directory to its parent. Their saved records retain
 the calculations and update `script_sha256` to bind the relocated scripts.
 Earlier receipts and [`provenance/import.json`](../provenance/import.json) are

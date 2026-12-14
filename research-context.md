@@ -107,6 +107,18 @@ zero. Requiring a polynomial trace would exclude every decaying homogeneous
 difference in this class. An independent justification of the allowed
 logarithmic terms on the axis is missing.
 
+The [exterior-data study](docs/exterior-data.md) withholds the inverse
+cube itself. In the five-mode class the monopole and four higher powers
+still determine it. A sixth mode hides a nonzero comparison. Bounded
+absolute normal flux on shrinking prolate surfaces is equivalent to a
+finite signed measure on the focal segment for the decaying difference.
+In this wider class each finite data set has a sharp worst-case error
+bound. All remaining moments together suffice. A spherical quadrupole
+escapes this criterion and illustrates why the interior hypothesis
+matters. A separate static isolated family supplies a mass-moment check.
+The independent exterior data and the physical identification of that
+family with any part of a matched solution remain unresolved.
+
 For the curvature calculation, fixed nonzero decaying Weyl-spherical quadrupole
 amplitude $d$ and finite applied amplitude $c$ give
 
